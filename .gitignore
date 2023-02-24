@@ -1,0 +1,38 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with 'go test -c'
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# IDE directories
+.idea
+.vscode
+.schemas
+.history
+
+# Build and Environment
+cmd/app/app
+dist/
+
+# Log Files
+*.log
+
+# macOS files
+*.DS_Store
+
+public/
+resources/
+exampleSite/public/
+exampleSite/resources/
+exampleSite/node_modules/
+exampleSite/_vendor/
+**/.hugo_build.lock
+
+spectral-master/
