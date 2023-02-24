@@ -1,0 +1,12 @@
+{
+	"dependencies": {
+		"@fullhuman/postcss-purgecss": "^5.0.0",
+		"cssnano": "^5.1.13",
+		"cssnano-preset-advanced": "^5.3.8",
+		"postcss-cli": "^10.0.0",
+		"postcss-contrast": "^0.0.4",
+		"postcss-css-variables": "^0.18.0",
+		"postcss-font-display": "^0.3.0",
+		"postcss-font-magician": "^3.0.0"
+	}
+}

@@ -1,0 +1,8 @@
+title: Example Spectral Site
+module:
+  imports:
+    - path: github.com/faetools/theme-spectral
+languages:
+  en:
+    locale: en_US
+defaultContentLanguage: en

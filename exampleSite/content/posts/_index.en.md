@@ -1,0 +1,10 @@
+---
+aliases: ["posts", "articles", "blog", "showcase", "docs"]
+title: "Posts"
+author: "Hugo Authors"
+tags: ["index"]
+menu:
+  main:
+    title: Posts
+    weight: 2
+---
