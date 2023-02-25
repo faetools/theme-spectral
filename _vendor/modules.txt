@@ -18,3 +18,4 @@
 # github.com/faetools/module-toggle v0.0.0-20230225105230-ade2ae0a287e
 # github.com/faetools/module-spotify v0.0.0-20221120221931-5eeb943a6b1e
 # github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04
+# github.com/faetools/font-font-awesome v0.0.0-20221221235405-aa8dc1705322
