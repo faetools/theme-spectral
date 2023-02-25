@@ -2,15 +2,21 @@
 
 {{ partial "header" . }}
 <article id="main">
-  <header {{ with .Params.image }}style="background-image: url('{{ . }}')"{{ end }}>
+  <header
+  	{{ with (partialCached "img/featured" . .) -}}
+		style="background-image: url('{{ .default }}')"
+	{{- end }}>
     <h2>{{ .Title }}</h2>
+
     {{ with .Params.subtitle }}
-    <p>{{ . }}</p>
+    	<p>{{ . }}</p>
     {{ end }}
+
 	</header>
 	<section class="wrapper style5">
 		<div class="inner">
-      {{ .Content }}
+			{{/* TODO replace with {{ partialCached "content" . . }} once that is its own module  */}}
+      		{{ .Content }}
 		</div>
 	</section>
 </article>
