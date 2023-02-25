@@ -1,0 +1,48 @@
+<!--
+	We want the html to be small, yet powerful.
+	This file has extensive documentation in the form of comments so that the reader knows the reason for each and every line.
+	Hugo will replace all comments with whitespace. Make sure you build using the minify flag!
+-->
+<!DOCTYPE html>
+
+<!--
+	Declare the language in the html tag.
+
+	*Just* use the language, since according to [this article](https://www.w3.org/International/articles/language-tags/):
+	"The golden rule when creating language tags is to keep the tag as short as possible. Avoid region, script or other subtags except where they add useful distinguishing information. For instance, use ja for Japanese and not ja-JP, unless there is a particular reason that you need to say that this is Japanese as spoken in Japan, rather than elsewhere."
+-->
+<html lang={{ .Lang }}>
+	<!--
+		Employ a hack to make sure we got the correct 404 page.
+		TODO: Investigate exactly why this is needed.
+	-->
+	{{ $page := . }}
+
+	{{ if eq .Kind "404" }}{{ with .Site.GetPage "404" }}
+		{{ $page = . }}
+	{{ end }}{{ end }}
+
+	<!--
+		The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
+	-->
+	{{ partial "head" $page }}
+
+	<!--
+		The <body> HTML element represents the content of an HTML document. There can be only one <body> element in a document.
+
+		Note that the page kind is set as a class so that we can target pages with CSS based on kind.
+	-->
+	{{/*  TODO THIS IS THE ONLY DIFFERENT TO module-base  */}}
+	<body class="landing is-preload {{ .Kind }}">
+		<!--
+			Google wants us to place this snippet "immediately after the <body> tag".
+			https://support.google.com/tagmanager/answer/6103696
+		-->
+		{{ partialCached "gtm/body" $page }}
+
+		<!--
+			Render inner body based on the layout.
+		-->
+		{{- block "main" $page }}{{- end }}
+	</body>
+</html>

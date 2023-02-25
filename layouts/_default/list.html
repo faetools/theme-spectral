@@ -1,6 +1,7 @@
 {{ define "main" }}
 
-{{ partial "header.html" . }}
+{{ partial "header" . }}
+
 <article id="main">
   <header {{ with .Params.image }}style="background-image: url('{{ . }}')"{{ end }}>
     <h2>{{ i18n "allarticles" }}</h2>
@@ -13,13 +14,10 @@
 		{{ end }}
     {{ partial "pagination.html" . }}
 </article>
-{{ partial "footer.html" . }}
 
-{{/*  TODO  */}}
-</div>
+{{ partial "footer" . }}
 
-{{/*  TODO  */}}
-{{ partial "scripts.html" . }}
-
+{{/*  TODO replace with JS bundler */}}
+{{ partial "scripts" . }}
 
 {{ end }}
