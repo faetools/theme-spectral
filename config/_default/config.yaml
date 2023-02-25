@@ -1,3 +1,4 @@
 module:
   imports:
     - path: github.com/faetools/module-base
+    - path: github.com/faetools/font-google-open-sans
