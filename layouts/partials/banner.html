@@ -1,12 +1,17 @@
 <section id="banner">
 	<div class="inner">
-    <h2>{{ .Site.Params.fancytitle | safeHTML }}</h2>
-    <p>{{ .Site.Params.description | safeHTML }}</p>
-    {{ if and .Site.Params.startbuttonText .Site.Params.startbuttonLink }}
-		<ul class="actions special">
-      <li><a href="{{ .Site.Params.StartbuttonLink }}" class="button primary">{{ .Site.Params.StartbuttonText }}</a></li>
-		</ul>
-    {{ end }}
+		<h2>{{ .Site.Params.fancytitle | default .Site.Title | safeHTML }}</h2>
+		<p>{{ .Site.Params.description | safeHTML }}</p>
+
+		{{ with .Site.Menus.start }}
+			<ul class="actions special">
+				{{ range . }}
+				<li>
+					<a href="{{ .URL }}" class="button primary">{{ .Title }}</a>
+				</li>
+				{{ end }}
+			</ul>
+		{{ end }}
 	</div>
-  <a href="#one" class="more scrolly">{{ i18n "learnmore" }}</a>
+	<a href="#one" class="more scrolly">{{ i18n "learnmore" }}</a>
 </section>

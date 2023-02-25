@@ -9,6 +9,7 @@ defaultContentLanguage: en
 build:
   writeStats: true
 params:
+  description: This is my awesome site description!
   social:
     - https://www.facebook.com/AuthenticGermanLearning/
     - https://www.facebook.com/groups/AGLCommunity/
