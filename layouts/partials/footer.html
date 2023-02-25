@@ -1,34 +1,30 @@
-				<!-- Footer -->
-					<footer id="footer">
-						<ul class="icons">
-              {{ with .Site.Params.social.twitter }}
-              <li><a href="https://twitter.com/{{ . }}" class="icon fa-twitter"><span class="label">Twitter</span></a></li>
-              {{ end }}
-              {{ with .Site.Params.social.facebook }}
-              <li><a href="https://facebook.com/{{ . }}" class="icon fa-facebook"><span class="label">Facebook</span></a></li>
-              {{ end }}
-              {{ with .Site.Params.social.instagram }}
-              <li><a href="https://instagram.com/{{ . }}" class="icon fa-instagram"><span class="label">Instagram</span></a></li>
-              {{ end }}
-              {{ with .Site.Params.social.dribble }}
-              <li><a href="https://dribble.com/{{ . }}" class="icon fa-dribbble"><span class="label">Dribbble</span></a></li>
-              {{ end }}
-              {{ with .Site.Params.contact.email }}
-              <li><a href="mailto:{{ . }}" class="icon fa-envelope-o"><span class="label">Email</span></a></li>
-              {{ end }}
-              {{ with .Site.Params.contact.phone }}
-              <li><a href="tel:{{ . }}" class="icon fa-phone"><span class="label">Phone</span></a></li>
-              {{ end }}
+<!-- Footer -->
+<footer id="footer">
+	{{ with (partialCached "get/social" .).byWeight }}
+		<ul class="icons">
+			{{ range . }}
+				<li>
+					<a href="{{ .followURL }}" class="icon {{ .icon_class }}">
+						<span class="label">{{ .name }}</span>
+					</a>
+				</li>
+			{{ end }}
+		</ul>
+	{{ end }}
 
-						</ul>
-						<ul class="copyright">
-              <li>&copy; {{ now.Year }} {{.Site.Params.copyright | safeHTML }}</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-						</ul>
-					</footer>
 
-			</div>
+	<ul class="copyright">
+		{{ with .Site.Params.copyright }}
+        <li>&copy; {{ now.Year }} {{ . | safeHTML }}</li>
+		{{ end }}
 
-      {{ partial "scripts.html" . }}
+		{{/* NOTE: This must be in here per the licence agreement (attribution). */}}
+		<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+	</ul>
+</footer>
 
-	</body>
-</html>
+{{/*  TODO  */}}
+</div>
+
+{{/*  TODO  */}}
+{{ partial "scripts.html" . }}
