@@ -8,3 +8,11 @@ languages:
 defaultContentLanguage: en
 build:
   writeStats: true
+params:
+  social:
+    - https://www.facebook.com/AuthenticGermanLearning/
+    - https://www.facebook.com/groups/AGLCommunity/
+    - https://www.instagram.com/authenticgermanlearning/
+    - https://www.youtube.com/c/AuthenticGermanLearning
+    - https://twitter.com/AuthGerLearning/
+    - https://www.pinterest.de/authenticgermanlearning/
