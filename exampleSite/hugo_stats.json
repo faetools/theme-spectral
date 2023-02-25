@@ -72,6 +72,8 @@
       "icon",
       "icons",
       "inner",
+      "is-menu-visible",
+      "is-mobile",
       "is-preload",
       "label",
       "landing",
