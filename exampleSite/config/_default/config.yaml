@@ -6,3 +6,5 @@ languages:
   en:
     locale: en_US
 defaultContentLanguage: en
+build:
+  writeStats: true
