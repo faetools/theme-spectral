@@ -19,7 +19,13 @@
 {{/*  TODO  */}}
 </div>
 
-{{/*  TODO  */}}
-{{ partial "scripts.html" . }}
+{{/*  TODO replace with JS bundler */}}
+{{ partial "scripts" . }}
+
+{{/*
+	We need to put this here to generate a full hugo_stats.json.
+	TODO: get rid of the relevant JS
+*/}}
+<div class="is-menu-visible is-mobile alt"></div>
 
 {{ end }}
