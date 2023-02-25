@@ -1,3 +1,5 @@
+{{ define "main" }}
+
 {{ partial "header.html" . }}
 <article id="main">
   <header {{ with .Params.image }}style="background-image: url('{{ . }}')"{{ end }}>
@@ -13,3 +15,5 @@
 	</section>
 </article>
 {{ partial "footer.html" . }}
+
+{{ end }}
