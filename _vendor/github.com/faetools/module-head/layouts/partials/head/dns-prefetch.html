@@ -1,0 +1,21 @@
+<!-- DSN prefetching -->
+{{ $hosts := slice -}}
+
+{{ $this := (site.BaseURL | urls.Parse).Host }}
+
+{{ $urls :=  findRE `<a [^>]*href="[^"]*` .Content }}
+{{ with partialCached "get/social" . site }}{{ with .links }}
+	{{ $urls = $urls | append . }}
+{{ end }}{{ end }}
+
+{{ range $urls -}}
+	{{ $url := . | replaceRE `<a [^>]*href=.` "" | urls.Parse }}
+
+	{{ with $url.Host }}{{ if ne . $this }}
+		{{ $hosts = $hosts | append . }}
+	{{ end }}{{ end }}{{/* else: is relative link */}}
+{{ end -}}
+
+{{ range (uniq $hosts) }}
+	<link rel="dns-prefetch" href="//{{ . }}" />
+{{ end }}

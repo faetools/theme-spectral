@@ -1,0 +1,84 @@
+{{ $featured := partialCached "img/featured" . . -}}
+{{ if and $featured $featured.twitter }}
+	<!--
+		twitter:card
+		Must be set to a value of “summary_large_image” if an image is specified.
+	-->
+	<meta name="twitter:card" content="summary_large_image">
+{{ else }}
+	<!--
+		twitter:card
+		Must be set to a value of “summary” if no image is available.
+	-->
+	<meta name="twitter:card" content="summary">
+{{ end }}
+
+<!--
+	A concise title for the related content.
+	Platform specific behaviors:
+	iOS, Android: Truncated to two lines in timeline and expanded Tweet
+	Web: Truncated to one line in timeline and expanded Tweet
+-->
+<meta name="twitter:title" content="{{ .Title }}">
+
+<!--
+	A description that concisely summarizes the content as appropriate for presentation within a Tweet. You should not re-use the title as the description or use this field to describe the general services provided by the website. Platform specific behaviors:
+	iOS, Android: Not displayed
+	Web: Truncated to three lines in timeline and expanded Tweet
+-->
+{{ with partial "seo/description" . }}
+	<meta name="twitter:description" content="{{ . }}">
+{{ end }}
+
+{{ with partialCached "get/social" . .Lang }}{{ with .twitter }}
+	{{ if (eq .Site.Author .Author) }}
+		<!--
+			@username for the content creator / author.
+		-->
+		<meta name="twitter:creator" content="@{{ .id }}">
+	{{ else }}
+		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Author }}
+	{{ end }}
+
+	<!--
+		The Twitter @username the card should be attributed to.
+	-->
+	<meta name="twitter:site" content="@{{ .id }}">
+{{ end }}{{ end }}
+
+<!-- Featured Image for Twitter. -->
+{{ with $featured }}{{ with .twitter }}
+	<!--
+		A URL to a unique image representing the content of the page. You should not use a generic image such as your website logo, author photo, or other image that spans multiple pages. Images for this Card support an aspect ratio of 2:1 with minimum dimensions of 300x157 or maximum of 4096x4096 pixels. Images must be less than 5MB in size. JPG, PNG, WEBP and GIF formats are supported. Only the first frame of an animated GIF will be used. SVG is not supported.
+	-->
+	<meta property="twitter:image" content="{{ .Permalink }}">
+
+	<!--
+		A text description of the image conveying the essential nature of an image to users who are visually impaired. Maximum 420 characters.
+	-->
+	<meta name="twitter:image:alt" content="{{ $featured.alt }}">
+
+	{{ $verbose := false }}
+	{{ if $verbose }}
+		<meta name="twitter:image:url" content="{{ .Permalink }}">
+		<meta name="twitter:image:secure_url" content="{{ .Permalink }}">
+	{{ end }}
+
+	<meta name="twitter:image:type" content="{{ .MediaType }}">
+	<meta name="twitter:image:width" content="{{ .Width }}">
+	<meta name="twitter:image:height" content="{{ .Height }}">
+{{ end }}{{ end }}
+
+{{ $labelNum := 0 }}
+
+{{ with .Param "author.displayName" }}
+	{{ $labelNum = $labelNum | add 1 }}
+	<meta name="twitter:label{{ $labelNum }}" content="{{ T "Written by" }}" />
+	<meta name="twitter:data{{ $labelNum }}" content="{{ . }}" />
+{{ end }}
+
+{{ with .ReadingTime }}
+	{{ $labelNum = $labelNum | add 1 }}
+	<meta name="twitter:label{{ $labelNum }}" content="{{ T "Est. reading time" }}">
+	<meta name="twitter:data{{ $labelNum }}" content="{{ . }} {{ T "minutes" . }}">
+{{ end }}

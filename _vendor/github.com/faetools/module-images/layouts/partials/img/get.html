@@ -1,0 +1,58 @@
+<!---
+	This partial returns an image by name.
+	It also allows for resizing it to given dimensions.
+--->
+
+<!-- Get the image if it is local. -->
+{{- $img := .Page.Resources.GetMatch .Path -}}
+
+<!-- Get the image from remote if it is a URL. -->
+{{ if not $img }}{{ if (urls.Parse .Path).Scheme }}
+	{{ with resources.GetRemote .Path }}
+		{{ with .Err }}
+    		{{ errorf "fetching %q on %s: %v" $.Path $.Page . }}
+  		{{ else }}
+    		{{ $img = . }}
+  		{{ end }}
+	{{ end }}
+{{ end }}{{ end }}
+
+{{ $imgs := slice }}
+{{ if $img }}
+	<!-- only compress if this action is supported -->
+	{{ if and (not (in (slice "svg" "webp") $img.MediaType.SubType)) (not .SkipCompression) }}
+		<!--
+			Compress the image and return original type and webp type.
+			TODO: Add "avif" once supported as ouput type by Hugo.
+		-->
+		{{ $types := slice $img.MediaType.SubType "webp" | uniq }}
+
+		{{/* Don't provide other media types for gifs. */}}
+		{{- if eq "gif" $img.MediaType.SubType -}}
+			{{ $types = slice $img.MediaType.SubType }}
+		{{- end -}}
+
+		{{ range $types }}
+			{{ $name := $.Name }}
+			{{ if $name }}
+				{{ $name = $name | strings.TrimSuffix (path.Ext $name) }}
+				{{ $name = printf "%s.%s" $name . }}
+			{{ end }}
+
+			{{ $imgs = $imgs | append (
+				partial "img/compress" (dict
+					"Image" $img
+					"Format" .
+					"Name" $name
+					"Width" $.Width
+					"Height" $.Height)
+				) }}
+		{{ end }}
+	{{ else }}
+		{{ $imgs = slice $img }}
+	{{ end }}
+{{ else if not .IgnoreErrors }}
+	{{ warnf "I did not find the image '%s', please put it in the bundle %s." .Path .Page }}
+{{ end }}
+
+{{ return $imgs }}

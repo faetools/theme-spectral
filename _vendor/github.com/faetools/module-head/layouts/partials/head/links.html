@@ -1,0 +1,60 @@
+<!--
+	Reference related links.
+-->
+
+<!--
+	Provide a canonical URL.
+-->
+<link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
+
+<!--
+	Pagination
+	Note that Google doesn't support these tags anymore but it's still useful to have them.
+	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
+-->
+{{ with .Paginator }}
+	{{ if .HasPrev }}
+		<link rel="prev" href="{{ .Prev.URL }}" />
+	{{ end }}
+
+	{{ if .HasNext }}
+		{{/*  TODO why does AGL homepage have this  */}}
+		<link rel="next" href="{{ .Next.URL }}" />
+
+		<!--
+			Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
+		-->
+		<link rel="prefetch" href="{{ .Next.URL }}" />
+	{{ end }}
+{{ end }}
+
+
+<!--
+	Reference alternative output formats.
+-->
+{{ range .AlternativeOutputFormats -}}
+	<link
+		rel="{{ .Rel }}"
+		{{ printf `type="%s"` .MediaType.Type | safeHTMLAttr }}
+		href="{{ .Permalink }}"
+	>
+{{ end -}}
+
+<!--
+	Reference translations.
+	We include the page itself.
+-->
+{{- range .AllTranslations -}}
+	<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" title="{{ .Title }}">
+{{ end -}}
+
+<!--
+	Reference the index.
+	TODO index - check if present and if so, link
+-->
+{{/*  {{ if not .IsHome }}
+	<link rel="alternate" type="application/rss+xml" href="{{ "/index.xml" | urlize | absURL }}" title="{{ .Site.Title }}"/>
+{{ end }}  */}}
+
+{{/* TODO If we are publishing a podcast, we would reference it like this: */}}
+{{/*  <link rel="alternate" type="application/rss+xml" title="The Authentic German Learning Podcast: Deutsch lernen wie ein Baby | Learn German online | Personal Development" href="https://www.authenticgermanlearning.com/feed/podcast/" />  */}}

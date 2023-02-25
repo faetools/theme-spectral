@@ -1,0 +1,38 @@
+<!--
+    This partial generates a title for the page that is good for SEO.
+-->
+
+<!--
+    We may want to define the seo title explicitly.
+    If not, we'll fall back to the link title and after that the actual title.
+    Accidental extra spaces are ignored.
+-->
+{{ $title := .Params.seotitle | default .LinkTitle | default .Title | replaceRE "\\s+" " " | replaceRE "\\A\\s+|\\s+\\z" "" }}
+
+<!-- Google shows approximately 50 to 70 characters in the SERPs. -->
+{{ $maxTitleLen := 70 }}
+
+{{ $tooLong := sub (len $title) $maxTitleLen }}
+{{ if gt $tooLong 0 }}
+    {{/*  {{ warnf "Title %q is %d characters too long" $title $tooLong }}  */}}
+{{ end }}
+
+{{ with .Params.subtitle }}
+    <!-- We may want to add the subtitle. -->
+    {{ $expanded := printf "%s: %s" $title . }}
+
+    <!-- Only expand the title if it's not too long. -->
+    {{ if le (len $expanded) $maxTitleLen }}
+        {{ $title = $expanded }}
+    {{ end }}
+{{ end }}
+
+<!-- We may want to add the website title. -->
+{{ $expanded := printf "%s | %s" $title .Site.Title }}
+
+<!-- Only expand the title if it's not too long. -->
+{{ if le (len $expanded) $maxTitleLen }}
+    {{ $title = $expanded }}
+{{ end }}
+
+{{ return $title }}

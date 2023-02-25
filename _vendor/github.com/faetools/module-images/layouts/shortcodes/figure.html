@@ -1,0 +1,124 @@
+<!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html) -->
+<figure
+	{{- with .Get "id" }} id="{{ . }}"{{ end -}}
+	{{- with .Get "class" }} class="{{ . }}"{{ end -}}
+	>
+	{{- $alt := .Get "alt" |
+		default (.Get "caption" | markdownify | plainify) |
+		default (.Get "title") -}}
+
+	{{/*
+		Render the image HTML.
+		NOTE: We are not passing the class parameter
+		as this gets applied to the figure element instead.
+	*/}}
+	{{- $imgHTML := partial "img" (dict
+		"Page" .Page.Page
+		"Title" (.Get "title")
+		"Text" $alt
+		"PlainText" $alt
+		"Destination" (.Get "src")
+		"IsBlock" (.Get "isBlock")
+		"Ordinal" -1
+		"Width" (.Get "width")
+		"Height" (.Get "height")
+	) -}}
+
+	{{- with .Get "link" -}}
+		{{/* Link the image */}}
+		{{- partial "a" (dict
+			"Page" $.Page.Page
+			"Destination" .
+			"Text" $imgHTML
+			"PlainText" (plainify $imgHTML)
+			"Target" ($.Get "target")
+			"Rel" ($.Get "rel")
+		) -}}
+	{{- else -}}
+		{{- $imgHTML -}}
+	{{- end -}}
+
+    {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
+        <figcaption
+			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}
+			>
+			{{- $caption := "" -}}
+
+			{{/* Start with the title in markdown format */}}
+			{{- with .Get "title" -}}
+				{{- $caption = printf "#### %s" . -}}
+			{{- end -}}
+
+			{{/* Add the caption */}}
+			{{- with .Get "caption" -}}
+				{{- if $caption -}}
+					{{- $caption = printf "%s\n\n%s" $caption . -}}
+				{{- else -}}
+					{{- $caption = . -}}
+				{{- end -}}
+			{{- end -}}
+
+			{{/*
+				Render the caption as markdown,
+				remove superflous newlines since they don't work well with partial "a".
+			*/}}
+			{{- $caption = $caption |
+				markdownify |
+				replaceRE ">\n<" "><"|
+				replaceRE "\n$" "" |
+				safeHTML -}}
+			{{- $multilineCaption := hasPrefix $caption "<" -}}
+
+			{{- if not $multilineCaption -}}
+				<p>
+			{{- end -}}
+
+			{{- with $caption -}}
+				{{- $captionLink := $.Get "captionlink" -}}
+				{{- if $captionLink -}}
+					{{/* Link the entire caption */}}
+					{{- partial "a" (dict
+						"Page" $.Page.Page
+						"Destination" $captionLink
+						"Text" .
+						"PlainText" (plainify .)
+					) -}}
+				{{- else -}}
+					{{- . -}}
+				{{- end -}}
+			{{- end -}}
+
+			{{/* Add any atribution */}}
+			{{- with (.Get "attr" | markdownify | safeHTML) -}}
+				{{/*
+					If caption spans multiple lines, the attribution is in its own paragraph.
+					Otherwise, it is appended to the caption paragraph.
+				*/}}
+				{{- if $multilineCaption -}}
+					<p>
+				{{- end -}}
+
+				{{- $link := $.Get "attrlink" -}}
+				{{- if $link -}}
+					{{/* Add attribution with link  */}}
+					{{- partial "a" (dict
+						"Page" $.Page.Page
+						"Destination" $link
+						"Text" .
+						"PlainText" (plainify .)
+					) -}}
+				{{- else -}}
+					{{- . -}}
+				{{- end -}}
+
+				{{- if $multilineCaption -}}
+					</p>
+				{{- end -}}
+			{{- end -}}
+
+			{{- if not $multilineCaption -}}
+				</p>
+			{{- end -}}
+        </figcaption>
+    {{- end -}}
+</figure>{{ "" -}}

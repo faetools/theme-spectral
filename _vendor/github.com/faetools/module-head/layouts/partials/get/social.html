@@ -1,0 +1,11 @@
+<!--
+	This partial transforms a list of social media links into a map so we can easily get the ID, link and weight.
+-->
+
+{{ $map := slice }}
+
+{{ with site.Params.social }}
+	{{ $map = partialCached "social/to-map" . . }}
+{{ end }}
+
+{{ return $map }}

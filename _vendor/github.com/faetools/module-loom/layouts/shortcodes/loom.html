@@ -1,0 +1,5 @@
+{{- $id := .Get 0 | default (.Get "id") -}}
+
+<div class="loom">
+	<iframe src="https://www.loom.com/embed/{{ $id }}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+</div>

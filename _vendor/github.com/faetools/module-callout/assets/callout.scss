@@ -1,0 +1,14 @@
+.callout {
+	// .figure
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+
+	border-radius: 3px;
+	padding: 1rem;
+	display: flex;
+}
+
+.callout-text {
+	white-space: pre-wrap;
+	width: 100%;
+}

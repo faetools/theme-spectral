@@ -1,0 +1,27 @@
+details {
+	&>summary {
+		// visualize that clicking is possible
+		cursor: pointer;
+
+		// display headings as list items
+		// this makes them have the icon
+		&>* {
+			display: list-item;
+		}
+
+		// display summary as inline block if it has children
+		// this removes the icon so we don't have two
+		&:has(*) {
+			display: inline-block;
+		}
+	}
+
+	// add padding if nested
+	& details {
+		padding-top: 1em;
+	}
+}
+
+.indented {
+	padding-left: 1.5em;
+}

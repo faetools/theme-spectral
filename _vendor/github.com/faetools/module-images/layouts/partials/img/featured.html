@@ -1,0 +1,73 @@
+<!---
+	This partial returns the featured image of a page.
+--->
+
+<!--
+	Collect all featured media.
+-->
+{{ $media := slice }}
+{{ with .Params.featuredMedia }}
+	{{ $media = $media | append . }}
+{{ end }}
+{{ with .Params.featured }}
+	{{ $media = $media | append . }}
+{{ end }}
+
+{{ $imgPath := "" }}
+{{ $imgName := "" }}
+{{ range $media }}{{ if not $imgName }}
+	{{ $url := urls.Parse . }}
+	{{ $ext := path.Ext $url.Path }}
+	{{ if in (partial "img/exts") $ext }}
+		{{ $imgPath = . }}
+		{{ $imgName = path.Base $url.Path }}
+	{{ end }}
+{{ end }}{{ end }}
+
+{{ $images := newScratch }}
+
+{{ if $imgPath }}
+	<!-- Get the images. -->
+	{{ $imgs := partial "img/get" (dict "Path" $imgPath "Page" . "SkipCompression" true)  }}
+
+	{{ with $imgs }}{{ with index . 0 }}
+		{{ $images.Set "alt" (
+			$imgName |
+			strings.TrimSuffix (path.Ext $imgName) |
+			humanize
+		)}}
+
+		{{ if eq .MediaType.SubType "svg" }}
+			{{ $images.Set "default" . }}
+			{{ $images.Set "facebook" . }}
+			{{ $images.Set "twitter" . }}
+		{{ else }}
+			{{ $ext := path.Ext $imgName }}
+			{{ $imgName = $imgName | strings.TrimSuffix $ext }}
+
+			{{ $images.Set "default" (partial "img/compress" (dict
+				"Image" .
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink $imgName "-df" $ext)
+			)) }}
+			{{ $images.Set "facebook" (partial "img/compress" (dict
+				"Image" (.Fill "1200x630 Center")
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink $imgName "-fb" $ext)
+			)) }}
+			{{ $images.Set "twitter" (partial "img/compress" (dict
+				"Image" (.Fill "1024x512 Center")
+				"Format" .MediaType.SubType
+				"Name" (print $.RelPermalink $imgName "-tw" $ext)
+			)) }}
+		{{ end }}
+	{{ end }}{{ else}}
+		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+			{{ errorf "%s is missing a featured image." $.Page }}
+		{{ end }}
+	{{ end }}
+{{ else if and site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+	{{ warnf "%s is missing a featured image." .Page }}
+{{ end }}
+
+{{ return $images.Values }}

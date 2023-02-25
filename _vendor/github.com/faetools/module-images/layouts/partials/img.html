@@ -1,0 +1,36 @@
+{{- $imgs := partial "img/get" (dict
+	"Path" .Destination
+	"Page" .Page
+	"Width" .Width
+	"Height" .Height
+) -}}
+
+<picture>
+	{{- $img := index $imgs 0 -}}
+
+	{{- $width := .Width -}}
+	{{- $height := .Height -}}
+
+	{{- if ne "svg" $img.MediaType.SubType -}}
+		{{- $width = $width | default $img.Width -}}
+		{{- $height = $height | default $img.Height -}}
+	{{- end -}}
+
+	{{/* Suggest other sources that may be more efficient. */}}
+	{{- range $i, $src := $imgs }}{{ if ne $i 0 -}}
+  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
+	{{- end }}{{ end -}}
+
+	{{/* Generate alt text out of the file name. */}}
+	{{- $alt := .Text | default (.Destination | replaceRE `\.[^\.]+$` "" | humanize) -}}
+
+	<img
+		{{- with .Class }} class="{{ . }}"{{ end -}}
+		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}
+		{{- with .Title}} title="{{ . }}"{{ end -}}
+		{{- with $alt }} alt="{{ . }}"{{ end -}}
+		{{- if true }} loading="lazy" decoding="async"{{ end -}}
+		{{- with $width }} width="{{ . }}"{{ end -}}
+		{{- with $height }} height="{{ . }}"{{ end -}}
+	>{{ "" -}}
+</picture>{{ "" -}}

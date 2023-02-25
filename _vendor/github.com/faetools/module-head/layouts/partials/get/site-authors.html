@@ -1,0 +1,84 @@
+{{ $authors := newScratch }}
+
+{{ with site.Params.authors }}{{ range $i, $v := . }}
+	{{ $author := newScratch }}
+	{{ $author.Set "index" $i }}
+
+	{{/* Set all values with the key and lowercase key. */}}
+	{{ range $k, $v := . }}
+		{{ $author.Set $k $v }}
+		{{ $author.Set (lower $k) $v }}
+	{{ end }}
+
+	{{/* Set all variations of first name. */}}
+	{{ with or ($author.Get "firstname") ($author.Get "givenname") }}
+		{{ $author.Set "firstname" . }}
+		{{ $author.Set "firstName" . }}
+		{{ $author.Set "givenname" . }}
+		{{ $author.Set "givenName" . }}
+	{{ end }}
+
+	{{/* Set all variations of last name. */}}
+	{{ with or ($author.Get "lastname") ($author.Get "familyName") }}
+		{{ $author.Set "lastname" . }}
+		{{ $author.Set "lastName" . }}
+		{{ $author.Set "familyname" . }}
+		{{ $author.Set "familyName" . }}
+	{{ end }}
+
+	{{/* Get a variation of full name. */}}
+	{{ $name := $author.Get "name" |
+		default ($author.Get "fullname") |
+		default ($author.Get "displayname")
+	}}
+
+	{{ if not $name }}
+		{{ if and ($author.Get "firstname") ($author.Get "lastname") }}
+			{{ $name = printf "%s %s" ($author.Get "firstname")	($author.Get "lastname") }}
+		{{ else }}
+			{{ warnf "no name specified for author %s" . }}
+		{{ end }}
+	{{ end }}
+
+	{{ with $name }}
+		{{ $author.Set "name" . }}
+		{{ $author.Set "fullname" . }}
+		{{ $author.Set "fullName" . }}
+
+		{{ if not ($author.Get "displayname") }}
+			{{ $author.Set "displayname" . }}
+			{{ $author.Set "displayName" . }}
+		{{ end }}
+	{{ end }}
+
+	{{ if not ($author.Get "id") }}
+		{{/*
+			According to the following, we shouldn't use a hash but we will since we don't have something better.
+			"Note that the {{ID}} component should not reveal personally identifiable or sensitive information (e.g., avoid using a username or email address, or hash+salt these values)."
+			Source: https://developer.yoast.com/features/schema/pieces/person/
+		*/}}
+		{{ with $author.Get "email" }}
+			{{ $author.Set "id" (md5 .) }}
+		{{ else }}
+			{{ $author.Set "id" (md5 $name) }}
+		{{ end }}
+	{{ end }}
+
+	{{ with $author.Get "social" }}
+		{{ $author.Set "social" (partialCached "social/to-map" . .) }}
+	{{ end }}
+
+	{{/* Add to slice of all authors */}}
+	{{ $authors.Add "byWeight" (slice $author.Values) }}
+
+	{{/* Allow getting author by name and ID */}}
+	{{ $authors.Set $name $author.Values }}
+	{{ $authors.Set ($author.Get "id") $author.Values }}
+
+	{{/* Allow getting author by email */}}
+	{{ with $author.Get "email" }}
+		{{ $authors.Set . $author.Values }}
+	{{ end }}
+{{ end }}{{ end }}
+
+{{ return $authors.Values }}

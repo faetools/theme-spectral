@@ -1,0 +1,111 @@
+{{ $bundles := partialCached "css-bundles" . .Lang }}
+
+<!-- Find out if we have a print stylesheet. -->
+{{ $hasPrint := false }}
+{{ range $key, $bundle := $bundles }}
+	{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+	{{ if or (not $sc) ($.HasShortcode $sc) }}
+		{{ if hasPrefix $key "print" }}
+			{{ $hasPrint = true }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{/* Collect shortcodes we have stylesheets for */}}
+{{ $shortcodes := slice }}
+{{ range $bundles }}{{ with index . "sc" }}
+	{{ $shortcodes = $shortcodes | append . }}
+{{ end }}{{ end }}
+
+{{/* Collect bundles for this page */}}
+{{ $pageBundles := newScratch }}
+
+{{ range $medium := slice "main" "tablet" "desktop" "print" "noscript" }}
+	{{ with index $bundles $medium }}
+		{{ $pageBundles.Add $medium (slice .) }}
+	{{ end }}
+
+	{{ range $shortcodes }}{{ if $.HasShortcode . }}
+		{{ with index $bundles (printf "%s-%s" $medium .) }}
+			{{ $pageBundles.Add $medium (slice .) }}
+		{{ end }}
+	{{ end }}{{ end }}
+{{ end }}
+
+{{/*
+	Connect the stylesheet, separate links for main, tablet, and desktop.
+	We must load them in order: main, table, desktop, shortcode, print.
+*/}}
+
+{{ range $pageBundles.Get "main" }}{{ with index . "bundle" }}
+	<link rel="stylesheet"
+		{{ if $hasPrint }} media="screen"{{ end }}
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+{{ end }}{{ end }}
+
+
+{{ range $pageBundles.Get "tablet" }}{{ with index . "bundle" }}
+	{{ $min := $.Site.Params.Style.MinTablet | default "600px" }}
+	<link rel="stylesheet"
+		media="screen and (min-width: {{ $min }})"
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+{{ end }}{{ end }}
+
+{{ range $pageBundles.Get "desktop" }}{{ with index . "bundle" }}
+	{{ $min := $.Site.Params.Style.MinDesktop | default "900px" }}
+	<link rel="stylesheet"
+		media="screen and (min-width: {{ $min }})"
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+{{ end }}{{ end }}
+
+{{ range $pageBundles.Get "print" }}{{ with index . "bundle" }}
+	<link rel="stylesheet"
+		media="print"
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+{{ end }}{{ end }}
+
+{{ range $pageBundles.Get "noscript" }}{{ with index . "bundle" }}
+	<noscript>
+		<link rel="stylesheet"
+		media="print"
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+	</noscript>
+{{ end }}{{ end }}
+
+<!--
+	Preload URLs to avoid chaining critical requests.
+	https://web.dev/codelab-preload-web-fonts/#preloading-web-fonts
+-->
+{{ range $pageBundles.Values }}{{ range . }}
+	{{ range index . "urls" }}
+		{{ $url := index . "url" }}
+
+		{{/*
+			We used to preload fonts.
+			However, we would get the following warning even with cache disabled:
+			"The resource <URL> was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+
+			That's fair, since it's unlikely the user will download all fonts, especially when their browser caches these resources.
+		*/}}
+		{{ $preload := not (hasPrefix $url "/fonts/") }}
+
+		{{/* Preload images defined in CSS */}}
+		{{ if $preload }}
+			{{ $type := index . "type" }}
+
+			<link
+				rel="preload"
+				href="{{ $url }}"
+				as="{{ $type.MainType }}"
+				{{/* the type might have a '+' in it */}}
+				{{ $type | printf "type=%q" | safeHTMLAttr }}
+				crossorigin>
+		{{ end }}
+	{{ end }}
+{{ end }}{{ end }}

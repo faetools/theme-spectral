@@ -1,0 +1,119 @@
+{{ if not .Destination }}
+	{{ warnf "%s has a link without destination (text: %q)" .Page .Text }}
+{{ else if not .Text }}
+	{{ warnf "%s has a link without text (destination: %q)" .Page .Destination }}
+{{ end }}
+
+{{- $title := .Title -}}
+{{- $dest := index (split .Destination "#") 0 -}}
+{{- $anchor := index (split .Destination "#") 1 -}}
+{{- $doNotLink := false -}}
+{{- $external := strings.HasPrefix $dest "http" -}}
+
+{{- $page := slice -}}
+{{- if and (not $dest) $anchor -}}
+	{{- $page = .Page -}}
+{{- end -}}
+
+{{- /* try to find the page */ -}}
+{{- if $dest }}{{ with or
+	(where site.Pages "RelPermalink" $dest)
+	(where site.Pages "Permalink" $dest)
+	(where site.Pages "Aliases" "intersect" (slice $dest))
+	(where site.Pages "Params.id" ($dest | strings.TrimPrefix "/"))
+}}{{ with index . 0 -}}
+	{{- $page = . -}}
+	{{- $dest = .RelPermalink -}}
+
+	{{- /* set the title according to the defined link title */ -}}
+	{{- if not $title -}}
+		{{- $title = .LinkTitle -}}
+	{{- end -}}
+{{- end }}{{ end }}{{ end -}}
+
+{{- /* don't link if it's internal but we can't find it */ -}}
+{{- if not (or $external $page) -}}
+	{{- $doNotLink = true -}}
+
+	{{/* If the destination is an ID, we just assume the destination has just not been published yet. */}}
+	{{- $isID := findRE `^/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$` $.Destination -}}
+
+	{{- if not $isID -}}
+		{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
+	{{- end -}}
+{{- end -}}
+
+{{- if $external }}{{ with site.Data.links -}}
+	{{- with index . $.Destination }}{{ with .data -}}
+		{{- if .doNotLink -}}
+			{{- $doNotLink = true -}}
+			{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
+		{{- end -}}
+
+		{{- /* set the title according to the web page itself */ -}}
+		{{- if not $title }}{{ $title = .title }}{{ end -}}
+
+		{{- /* was redirected, send people to the right link. */ -}}
+		{{- with .location }}{{ $dest = . }}{{ end -}}
+	{{- end }}{{ else }}{{ if not $page -}}
+		{{- warnf "external link %q does not appear in the link data" $.Destination -}}
+	{{- end }}{{ end -}}
+{{- end }}{{ end -}}
+
+{{- if $doNotLink -}}
+	{{- .Text | safeHTML -}}
+{{- else -}}
+	{{- $class := slice -}}
+	{{- with .Class -}}
+		{{- $class = $class | append . -}}
+	{{- end -}}
+
+	{{- if $external -}}
+		{{- $class = $class | append "external" -}}
+	{{- else if $dest -}}
+		{{- $class = $class | append "internal" -}}
+	{{- else if $anchor -}}
+		{{- $class = $class | append "anchor" -}}
+	{{- end -}}
+
+	{{- $href := $dest -}}
+	{{- with $anchor -}}
+		{{- $href = printf "%s#%s" $href . -}}
+	{{- end -}}
+
+	{{- $target := .Target -}}
+	{{- if $external -}}
+		{{/*
+			Open external links in a new tab
+			NOTE: This might not be a good reason, see: https://css-tricks.com/use-target_blank/#aa-a-bad-reason-internal-links-and-external-links-are-different
+			*/}}
+		{{- $target = "_blank" -}}
+	{{- end -}}
+
+	{{- $rel := .Rel -}}
+	{{- if $external -}}
+		{{/* Protects site from malicious intentions (specifically, the phishing attack called reverse tabnabbing) */}}
+		{{- $rel = $rel | default "noopener" -}}
+	{{- end -}}
+
+	<a
+		{{- /* Link to the destination we have calculated */ -}}
+		{{- with $href }} href="{{ . }}"{{ end -}}
+
+		{{- /* Add the title we have determined */ -}}
+		{{- with $title }} title="{{ . }}"{{ end -}}
+
+		{{- /* Add all classes for custom styling */ -}}
+		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}
+
+		{{- with $target }} target="{{ . }}"{{ end -}}
+		{{- with $rel }} rel="{{ . }}"{{ end -}}
+		{{- with .Download }}
+			{{- if or (eq . "true") (eq . true) }} download
+			{{- else }} download="{{ . }}"
+			{{- end -}}
+		{{- end -}}
+
+	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
+	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}</a>
+{{- end -}}

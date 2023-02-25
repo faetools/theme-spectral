@@ -1,0 +1,16 @@
+module:
+  imports:
+    - path: github.com/faetools/module-head
+    - path: github.com/faetools/module-loom
+    - path: github.com/faetools/module-color
+    - path: github.com/faetools/module-callout
+    - path: github.com/faetools/module-toc
+    - path: github.com/faetools/module-render-link
+    - path: github.com/faetools/module-giphy
+    - path: github.com/faetools/module-formspree
+    - path: github.com/faetools/module-images
+    - path: github.com/faetools/module-stripe
+    - path: github.com/faetools/module-paypal
+    - path: github.com/faetools/module-columns
+    - path: github.com/faetools/module-toggle
+    - path: github.com/faetools/module-spotify

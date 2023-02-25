@@ -1,0 +1,9 @@
+{{/* The last element is this page. */}}
+{{ $out := slice . }}
+
+{{ if not .IsHome }}
+	{{/* Prepend the breadcrumbs of the parent. */}}
+	{{ $out = (partial "breadcrumbs/pages" .Parent) | append . }}
+{{ end }}
+
+{{ return $out }}

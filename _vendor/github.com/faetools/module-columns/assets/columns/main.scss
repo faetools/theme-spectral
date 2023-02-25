@@ -1,0 +1,20 @@
+// credit: https://smolcss.dev/#smol-flexbox-grid
+
+.columns {
+	--min: 20ch;
+	--gap: 1rem;
+
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--gap);
+
+	&>* {
+		flex: 1 1 var(--min);
+	}
+
+	img {
+		// width should not be larger than the parent
+		max-width: 100%;
+		height: auto;
+	}
+}

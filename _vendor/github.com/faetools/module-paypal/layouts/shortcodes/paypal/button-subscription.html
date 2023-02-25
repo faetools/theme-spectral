@@ -1,0 +1,49 @@
+{{ $id := .Get 0 | default (.Get "id") }}
+{{ $clientID := .Site.Params.PayPal.ClientID | default "sb" }}
+
+{{ if eq $clientID "sb" }}
+	{{ warnf "PayPal client ID not defined, running in sandbox mode" }}
+{{ end }}
+
+{{ if not $id }}
+	{{ errorf "paypal/button-subscription id not defined on %s" .Page.Path }}
+{{ end }}
+
+{{ $sdkSrc := printf "https://www.paypal.com/sdk/js?client-id=%s&vault=true&intent=subscription" $clientID }}
+
+<div id="paypal-button-container-{{ $id }}"></div>
+
+{{ $flag := "paypal-subscription-script-injected" }}
+{{ if not ($.Page.Scratch.Get $flag) }}
+	{{/*
+		Download PayPal SDK to check if the client ID is valid.
+		NOTE: We ran into problems using a local copy of the the SDK.
+	*/}}
+	{{ with (resources.GetRemote $sdkSrc).Err }}{{ if ne .Data.StatusCode 200 }}
+		{{ errorf "Couldn't fetch PayPal SDK from %s, got %s with body:\n%s" $sdkSrc .Data.Status .Data.Body }}
+	{{ end }}{{ end }}
+
+	<script
+		src="{{ $sdkSrc }}"
+		data-sdk-integration-source="button-factory"
+	></script>
+
+	{{ $.Page.Scratch.Set $flag true }}
+{{ end }}
+
+<script>
+  paypal.Buttons({
+      style: {
+          shape: '{{ .Get "shape" | default "rect" }}',
+          color: '{{ .Get "color" | default "blue" }}',
+          layout: '{{ .Get "layout" | default "horizontal" }}',
+          label: '{{ .Get "label" | default "paypal" }}'
+      },
+      createSubscription: function(data, actions) {
+        return actions.subscription.create({
+          /* Creates the subscription */
+          plan_id: '{{ $id }}'
+        });
+      },
+  }).render('#paypal-button-container-{{ $id }}'); // Renders the PayPal button
+</script>

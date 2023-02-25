@@ -1,0 +1,112 @@
+<!---
+	This partial compresses an image so it's always of a low enough size as is recommended for web.
+--->
+
+{{ $original := .Image }}
+
+<!-- OPTIONS -->
+
+{{ $format := .Format | default "webp" }}
+
+<!-- We want our image to be at most 200kb. -->
+{{ $max_file_size := 200000 }}
+
+{{/*
+	TODO
+	- custom settings via config
+	- custom setting for location e.g. in an article vs. featured image
+*/}}
+<!-- We want the image to have maximally 1500 width and 900 height. -->
+{{ $max_width := 700 }}<!-- Instead of 1500 just because we don't want it that big. -->
+{{ $max_height := 500 }}}<!-- Instead of 900 just because we don't want it that big. -->
+
+<!-- PROGRAM -->
+
+{{/* Calculate width and height */}}
+{{ $width  := .Width  | default $max_width  | int }}
+{{ $height := .Height | default $max_height | int }}
+
+{{ if and (not .Width) (not .Height) }}
+	{{/*
+		Get the maximum ratio by which to shrink the image.
+		Do not expand the image.
+	*/}}
+	{{ $ratio := math.Max (math.Min
+		(div $original.Width (float $max_width))
+		(div $original.Height (float $max_height)))
+		1.0
+	}}
+
+	{{/* Determine the new dimensions according to the maximum shrink ratio */}}
+	{{ $width = div $original.Width $ratio | math.Round | int }}
+	{{ $height = div $original.Height $ratio | math.Round | int }}
+{{ else if and .Width .Height }}
+	{{/* Respect the user's input */}}
+{{ else if .Width }}
+	{{/* Calculate the height according to the width */}}
+	{{ $height = div (mul $original.Height $width) $original.Width | math.Round | int }}
+{{ else if .Height }}
+	{{/* Calculate the width according to the height */}}
+	{{ $width = div (mul $original.Width $height) $original.Height | math.Round | int }}
+{{ end }}
+
+<!--
+    Define boundaries on the quality we choose.
+    Note: We want the highest image quality where the image size is still below our $max_file_size.
+    $lower_q will always give an image size below our maximum, $upper_q maybe.
+-->
+{{ $lower_q := 0 }}
+{{ $upper_q := 100 }}
+
+<!-- We increase our lower bound or increase our upper bound until they are the same. -->
+{{ $img := $original }}
+{{ range $i := seq 0 8 }}
+    {{ if ne $lower_q $upper_q }} <!-- If they are equal, we are done. -->
+
+        <!-- Check quality 100 at first iteration so we don't waste time on all the images who are already small. -->
+        {{ $quality := 100 }}
+        {{ if ne $i 0 }}
+            <!-- Test the quality value in the middle between our bounds. -->
+            {{ $quality = add $lower_q (div (sub $upper_q $lower_q) 2 ) }} <!-- lower + (upper - lower)/2 -->
+
+            <!--
+                Make sure we stay within the bounds and test a new quality value.
+                With this check, we also make sure quality from within the [1, 100] range.
+                We don't combine the checks with "else if" because the bounds could have a difference of 1 - then we want to test the upper bound.
+            -->
+            {{ if ge $quality $upper_q }}
+                {{ $quality = sub $upper_q 1 }}
+            {{ end }}
+            {{ if le $quality $lower_q }}
+                {{ $quality = add $lower_q 1 }}
+            {{ end }}
+        {{ end }}
+
+        <!-- Generate a new image with selected quality and convert to a different format. -->
+		{{ $options := printf "%dx%d q%d Smart %s" $width $height $quality $format }}
+        {{ $new_image := $original.Fill $options }}
+
+        <!-- Check the size of the new image. This line is a bit of a hack, but it seems we have no choice, see: https://discourse.gohugo.io/t/get-processed-image-file-size/13817/4 -->
+        {{ $sizeInBytes := len $new_image.Content }}
+
+        <!-- Debugging. -->
+        {{ if le $sizeInBytes 1 }}
+            {{ errorf "For some reason, resized image %s with options %s has file size %d." $original.Name $options $sizeInBytes }}
+        {{ end }}
+
+        <!-- Define new upper and lower bounds, save the image if the file size is not too large. -->
+        {{ if le $sizeInBytes $max_file_size }}
+            {{ $img     = $new_image }}
+            {{ $lower_q = $quality }}
+        {{ else }}
+            {{ $upper_q = sub $quality 1 }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<!-- Rename the image. -->
+{{ if and $img .Name }}
+	{{ $img = $img | resources.Copy .Name }}
+{{ end }}
+
+{{ return $img }}

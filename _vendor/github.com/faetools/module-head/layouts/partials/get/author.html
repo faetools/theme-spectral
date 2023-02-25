@@ -1,0 +1,8 @@
+{{ $author := dict }}
+{{ $authors := partialCached "get/site-authors" site site }}
+
+{{ with .Params.author }}{{ with index $authors . }}
+	{{ $author = . }}
+{{ end }}{{ end }}
+
+{{ return $author }}

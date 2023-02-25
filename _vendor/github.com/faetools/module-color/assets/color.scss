@@ -1,0 +1,73 @@
+// we might need this as an override
+// mark.default-color {
+// 	color: rgba(55, 53, 47, 1);
+// }
+
+// :not(mark).default-color {
+// 	color: inherit;
+// 	fill: inherit;
+// }
+
+$colors: (
+	"gray": rgba(120, 119, 116, 1),
+	"brown": rgba(159, 107, 83, 1),
+	"orange": rgba(217, 115, 13, 1),
+	"yellow": rgba(203, 145, 47, 1),
+	"teal": rgba(68, 131, 97, 1),
+	"blue": rgba(51, 126, 169, 1),
+	"purple": rgba(144, 101, 176, 1),
+	"pink": rgba(193, 76, 138, 1),
+	"red": rgba(212, 76, 71, 1),
+);
+
+@each $name,
+$color in $colors {
+	.#{$name} {
+		color: $color;
+		fill: $color;
+	}
+}
+
+
+$background-colors: (
+	"gray": rgba(241, 241, 239, 1),
+	"brown": rgba(244, 238, 238, 1),
+	"orange": rgba(251, 236, 221, 1),
+	"yellow": rgba(251, 243, 219, 1),
+	"teal": rgba(237, 243, 236, 1),
+	"blue": rgba(231, 243, 248, 1),
+	"purple": rgba(244, 240, 247, 0.8),
+	"pink": rgba(249, 238, 243, 0.8),
+	"red": rgba(253, 235, 236, 1),
+);
+
+@each $name,
+$color in $background-colors {
+	.#{$name}_background {
+		background: $color;
+		color: contrast($color);
+	}
+}
+
+/* TODO use select-value colors */
+
+$select-value-background-colors: (
+	"pink": rgba(245, 224, 233, 1),
+	"purple": rgba(232, 222, 238, 1),
+	"green": rgba(219, 237, 219, 1),
+	"gray": rgba(227, 226, 224, 1),
+	"opaquegray": rgba(255, 255, 255, 0.0375),
+	"orange": rgba(250, 222, 201, 1),
+	"brown": rgba(238, 224, 218, 1),
+	"red": rgba(255, 226, 221, 1),
+	"yellow": rgba(253, 236, 200, 1),
+	"blue": rgba(211, 229, 239, 1),
+);
+
+@each $name,
+$color in $select-value-background-colors {
+	.select-value-color-#{$name} {
+		background-color: $color;
+		color: contrast($color);
+	}
+}

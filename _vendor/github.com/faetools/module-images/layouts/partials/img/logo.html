@@ -1,0 +1,16 @@
+<!---
+	This partial returns the first defined website logo.
+--->
+
+{{ $key := site }}
+{{ if eq (printf "%T" .) "map[string]interface {}" }}
+	{{ $key = . }}
+{{ end }}
+
+{{ $logo := dict }}
+
+{{ with partialCached "img/logos" . $key }}
+	{{ $logo = index . 0 }}
+{{ end }}
+
+{{ return $logo }}

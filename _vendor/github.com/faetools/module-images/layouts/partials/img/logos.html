@@ -1,0 +1,35 @@
+<!---
+	This partial returns the website logos.
+--->
+
+{{ $skipCompression := false }}
+{{ if eq (printf "%T" .) "map[string]interface {}" }}
+	{{ $skipCompression = .SkipCompression }}
+{{ end }}
+
+{{ $media := slice }}
+{{ with site.Params.logo }}
+	{{ $media = $media | append . }}
+{{ end }}
+
+{{ $logos := slice }}
+
+{{ with $media }}{{ range . }}
+	{{ $name := . | strings.TrimSuffix (path.Ext .) }}
+
+	{{ with partial "img/get" (dict
+		"Path" .
+		"Name" $name
+		"Page" site.Home
+		"SkipCompression" $skipCompression
+		) }}
+
+		{{ $logos = $logos | append (dict
+			"formats" .
+			"alt" ($name | humanize)) }}
+	{{ else }}
+		{{ errorf "Please put '%s' in the 'content' folder." . }}
+	{{ end }}
+{{ end }}{{ end }}
+
+{{ return $logos }}

@@ -1,0 +1,5 @@
+<!-- TODO to be deleted in favor of JS and CSS bundler -->
+{{- if .HasShortcode "tex" }}
+<script defer src="{{ .Site.BaseURL }}katex/katex.js"></script>
+<script defer src="{{ .Site.BaseURL }}katex/auto-render.js" onload="renderMathInElement(document.body)"></script>
+{{- end }}

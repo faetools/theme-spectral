@@ -1,0 +1,70 @@
+{{/*
+	This partial transforms a list of social media links into a map so we can easily get the ID, link and weight.
+	TODO its own module
+*/}}
+
+{{ $social := newScratch }}
+{{ $social.Set "links" . }}
+
+{{ range $i, $link := . }}
+	{{ $s := newScratch }}
+
+	{{ $url := urls.Parse $link }}
+
+	{{/* Extract the ID out of the link */}}
+	{{ $id := $url.Path |
+		strings.TrimSuffix "/" |
+		replaceRE `^.*\/` "" }}
+
+	{{/* Get the name of the service */}}
+	{{ $name := $url.Host |
+		replaceRE `^(www\.|api\.|)` "" |
+		replaceRE `\..*$` "" |
+		title }}
+
+	{{ $icon := printf "fab fa-%s" (lower $name) }} }}
+	{{ $followURL := $link }}
+
+	{{/* Transform the names of special cases */}}
+	{{ if eq $name "Linkedin" }}{{ $name = "LinkedIn" }}{{ end }}
+	{{ if eq $name "Github" }}{{ $name = "GitHub" }}{{ end }}
+	{{ if eq $name "Whatsapp" }}{{ $name = "WhatsApp" }}{{ end }}
+
+	{{ if in $link "www.facebook.com/groups/" }}
+		{{ $name = "Facebook Group" }}
+		{{ $icon = "fa fa-users" }}
+	{{ end }}
+
+	{{ if eq $name "Youtube" }}
+		{{ $name = "YouTube" }}
+
+		{{/* prompt user to subscribe  */}}
+		{{ $followURL = print "https://" $url.Host $url.Path "?sub_confirmation=1" }}
+	{{ end }}
+
+	{{ if eq $name "Twitter" }}
+		{{/* prompt user to follow */}}
+		{{ $followURL = print "https://twitter.com/intent/follow?screen_name=" $id }}}
+	{{ end }}
+
+	{{ if eq $name "WhatsApp" }}
+		{{ warnf "TODO: smart implementation of WhatsApp" }}
+		{{/*  {{ $source := $.Permalink | querify "source" }}
+		<!-- TODO i18n -->
+		{{ $text := printf "Hi, I was just looking at %s. I wanted to send you this message: " $.Permalink | querify "text" | replaceRE "\\+" "%20" }}
+		{{ $link = printf "%s&%s&%s" $link $text $source }}  */}}
+	{{ end }}
+
+	{{ $s.Set "id" $id }}
+	{{ $s.Set "name" $name }}
+	{{ $s.Set "link" $link }}
+	{{ $s.Set "followURL" $followURL }}
+	{{ $s.Set "icon_class" $icon }}}
+	{{ $s.Set "weight" (add $i 1) }}
+
+	{{ $social.Add "byWeight" (slice $s.Values) }}
+	{{ $social.Set $name $s.Values }}
+	{{ $social.Set (lower $name) $s.Values }}
+{{ end }}
+
+{{ return $social.Values }}
