@@ -1,11 +1,27 @@
-{{ $jquery := resources.Get "js/jquery.min.js" }}
-{{ $jquery_scrollex := resources.Get "js/jquery.scrollex.min.js" }}
-{{ $jquery_scrolly := resources.Get "js/jquery.scrolly.min.js" }}
-{{ $browser := resources.Get "js/browser.min.js" }}
-{{ $breakpoints := resources.Get "js/breakpoints.min.js" }}
-{{ $util := resources.Get "js/util.js" }}
-{{ $main := resources.Get "js/main.js" }}
+{{ $jsSlice := slice }}
 
-{{ $js := slice $jquery $jquery_scrollex $jquery_scrolly $browser $breakpoints $util $main | resources.Concat "js/bundle.js" | minify | fingerprint "sha512" }}
+{{/*  TODO replace with  resources.Match "js/**.js" and see if it still works, maybe put in some hard coded weights (e.g. for jquery) */}}
+{{ range slice
+	"js/jquery.min.js"
+	"js/jquery.scrollex.min.js"
+	"js/jquery.scrolly.min.js"
+	"js/browser.min.js"
+	"js/breakpoints.min.js"
+	"js/util.js"
+	"js/main.js"
+ }}
+	{{ $js := resources.Get . }}
+	{{ if not $js }}
+		{{ errorf "Could not find resource %q" . }}
+	{{ end }}
 
-<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+	{{ $jsSlice = $jsSlice | append $js }}
+{{ end }}
+
+
+{{ $js := $jsSlice | resources.Concat "js/bundle.js" | minify | fingerprint "sha256" }}
+
+<script
+	src="{{ $js.RelPermalink }}"
+	{{ printf "integrity=%q" $js.Data.Integrity | safeHTMLAttr -}}
+></script>
