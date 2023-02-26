@@ -1,7 +1,6 @@
 <section
 	{{- with .Get "id"}} id="{{ . }}"{{ end }}
-	{{- with .Get "class"}} class="{{ . }}"{{ end -}}
-	>
+	class="wrapper{{ with .Get "class"}} {{ . }}{{ end }}">
 	{{ if .Get "wrap-inner" }}
 	<div class="inner">
 	{{ end }}

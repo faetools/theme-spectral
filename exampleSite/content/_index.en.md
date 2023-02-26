@@ -12,7 +12,7 @@ rename sections to something more meaningful
 have id be a parameter
 -->
 
-{{< spectral/section id="one" class="wrapper style1 special" wrap-inner=true >}}
+{{< spectral/section id="one" class="style1 special" wrap-inner=true >}}
 
 {{< spectral/header >}}
 
@@ -32,7 +32,7 @@ Aliquam ut ex ut augue consectetur interdum. Donec amet imperdiet eleifend fring
 
 
 
-{{< spectral/section id="two" class="wrapper alt style2" >}}
+{{< spectral/section id="two" class="alt style2" >}}
 
 {{< spectral/section-spotlight >}}
 
@@ -67,7 +67,7 @@ Aliquam ut ex ut augue consectetur interdum. Donec hendrerit imperdiet. Mauris e
 {{< /spectral/section >}}
 
 
-{{< spectral/section id="three" class="wrapper style3 special" wrap-inner=true >}}
+{{< spectral/section id="three" class="style3 special" wrap-inner=true >}}
 
 {{< spectral/header >}}
 
@@ -155,7 +155,7 @@ Aliquam ut ex ut augue consectetur interdum endrerit imperdiet amet eleifend fri
 {{< /spectral/cta >}}
 
 
-{{< spectral/section id="contact" class="wrapper style5" wrap-inner=true >}}
+{{< spectral/section id="contact" class="style5" wrap-inner=true >}}
 
 {{< spectral/header >}}
 
@@ -165,6 +165,7 @@ Leave us a message.
 
 {{< /spectral/header >}}
 
+<!-- TODO: clean up html -->
 
 {{< formspree `mqkoqrrj` >}}
 
@@ -172,18 +173,18 @@ Leave us a message.
 <div class="row gtr-uniform">
 	<input type="hidden" name="subject" value="New Submission!"/>
     <div class="col-6 col-12-xsmall">
-		<input type="text" name="name" id="name" value="" placeholder="Name" class="tp-text" required />
+		<input type="text" name="name" id="name" value="" placeholder="Name" class="tp-text" required>
     </div>
     <div class="col-6 col-12-xsmall">
-		<input type="email" name="email" id="email" value="" placeholder="Email" class="tp-email" required />
+		<input type="email" name="email" id="email" value="" placeholder="Email" class="tp-email" required>
     </div>
     <div class="col-12">
         <textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
     </div>
     <div class="col-12">
 		<ul class="actions">
-			<li><input type="submit" value="Send" class="primary tp-submit" /></li>
-			<li><input type="reset" value="Reset" class="tp-reset"/></li>
+			<li><input type="submit" value="Send" class="primary tp-submit"></li>
+			<li><input type="reset" value="Reset" class="tp-reset"></li>
 		</ul>
     </div>
 </div>
