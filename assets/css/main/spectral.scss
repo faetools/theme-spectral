@@ -1821,9 +1821,9 @@ label {
 	margin: 0 0 1em 0;
 }
 
-input[type="text"],
-input[type="password"],
-input[type="email"],
+input.tp-text,
+input.tp-password,
+input.tp-email,
 select,
 textarea {
 	-moz-appearance: none;
@@ -1841,17 +1841,17 @@ textarea {
 	width: 100%;
 }
 
-input[type="text"]:invalid,
-input[type="password"]:invalid,
-input[type="email"]:invalid,
+input.tp-text:invalid,
+input.tp-password:invalid,
+input.tp-email:invalid,
 select:invalid,
 textarea:invalid {
 	box-shadow: none;
 }
 
-input[type="text"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus,
+input.tp-text:focus,
+input.tp-password:focus,
+input.tp-email:focus,
 select:focus,
 textarea:focus {
 	box-shadow: 0 0 0 2px #21b2a6;
@@ -1874,9 +1874,9 @@ select::-ms-expand {
 	display: none;
 }
 
-input[type="text"],
-input[type="password"],
-input[type="email"],
+input.tp-text,
+input.tp-password,
+input.tp-email,
 select {
 	height: 2.75em;
 }
@@ -1885,8 +1885,8 @@ textarea {
 	padding: 0.75em 1em;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
+input.tp-checkbox,
+input.tp-radio {
 	-moz-appearance: none;
 	-webkit-appearance: none;
 	-ms-appearance: none;
@@ -1899,8 +1899,8 @@ input[type="radio"] {
 	z-index: -1;
 }
 
-input[type="checkbox"]+label,
-input[type="radio"]+label {
+input.tp-checkbox+label,
+input.tp-radio+label {
 	text-decoration: none;
 	color: #fff;
 	cursor: pointer;
@@ -1912,8 +1912,8 @@ input[type="radio"]+label {
 	position: relative;
 }
 
-input[type="checkbox"]+label:before,
-input[type="radio"]+label:before {
+input.tp-checkbox+label:before,
+input.tp-radio+label:before {
 	-moz-osx-font-smoothing: grayscale;
 	-webkit-font-smoothing: antialiased;
 	font-family: FontAwesome;
@@ -1922,8 +1922,8 @@ input[type="radio"]+label:before {
 	text-transform: none !important;
 }
 
-input[type="checkbox"]+label:before,
-input[type="radio"]+label:before {
+input.tp-checkbox+label:before,
+input.tp-radio+label:before {
 	background: rgba(144, 144, 144, 0.25);
 	border-radius: 3px;
 	content: '';
@@ -1937,23 +1937,23 @@ input[type="radio"]+label:before {
 	width: 1.65em;
 }
 
-input[type="checkbox"]:checked+label:before,
-input[type="radio"]:checked+label:before {
+input.tp-checkbox:checked+label:before,
+input.tp-radio:checked+label:before {
 	background: #2e3842;
 	color: #fff;
 	content: '\f00c';
 }
 
-input[type="checkbox"]:focus+label:before,
-input[type="radio"]:focus+label:before {
+input.tp-checkbox:focus+label:before,
+input.tp-radio:focus+label:before {
 	box-shadow: 0 0 0 2px #21b2a6;
 }
 
-input[type="checkbox"]+label:before {
+input.tp-checkbox+label:before {
 	border-radius: 3px;
 }
 
-input[type="radio"]+label:before {
+input.tp-radio+label:before {
 	border-radius: 100%;
 }
 
@@ -2254,17 +2254,17 @@ ul.actions.fit.stacked {
 		padding-top: 0;
 	}
 
-	ul.actions:not(.fixed) li input[type="submit"],
-	ul.actions:not(.fixed) li input[type="reset"],
-	ul.actions:not(.fixed) li input[type="button"],
+	ul.actions:not(.fixed) li input.tp-submit,
+	ul.actions:not(.fixed) li input.tp-reset,
+	ul.actions:not(.fixed) li input.tp-button,
 	ul.actions:not(.fixed) li button,
 	ul.actions:not(.fixed) li .button {
 		width: 100%;
 	}
 
-	ul.actions:not(.fixed) li input[type="submit"].icon:before,
-	ul.actions:not(.fixed) li input[type="reset"].icon:before,
-	ul.actions:not(.fixed) li input[type="button"].icon:before,
+	ul.actions:not(.fixed) li input.tp-submit.icon:before,
+	ul.actions:not(.fixed) li input.tp-reset.icon:before,
+	ul.actions:not(.fixed) li input.tp-button.icon:before,
 	ul.actions:not(.fixed) li button.icon:before,
 	ul.actions:not(.fixed) li .button.icon:before {
 		margin-left: -0.5em;
@@ -2375,9 +2375,9 @@ table.alt tfoot {
 
 /* Button */
 
-input[type="submit"],
-input[type="reset"],
-input[type="button"],
+input.tp-submit,
+input.tp-reset,
+input.tp-button,
 button,
 .button {
 	-moz-appearance: none;
@@ -2762,9 +2762,9 @@ button,
 	color: #ffffff;
 }
 
-.wrapper.style1 input[type="text"],
-.wrapper.style1 input[type="password"],
-.wrapper.style1 input[type="email"],
+.wrapper.style1 input.tp-text,
+.wrapper.style1 input.tp-password,
+.wrapper.style1 input.tp-email,
 .wrapper.style1 select,
 .wrapper.style1 textarea {
 	background-color: rgba(255, 255, 255, 0.075);
@@ -2779,18 +2779,18 @@ button,
 	background: #21b2a6;
 }
 
-.wrapper.style1 input[type="checkbox"]+label,
-.wrapper.style1 input[type="radio"]+label {
+.wrapper.style1 input.tp-checkbox+label,
+.wrapper.style1 input.tp-radio+label {
 	color: #c8ece9;
 }
 
-.wrapper.style1 input[type="checkbox"]+label:before,
-.wrapper.style1 input[type="radio"]+label:before {
+.wrapper.style1 input.tp-checkbox+label:before,
+.wrapper.style1 input.tp-radio+label:before {
 	background: rgba(255, 255, 255, 0.075);
 }
 
-.wrapper.style1 input[type="checkbox"]:checked+label:before,
-.wrapper.style1 input[type="radio"]:checked+label:before {
+.wrapper.style1 input.tp-checkbox:checked+label:before,
+.wrapper.style1 input.tp-radio:checked+label:before {
 	background: #ffffff;
 	color: #21b2a6;
 }
@@ -2847,26 +2847,26 @@ button,
 	border-color: rgba(0, 0, 0, 0.125);
 }
 
-.wrapper.style1 input[type="submit"],
-.wrapper.style1 input[type="reset"],
-.wrapper.style1 input[type="button"],
+.wrapper.style1 input.tp-submit,
+.wrapper.style1 input.tp-reset,
+.wrapper.style1 input.tp-button,
 .wrapper.style1 button,
 .wrapper.style1 .button {
 	box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.125);
 	color: #ffffff;
 }
 
-.wrapper.style1 input[type="submit"]:hover,
-.wrapper.style1 input[type="reset"]:hover,
-.wrapper.style1 input[type="button"]:hover,
+.wrapper.style1 input.tp-submit:hover,
+.wrapper.style1 input.tp-reset:hover,
+.wrapper.style1 input.tp-button:hover,
 .wrapper.style1 button:hover,
 .wrapper.style1 .button:hover {
 	background-color: rgba(255, 255, 255, 0.075);
 }
 
-.wrapper.style1 input[type="submit"]:active,
-.wrapper.style1 input[type="reset"]:active,
-.wrapper.style1 input[type="button"]:active,
+.wrapper.style1 input.tp-submit:active,
+.wrapper.style1 input.tp-reset:active,
+.wrapper.style1 input.tp-button:active,
 .wrapper.style1 button:active,
 .wrapper.style1 .button:active {
 	background-color: rgba(255, 255, 255, 0.2);
@@ -2934,9 +2934,9 @@ button,
 	color: #ffffff;
 }
 
-.wrapper.style3 input[type="text"],
-.wrapper.style3 input[type="password"],
-.wrapper.style3 input[type="email"],
+.wrapper.style3 input.tp-text,
+.wrapper.style3 input.tp-password,
+.wrapper.style3 input.tp-email,
 .wrapper.style3 select,
 .wrapper.style3 textarea {
 	background-color: rgba(255, 255, 255, 0.075);
@@ -2951,18 +2951,18 @@ button,
 	background: #505393;
 }
 
-.wrapper.style3 input[type="checkbox"]+label,
-.wrapper.style3 input[type="radio"]+label {
+.wrapper.style3 input.tp-checkbox+label,
+.wrapper.style3 input.tp-radio+label {
 	color: #d3d4e4;
 }
 
-.wrapper.style3 input[type="checkbox"]+label:before,
-.wrapper.style3 input[type="radio"]+label:before {
+.wrapper.style3 input.tp-checkbox+label:before,
+.wrapper.style3 input.tp-radio+label:before {
 	background: rgba(255, 255, 255, 0.075);
 }
 
-.wrapper.style3 input[type="checkbox"]:checked+label:before,
-.wrapper.style3 input[type="radio"]:checked+label:before {
+.wrapper.style3 input.tp-checkbox:checked+label:before,
+.wrapper.style3 input.tp-radio:checked+label:before {
 	background: #ffffff;
 	color: #505393;
 }
@@ -3019,26 +3019,26 @@ button,
 	border-color: rgba(0, 0, 0, 0.125);
 }
 
-.wrapper.style3 input[type="submit"],
-.wrapper.style3 input[type="reset"],
-.wrapper.style3 input[type="button"],
+.wrapper.style3 input.tp-submit,
+.wrapper.style3 input.tp-reset,
+.wrapper.style3 input.tp-button,
 .wrapper.style3 button,
 .wrapper.style3 .button {
 	box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.125);
 	color: #ffffff;
 }
 
-.wrapper.style3 input[type="submit"]:hover,
-.wrapper.style3 input[type="reset"]:hover,
-.wrapper.style3 input[type="button"]:hover,
+.wrapper.style3 input.tp-submit:hover,
+.wrapper.style3 input.tp-reset:hover,
+.wrapper.style3 input.tp-button:hover,
 .wrapper.style3 button:hover,
 .wrapper.style3 .button:hover {
 	background-color: rgba(255, 255, 255, 0.075);
 }
 
-.wrapper.style3 input[type="submit"]:active,
-.wrapper.style3 input[type="reset"]:active,
-.wrapper.style3 input[type="button"]:active,
+.wrapper.style3 input.tp-submit:active,
+.wrapper.style3 input.tp-reset:active,
+.wrapper.style3 input.tp-button:active,
 .wrapper.style3 button:active,
 .wrapper.style3 .button:active {
 	background-color: rgba(255, 255, 255, 0.2);
@@ -3106,9 +3106,9 @@ button,
 	color: #2E3842;
 }
 
-.wrapper.style5 input[type="text"],
-.wrapper.style5 input[type="password"],
-.wrapper.style5 input[type="email"],
+.wrapper.style5 input.tp-text,
+.wrapper.style5 input.tp-password,
+.wrapper.style5 input.tp-email,
 .wrapper.style5 select,
 .wrapper.style5 textarea {
 	background-color: rgba(0, 0, 0, 0.0375);
@@ -3123,18 +3123,18 @@ button,
 	background: #ffffff;
 }
 
-.wrapper.style5 input[type="checkbox"]+label,
-.wrapper.style5 input[type="radio"]+label {
+.wrapper.style5 input.tp-checkbox+label,
+.wrapper.style5 input.tp-radio+label {
 	color: #4E4852;
 }
 
-.wrapper.style5 input[type="checkbox"]+label:before,
-.wrapper.style5 input[type="radio"]+label:before {
+.wrapper.style5 input.tp-checkbox+label:before,
+.wrapper.style5 input.tp-radio+label:before {
 	background: rgba(0, 0, 0, 0.0375);
 }
 
-.wrapper.style5 input[type="checkbox"]:checked+label:before,
-.wrapper.style5 input[type="radio"]:checked+label:before {
+.wrapper.style5 input.tp-checkbox:checked+label:before,
+.wrapper.style5 input.tp-radio:checked+label:before {
 	background: #2E3842;
 	color: #ffffff;
 }
@@ -3191,26 +3191,26 @@ button,
 	border-color: #dfdfdf;
 }
 
-.wrapper.style5 input[type="submit"],
-.wrapper.style5 input[type="reset"],
-.wrapper.style5 input[type="button"],
+.wrapper.style5 input.tp-submit,
+.wrapper.style5 input.tp-reset,
+.wrapper.style5 input.tp-button,
 .wrapper.style5 button,
 .wrapper.style5 .button {
 	box-shadow: inset 0 0 0 2px #dfdfdf;
 	color: #2E3842;
 }
 
-.wrapper.style5 input[type="submit"]:hover,
-.wrapper.style5 input[type="reset"]:hover,
-.wrapper.style5 input[type="button"]:hover,
+.wrapper.style5 input.tp-submit:hover,
+.wrapper.style5 input.tp-reset:hover,
+.wrapper.style5 input.tp-button:hover,
 .wrapper.style5 button:hover,
 .wrapper.style5 .button:hover {
 	background-color: rgba(0, 0, 0, 0.0375);
 }
 
-.wrapper.style5 input[type="submit"]:active,
-.wrapper.style5 input[type="reset"]:active,
-.wrapper.style5 input[type="button"]:active,
+.wrapper.style5 input.tp-submit:active,
+.wrapper.style5 input.tp-reset:active,
+.wrapper.style5 input.tp-button:active,
 .wrapper.style5 button:active,
 .wrapper.style5 .button:active {
 	background-color: rgba(0, 0, 0, 0.1);

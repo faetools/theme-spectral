@@ -1,7 +1,26 @@
+{{- $id := .Get 0 | default (.Get "id") -}}
+{{- if not $id -}}
+	{{- errorf "id is required for shortcode %s on %s" .Name .Page.Page -}}
+{{- end -}}
+
 <form
-	action="https://formspree.io/f/{{ .Get 0 | default (.Get "id") }}"
+	action="https://formspree.io/f/{{ $id }}"
 	method="POST"
 	>
+
+	{{/* Always sent the URL of the page. */}}
+	<input type="hidden" name="page" value="{{ .Page.Permalink }}">
+
+	{{/* Send the language if the site is multilingual. */}}
+	{{ if .Site.IsMultiLingual }}
+	<input type="hidden" name="language" value="{{ .Page.Language }}">
+	{{ end }}
+
+	{{/*
+		Add a honeypot.
+		See: https://help.formspree.io/hc/en-us/articles/360013580813-Honeypot-spam-filtering
+	*/}}
+	<input type="text" name="_gotcha" style="display:none">
 
 	{{ with trim .Inner "\n" }}
 		{{/*

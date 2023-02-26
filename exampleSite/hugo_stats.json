@@ -121,6 +121,10 @@
       "style5",
       "taxonomy",
       "term",
+      "tp-email",
+      "tp-reset",
+      "tp-submit",
+      "tp-text",
       "twitter-tweet",
       "wrapper"
     ],

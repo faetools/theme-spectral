@@ -153,3 +153,42 @@ Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam
 Aliquam ut ex ut augue consectetur interdum endrerit imperdiet amet eleifend fringilla.
 
 {{< /spectral/cta >}}
+
+
+{{< spectral/section id="contact" class="wrapper style5" wrap-inner=true >}}
+
+{{< spectral/header >}}
+
+## Contact
+
+Leave us a message.
+
+{{< /spectral/header >}}
+
+
+{{< formspree `mqkoqrrj` >}}
+
+```html
+<div class="row gtr-uniform">
+	<input type="hidden" name="subject" value="New Submission!"/>
+    <div class="col-6 col-12-xsmall">
+		<input type="text" name="name" id="name" value="" placeholder="Name" class="tp-text" required />
+    </div>
+    <div class="col-6 col-12-xsmall">
+		<input type="email" name="email" id="email" value="" placeholder="Email" class="tp-email" required />
+    </div>
+    <div class="col-12">
+        <textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
+    </div>
+    <div class="col-12">
+		<ul class="actions">
+			<li><input type="submit" value="Send" class="primary tp-submit" /></li>
+			<li><input type="reset" value="Reset" class="tp-reset"/></li>
+		</ul>
+    </div>
+</div>
+```
+
+{{< /formspree >}}
+
+{{< /spectral/section >}}
