@@ -1,0 +1,12 @@
+<section
+	{{- with .Get "id"}} id="{{ . }}"{{ end }}
+	{{- with .Get "class"}} class="{{ . }}"{{ end -}}
+	>
+	{{ if .Get "wrap-inner" }}
+	<div class="inner">
+	{{ end }}
+		{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
+	{{ if .Get "wrap-inner" }}
+	</div>
+	{{ end }}
+</section>

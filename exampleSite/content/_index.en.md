@@ -5,3 +5,142 @@ menu:
     title: Home
     weight: 1
 ---
+
+<!-- TODO:
+rename style1 etc. to something more meaningful
+rename sections to something more meaningful
+have id be a parameter
+-->
+
+{{< spectral/section id="one" class="wrapper style1 special" wrap-inner=true >}}
+
+{{< spectral/header >}}
+
+## Arcu aliquet vel lobortis ata nisl<br>eget augue amet aliquet nisl cepdonec
+
+Aliquam ut ex ut augue consectetur interdum. Donec amet imperdiet eleifend fringilla tincidunt. Nullam dui leo Aenean mi ligula, rhoncus ullamcorper.
+
+{{< /spectral/header >}}
+
+{{< spectral/icons >}}
+	{{< spectral/icon `fa-diamond style1` >}}
+	{{< spectral/icon `fa-heart style2` >}}
+	{{< spectral/icon `fa-code style3` >}}
+{{< /spectral/icons >}}
+
+{{< /spectral/section >}}
+
+
+
+{{< spectral/section id="two" class="wrapper alt style2" >}}
+
+{{< spectral/section-spotlight >}}
+
+![](pic01.jpg)
+
+## Magna primis lobortis<br>sed ullamcorper
+
+Aliquam ut ex ut augue consectetur interdum. Donec hendrerit imperdiet. Mauris eleifend fringilla nullam aenean mi ligula.
+
+{{< /spectral/section-spotlight >}}
+
+{{< spectral/section-spotlight >}}
+
+![](pic02.jpg)
+
+## Tortor dolore feugiat<br>elementum magna
+
+Aliquam ut ex ut augue consectetur interdum. Donec hendrerit imperdiet. Mauris eleifend fringilla nullam aenean mi ligula.
+
+{{< /spectral/section-spotlight >}}
+
+{{< spectral/section-spotlight >}}
+
+![](pic03.jpg)
+
+## Magna primis lobortis<br>sed ullamcorper
+
+Aliquam ut ex ut augue consectetur interdum. Donec hendrerit imperdiet. Mauris eleifend fringilla nullam aenean mi ligula.
+
+{{< /spectral/section-spotlight >}}
+
+{{< /spectral/section >}}
+
+
+{{< spectral/section id="three" class="wrapper style3 special" wrap-inner=true >}}
+
+{{< spectral/header >}}
+
+## Accumsan mus tortor nunc aliquet
+
+Aliquam ut ex ut augue consectetur interdum. Donec amet imperdiet eleifend fringilla tincidunt. Nullam dui leo Aenean mi ligula, rhoncus ullamcorper.
+
+{{< /spectral/header >}}
+
+
+{{< spectral/features >}}
+
+{{< spectral/feature `fa-paper-plane-o` >}}
+
+### Arcu accumsan
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< spectral/feature `fa-laptop` >}}
+
+### Ac Augue Eget
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< spectral/feature `fa-code` >}}
+
+### Foo bar
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< spectral/feature `fa-headphones` >}}
+
+### Baz kram
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< spectral/feature `fa-heart-o` >}}
+
+### Some latin text
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< spectral/feature `fa-flag-o` >}}
+
+### Nothing important
+
+Augue consectetur sed interdum imperdiet et ipsum. Mauris lorem tincidunt nullam amet leo Aenean ligula consequat consequat.
+
+{{< /spectral/feature >}}
+
+
+
+{{< /spectral/features >}}
+
+
+{{< /spectral/section >}}

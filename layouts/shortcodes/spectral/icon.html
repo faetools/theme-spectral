@@ -1,0 +1,24 @@
+{{- $class := .Get "class" | default (.Get 0) -}}
+{{- $class = trim $class " " -}}
+
+{{- if not $class -}}
+	{{- errorf "class is required for shortcode %s on %s" .Name .Page.Page -}}
+{{- end -}}
+
+{{- $label := .Get "label" | default (.Get 1) -}}
+{{- if not $label -}}
+	{{- $pattern := `(^|.* )fa-(\w+).*` -}}
+
+	{{/* Extract the label from the class name */}}
+	{{- if findRE $pattern $class -}}
+		{{ $label = replaceRE $pattern "$2" $class -}}
+	{{- end -}}
+{{- end -}}
+
+<li>
+	<span class="icon major {{ $class }}">
+		{{- with $label -}}
+		<span class="label">{{ $label }}</span>
+		{{- end -}}
+	</span>
+</li>

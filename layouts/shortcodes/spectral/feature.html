@@ -1,0 +1,7 @@
+{{- $icon := .Get "icon" | default (.Get 0) -}}
+
+<li
+	{{- with $icon }} class="icon {{ . }}"{{ end -}}
+	>
+	{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
+</li>
