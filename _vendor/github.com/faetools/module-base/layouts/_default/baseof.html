@@ -29,10 +29,8 @@
 
 	<!--
 		The <body> HTML element represents the content of an HTML document. There can be only one <body> element in a document.
-
-		Note that the page kind is set as a class so that we can target pages with CSS based on kind.
 	-->
-	<body class="{{ .Kind }}">
+	<body {{- with partial "body/class" $page }} class="{{ delimit . " " }}"{{ end }}>
 		<!--
 			Google wants us to place this snippet "immediately after the <body> tag".
 			https://support.google.com/tagmanager/answer/6103696

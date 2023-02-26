@@ -1,3 +1,18 @@
+{{/*
+	This shortcode replaces the internal twitter_cards template.
+
+	We followed Twitter's documentation to enable:
+	- Summary Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary
+	- Summary Card with Large Image: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image
+
+	Compare this snippet with the internal template:
+	https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/twitter_cards.html
+
+	TODO:
+	- Player Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/player-card
+	- App Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/app-card
+*/}}
+
 {{ $featured := partialCached "img/featured" . . -}}
 {{ if and $featured $featured.twitter }}
 	<!--

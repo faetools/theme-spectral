@@ -78,10 +78,9 @@
 	</noscript>
 {{ end }}{{ end }}
 
-<!--
-	Preload URLs to avoid chaining critical requests.
-	https://web.dev/codelab-preload-web-fonts/#preloading-web-fonts
--->
+{{/*
+	Analyse the urls contained in the bundles.
+*/}}
 {{ range $pageBundles.Values }}{{ range . }}
 	{{ range index . "urls" }}
 		{{ $url := index . "url" }}
@@ -93,19 +92,24 @@
 
 			That's fair, since it's unlikely the user will download all fonts, especially when their browser caches these resources.
 		*/}}
-		{{ $preload := not (hasPrefix $url "/fonts/") }}
+		{{ $isImage := not (hasPrefix $url "/fonts/") }}
 
 		{{/* Preload images defined in CSS */}}
-		{{ if $preload }}
-			{{ $type := index . "type" }}
+		{{ if $isImage }}
+			{{/*
+				We used to preload images to avoid chaining critical requests.
+				https://web.dev/codelab-preload-web-fonts/#preloading-web-fonts
+
+				NOTE: However, this is now also disabled because it results in warnings in the console that some of them are not used.
+			*/}}
+			{{/*  {{ $type := index . "type" }}
 
 			<link
 				rel="preload"
 				href="{{ $url }}"
 				as="{{ $type.MainType }}"
-				{{/* the type might have a '+' in it */}}
 				{{ $type | printf "type=%q" | safeHTMLAttr }}
-				crossorigin>
+				crossorigin>  */}}
 		{{ end }}
 	{{ end }}
 {{ end }}{{ end }}

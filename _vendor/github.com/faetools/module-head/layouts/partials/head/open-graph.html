@@ -5,6 +5,15 @@
 	https://www.freecodecamp.org/news/what-is-open-graph-and-how-can-i-use-it-for-my-website/
 
 	Documentation: https://ogp.me/
+
+	Compare this snippet with the internal template:
+	https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/opengraph.html
+
+	TODO
+	- Add support for og:audio
+	- Add support for og:video
+	- Add support for og:see_also (if part of a series)
+	- Add support for fb:admins
 -->
 
 <!--
@@ -59,6 +68,8 @@
 	{{ $authorFB = . }}
 {{ end }}{{ end }}{{ end }}
 
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+
 {{ if .IsPage }}
 	<!--
 		Article Properties
@@ -88,7 +99,7 @@
 		When the article was first published.
 	-->
 	{{ with .PublishDate }}
-	<meta property="article:published_time" content="{{ . }}">
+	<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
 	{{ end }}
 
 	<!--
@@ -96,7 +107,7 @@
 		When the article was last changed.
 	-->
 	{{ with .Lastmod }}
-	<meta property="article:modified_time" content="{{ . }}">
+	<meta property="article:modified_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>
 	{{ end }}
 
 	<!--
