@@ -20,19 +20,6 @@ params:
   # fancyTitle: Spectral
   # copyright: John Doe
   body_is_markdown: true
-  cta:
-    enable: true
-    title: Arcue ut vel commodo
-    body: >-
-      Aliquam ut ex ut augue consectetur interdum endrerit imperdiet amet
-      eleifend fringilla.
-    link:
-      - href: '#'
-        text: Activate
-        special: true
-      - href: '#'
-        text: Learn More
-        special: false
   contact:
     enable: true
     title: Contact

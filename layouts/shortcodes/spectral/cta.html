@@ -1,0 +1,17 @@
+<section id="cta" class="wrapper style4">
+	<div class="inner">
+		<header>
+			{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
+		</header>
+
+
+	{{ with .Site.Menus.cta }}
+	<ul class="actions stacked">
+		{{ range $i, $m :=  . }}
+		<li><a href="{{ .URL }}" class="button fit{{ if eq $i 0 }} primary{{ end }}">{{ .Title }}</a></li>
+		{{ end }}
+	</ul>
+	{{ end }}
+
+	</div>
+</section>
