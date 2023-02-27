@@ -170,24 +170,12 @@ Leave us a message.
 {{< formspree `mqkoqrrj` >}}
 
 ```html
-<div class="row gtr-uniform">
-	<input type="hidden" name="subject" value="New Submission!"/>
-    <div class="col-6 col-12-xsmall">
-		<input type="text" name="name" id="name" value="" placeholder="Name" class="tp-text" required>
-    </div>
-    <div class="col-6 col-12-xsmall">
-		<input type="email" name="email" id="email" value="" placeholder="Email" class="tp-email" required>
-    </div>
-    <div class="col-12">
-        <textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
-    </div>
-    <div class="col-12">
-		<ul class="actions">
-			<li><input type="submit" value="Send" class="primary tp-submit"></li>
-			<li><input type="reset" value="Reset" class="tp-reset"></li>
-		</ul>
-    </div>
+<div class="row">
+	<input type="text" class="text" name="name" id="name" placeholder="Name" required>
+	<input type="email" class="email" name="email" id="email" placeholder="Email" required>
 </div>
+<textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
+<input type="submit" class="submit" value="Send">
 ```
 
 {{< /formspree >}}
