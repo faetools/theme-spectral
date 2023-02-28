@@ -1,7 +1,6 @@
 @import 'libs/vars';
 @import 'libs/functions';
 @import 'libs/mixins';
-@import 'libs/vendor';
 @import 'libs/breakpoints';
 @import 'libs/html-grid';
 
@@ -176,6 +175,8 @@ textarea {
 	width: device-width;
 }
 
+// Set box model to border-box.
+// Based on css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice
 html {
 	box-sizing: border-box;
 }
@@ -187,62 +188,44 @@ html {
 }
 
 body {
-	background: #2e3842;
-}
+	background: _palette(bg);
 
-body.is-preload *,
-body.is-preload *:before,
-body.is-preload *:after {
-	animation: none !important;
-	transition: none !important;
+	// Stops initial animations until page loads.
+	&.is-preload {
+
+		*,
+		*:before,
+		*:after {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+
 }
 
 body,
 input,
 select,
 textarea {
-	color: white;
-	font-family: "Open Sans", Helvetica, sans-serif;
+	color: _palette(fg);
+	font-family: _font(family);
 	font-size: 15pt;
-	font-weight: 400;
-	letter-spacing: 0.075em;
+	font-weight: _font(weight);
+	letter-spacing: _size(letter-spacing);
 	line-height: 1.65em;
-}
 
-// TODO use features of CSS bundler to remove this
-
-@media screen and (max-width: 1680px) {
-
-	body,
-	input,
-	select,
-	textarea {
+	@include breakpoint('<=xlarge') {
 		font-size: 13pt;
 	}
 
-}
-
-@media screen and (max-width: 1280px) {
-
-	body,
-	input,
-	select,
-	textarea {
+	@include breakpoint('<=large') {
 		font-size: 12pt;
 	}
 
-}
-
-@media screen and (max-width: 736px) {
-
-	body,
-	input,
-	select,
-	textarea {
+	@include breakpoint('<=small') {
 		font-size: 11pt;
-		letter-spacing: 0.0375em;
+		letter-spacing: _size(letter-spacing) * 0.5;
 	}
-
 }
 
 a {
@@ -258,8 +241,8 @@ a {
 
 strong,
 b {
-	color: white;
-	font-weight: 600;
+	color: _palette(fg-bold);
+	font-weight: _font(weight-bold);
 }
 
 em,
@@ -268,7 +251,7 @@ i {
 }
 
 p {
-	margin: 0 0 2em 0;
+	margin: 0 0 _size(element-margin) 0;
 }
 
 h1,
@@ -277,11 +260,11 @@ h3,
 h4,
 h5,
 h6 {
-	color: white;
-	font-weight: 800;
-	letter-spacing: 0.225em;
+	color: _palette(fg-bold);
+	font-weight: _font(weight-extrabold);
+	letter-spacing: _size(letter-spacing-alt);
 	line-height: 1em;
-	margin: 0 0 1em 0;
+	margin: 0 0 (_size(element-margin) * 0.5) 0;
 	text-transform: uppercase;
 
 	a {
@@ -293,29 +276,21 @@ h6 {
 h2 {
 	font-size: 1.35em;
 	line-height: 1.75em;
-}
 
-@media screen and (max-width: 736px) {
-
-	h2 {
+	@include breakpoint('<=small') {
 		font-size: 1.1em;
 		line-height: 1.65em;
 	}
-
 }
 
 h3 {
 	font-size: 1.15em;
 	line-height: 1.75em;
-}
 
-@media screen and (max-width: 736px) {
-
-	h3 {
+	@include breakpoint('<=small') {
 		font-size: 1em;
 		line-height: 1.65em;
 	}
-
 }
 
 h4 {
@@ -347,25 +322,25 @@ sup {
 
 hr {
 	border: 0;
-	border-bottom: solid 2px white;
-	margin: 3em 0;
-}
+	border-bottom: solid 2px _palette(border);
+	margin: (_size(element-margin) * 1.5) 0;
 
-hr.major {
-	margin: 4.5em 0;
+	&.major {
+		margin: (_size(element-margin) * 2.25) 0;
+	}
 }
 
 blockquote {
-	border-left: solid 4px white;
+	border-left: solid 4px _palette(border);
 	font-style: italic;
-	margin: 0 0 2em 0;
+	margin: 0 0 _size(element-margin) 0;
 	padding: 0.5em 0 0.5em 2em;
 }
 
 code {
-	background: rgba(144, 144, 144, 0.25);
+	background: _palette(border-bg);
 	border-radius: 3px;
-	font-family: "Courier New", monospace;
+	font-family: _font(family-fixed);
 	font-size: 0.9em;
 	letter-spacing: 0;
 	margin: 0 0.25em;
@@ -374,9 +349,9 @@ code {
 
 pre {
 	-webkit-overflow-scrolling: touch;
-	font-family: "Courier New", monospace;
+	font-family: _font(family-fixed);
 	font-size: 0.9em;
-	margin: 0 0 2em 0;
+	margin: 0 0 _size(element-margin) 0;
 
 	code {
 		display: block;
@@ -390,14 +365,13 @@ pre {
 	text-align: left;
 }
 
-.center {
+.align-center {
 	text-align: center;
 }
 
 .align-right {
 	text-align: right;
 }
-
 
 /* Row */
 
