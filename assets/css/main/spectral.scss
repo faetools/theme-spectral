@@ -1171,9 +1171,8 @@ button,
 		}
 	}
 
-
 	.content {
-		padding: 2em 4em 0.1em 4em;
+		@include padding(2em, 4em);
 		order: 2;
 		max-width: 48em;
 		width: 60%;
@@ -1183,14 +1182,15 @@ button,
 		flex-direction: row-reverse;
 	}
 
-	@for $i from 1 through 10 {
+	@for $i from 1 through _misc(max-spotlights) {
+		$j: 0.075 * $i;
+
 		&:nth-child(#{$i}) {
-			background-color: rgba(0, 0, 0, (0.075 * $i));
+			background-color: rgba(0, 0, 0, $j);
 		}
 	}
 
-	@media screen and (max-width: 1280px) {
-
+	@include breakpoint('<=large') {
 		.image {
 			width: 45%;
 		}
@@ -1198,11 +1198,9 @@ button,
 		.content {
 			width: 55%;
 		}
-
 	}
 
-	@media screen and (max-width: 980px) {
-
+	@include breakpoint('<=medium') {
 		display: block;
 
 		br {
@@ -1214,20 +1212,19 @@ button,
 		}
 
 		.content {
-			padding: 4em 3em 2em 3em;
+			@include padding(4em, 3em);
 			max-width: none;
 			text-align: center;
 			width: 100%;
 		}
 	}
 
-	@media screen and (max-width: 736px) {
+	@include breakpoint('<=small') {
 		.content {
-			padding: 3em 2em 1em 2em;
+			@include padding(3em, 2em);
 		}
 	}
 }
-
 
 /* Wrapper */
 
