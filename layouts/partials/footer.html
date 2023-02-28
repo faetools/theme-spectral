@@ -1,6 +1,6 @@
 <!-- Footer -->
 <footer id="footer">
-	{{ with (partialCached "get/social" .).byWeight }}
+	{{ with partialCached "get/social" . }}{{ with .byWeight }}
 		<ul class="icons">
 			{{ range . }}
 				<li>
@@ -10,8 +10,7 @@
 				</li>
 			{{ end }}
 		</ul>
-	{{ end }}
-
+	{{ end }}{{ end }}
 
 	<ul class="copyright">
 		{{ with .Site.Params.copyright }}
