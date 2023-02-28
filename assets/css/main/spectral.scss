@@ -795,11 +795,11 @@ ul.actions {
 	display: flex;
 	cursor: default;
 	list-style: none;
-	margin-left: -1em;
+	margin-left: (_size(element-margin) * -0.5);
 	padding-left: 0;
 
 	li {
-		padding: 0 0 0 1em;
+		padding: 0 0 0 (_size(element-margin) * 0.5);
 		vertical-align: middle;
 	}
 
@@ -808,8 +808,10 @@ ul.actions {
 		width: 100%;
 		margin-left: 0;
 
-		li:first-child {
-			padding-left: 0;
+		li {
+			&:first-child {
+				padding-left: 0;
+			}
 		}
 	}
 
@@ -818,7 +820,7 @@ ul.actions {
 		margin-left: 0;
 
 		li {
-			padding: 1em 0 0 0;
+			padding: (_size(element-margin) * 0.5) 0 0 0;
 
 			&:first-child {
 				padding-top: 0;
@@ -826,16 +828,15 @@ ul.actions {
 		}
 	}
 
-
 	&.fit {
-		width: calc(100% + 1em);
+		width: calc(100% + #{_size(element-margin) * 0.5});
 
 		li {
 			flex-grow: 1;
 			flex-shrink: 1;
 			width: 100%;
 
-			&>* {
+			>* {
 				width: 100%;
 			}
 		}
@@ -845,8 +846,7 @@ ul.actions {
 		}
 	}
 
-	@media screen and (max-width: 480px) {
-
+	@include breakpoint('<=xsmall') {
 		&:not(.fixed) {
 			flex-direction: column;
 			margin-left: 0;
@@ -855,11 +855,11 @@ ul.actions {
 			li {
 				flex-grow: 1;
 				flex-shrink: 1;
-				padding: 1em 0 0 0;
+				padding: (_size(element-margin) * 0.5) 0 0 0;
 				text-align: center;
 				width: 100%;
 
-				&>* {
+				>* {
 					width: 100%;
 				}
 
@@ -874,15 +874,16 @@ ul.actions {
 				.button {
 					width: 100%;
 
-					&.icon:before {
-						margin-left: -0.5em;
+					&.icon {
+						&:before {
+							margin-left: -0.5em;
+						}
 					}
 				}
 			}
 		}
 	}
 }
-
 
 /* Icons */
 
