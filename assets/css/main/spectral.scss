@@ -1228,18 +1228,219 @@ button,
 
 /* Wrapper */
 
-.wrapper {
-	padding: 6em 0 4em 0;
+@mixin wrapper($p) {
+	background-color: _palette($p, bg);
+	color: _palette($p, fg);
 
-	&>.inner {
+	// Basic
+
+	strong,
+	b {
+		color: _palette($p, fg-bold);
+	}
+
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		color: _palette($p, fg-bold);
+	}
+
+	hr {
+		border-color: _palette($p, border);
+	}
+
+	blockquote {
+		border-color: _palette($p, border);
+	}
+
+	code {
+		background: _palette($p, border-bg);
+	}
+
+	// Section/Article
+
+	header {
+		p {
+			color: _palette($p, fg-light);
+		}
+
+		&.major {
+
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				border-color: _palette($p, border);
+			}
+
+			p {
+				color: _palette($p, fg);
+			}
+		}
+	}
+
+	// Form
+
+	label {
+		color: _palette($p, fg-bold);
+	}
+
+	input.text,
+	input.password,
+	input.email,
+	select,
+	textarea {
+		background-color: _palette($p, border-bg);
+	}
+
+	select {
+		background-image: svg-url("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'><path d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='#{_palette($p, border)}' /></svg>");
+
+		option {
+			color: _palette($p, fg-bold);
+			background: _palette($p, bg);
+		}
+	}
+
+	input.checkbox,
+	input.radio,
+	{
+	&+label {
+		color: _palette($p, fg);
+
+		&:before {
+			background: _palette($p, border-bg);
+		}
+	}
+
+	&:checked+label {
+		&:before {
+			background: _palette($p, fg-bold);
+			color: _palette($p, bg);
+		}
+	}
+}
+
+::-webkit-input-placeholder {
+	color: _palette($p, fg-light) !important;
+}
+
+:-moz-placeholder {
+	color: _palette($p, fg-light) !important;
+}
+
+::-moz-placeholder {
+	color: _palette($p, fg-light) !important;
+}
+
+:-ms-input-placeholder {
+	color: _palette($p, fg-light) !important;
+}
+
+.formerize-placeholder {
+	color: _palette($p, fg-light) !important;
+}
+
+// Icon
+
+.icon {
+	&.major {
+		border-color: _palette($p, border);
+	}
+}
+
+// List
+
+ul {
+	&.alt {
+		li {
+			border-color: _palette($p, border);
+		}
+	}
+}
+
+// Table
+
+table {
+	tbody {
+		tr {
+			border-color: _palette($p, border);
+
+			&:nth-child(2n + 1) {
+				background-color: _palette($p, border-bg);
+			}
+		}
+	}
+
+	th {
+		color: _palette($p, fg-bold);
+	}
+
+	thead {
+		border-color: _palette($p, border);
+	}
+
+	tfoot {
+		border-color: _palette($p, border);
+	}
+
+	&.alt {
+		tbody {
+			tr {
+				td {
+					border-color: _palette($p, border);
+				}
+			}
+		}
+	}
+}
+
+// Button
+
+input.submit,
+input.reset,
+input.button,
+button,
+.button {
+	box-shadow: inset 0 0 0 2px _palette($p, border);
+	color: _palette($p, fg-bold);
+
+	&:hover {
+		background-color: _palette($p, border-bg);
+	}
+
+	&:active {
+		background-color: _palette($p, border2-bg);
+	}
+}
+
+// Features
+
+.features {
+	li {
+		@include breakpoint('<=small') {
+			border-top-color: _palette($p, border);
+		}
+	}
+}
+
+}
+
+.wrapper {
+	@include padding(6em, 0);
+
+	>.inner {
 		width: 60em;
 		margin: 0 auto;
 
-		@media screen and (max-width: 1280px) {
+		@include breakpoint('<=large') {
 			width: 90%;
 		}
 
-		@media screen and (max-width: 980px) {
+		@include breakpoint('<=medium') {
 			width: 100%;
 		}
 	}
@@ -1249,344 +1450,15 @@ button,
 	}
 
 	&.style1 {
-		// light green
-		background-color: #21b2a6;
-		color: #c8ece9;
-
-		h2,
-		h3,
-		h4,
-		h5,
-		h6,
-		strong,
-		b {
-			color: white;
-		}
-
-		hr,
-		blockquote {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		code {
-			background: rgba(255, 255, 255, 0.075);
-		}
-
-		header p {
-			color: #a6e0db;
-		}
-
-		header.major {
-
-			h2,
-			h3,
-			h4,
-			h5,
-			h6 {
-				border-color: rgba(0, 0, 0, 0.125);
-			}
-
-			p {
-				color: #c8ece9;
-			}
-		}
-
-		label {
-			color: white;
-		}
-
-		input.text,
-		input.password,
-		input.email,
-		select,
-		textarea {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		select {
-			background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'%3E%3Cpath d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='rgba(0, 0, 0, 0.125)' /%3E%3C/svg%3E");
-
-			option {
-				color: white;
-				background: #21b2a6;
-			}
-		}
-
-		input.checkbox+label,
-		input.radio+label {
-			color: #c8ece9;
-		}
-
-		input.checkbox+label:before,
-		input.radio+label:before {
-			background: rgba(255, 255, 255, 0.075);
-		}
-
-		input.checkbox:checked+label:before,
-		input.radio:checked+label:before {
-			background: white;
-			color: #21b2a6;
-		}
-
-		::-webkit-input-placeholder {
-			color: #a6e0db !important;
-		}
-
-		:-moz-placeholder {
-			color: #a6e0db !important;
-		}
-
-		::-moz-placeholder {
-			color: #a6e0db !important;
-		}
-
-		:-ms-input-placeholder {
-			color: #a6e0db !important;
-		}
-
-		.formerize-placeholder {
-			color: #a6e0db !important;
-		}
-
-		.icon.major {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		ul.alt li {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tbody tr {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tbody tr:nth-child(2n + 1) {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		table th {
-			color: white;
-		}
-
-		table thead {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tfoot {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table.alt tbody tr td {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		input.submit,
-		input.reset,
-		input.button,
-		button,
-		.button {
-			box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.125);
-			color: white;
-		}
-
-		input.submit:hover,
-		input.reset:hover,
-		input.button:hover,
-		button:hover,
-		.button:hover {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		input.submit:active,
-		input.reset:active,
-		input.button:active,
-		button:active,
-		.button:active {
-			background-color: rgba(255, 255, 255, 0.2);
-		}
-
-		@media screen and (max-width: 736px) {
-
-			.features li {
-				border-top-color: rgba(0, 0, 0, 0.125);
-			}
-
-		}
+		@include wrapper(accent1);
 	}
-
-
 
 	&.style2 {
-		background-color: #2e3842;
+		background-color: _palette(bg);
 	}
 
 	&.style3 {
-		background-color: #505393;
-		color: #d3d4e4;
-	}
-
-	&.style3 {
-
-		strong,
-		b,
-		h2,
-		h3,
-		h4,
-		h5,
-		h6 {
-			color: white;
-		}
-
-		hr,
-		blockquote {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-
-		code {
-			background: rgba(255, 255, 255, 0.075);
-		}
-
-		header p {
-			color: #b9bad4;
-		}
-
-		header.major {
-
-			h2,
-			h3,
-			h4,
-			h5,
-			h6 {
-				border-color: rgba(0, 0, 0, 0.125);
-			}
-
-			p {
-				color: #d3d4e4;
-			}
-		}
-
-		label {
-			color: white;
-		}
-
-		input.text,
-		input.password,
-		input.email,
-		select,
-		textarea {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		select {
-			background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'%3E%3Cpath d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='rgba(0, 0, 0, 0.125)' /%3E%3C/svg%3E");
-
-			option {
-				color: white;
-				background: #505393;
-			}
-		}
-
-		input.checkbox+label,
-		input.radio+label {
-			color: #d3d4e4;
-		}
-
-		input.checkbox+label:before,
-		input.radio+label:before {
-			background: rgba(255, 255, 255, 0.075);
-		}
-
-		input.checkbox:checked+label:before,
-		input.radio:checked+label:before {
-			background: white;
-			color: #505393;
-		}
-
-		::-webkit-input-placeholder {
-			color: #b9bad4 !important;
-		}
-
-		:-moz-placeholder {
-			color: #b9bad4 !important;
-		}
-
-		::-moz-placeholder {
-			color: #b9bad4 !important;
-		}
-
-		:-ms-input-placeholder {
-			color: #b9bad4 !important;
-		}
-
-		.formerize-placeholder {
-			color: #b9bad4 !important;
-		}
-
-		.icon.major {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		ul.alt li {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tbody tr {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tbody tr:nth-child(2n + 1) {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		table th {
-			color: white;
-		}
-
-		table thead {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table tfoot {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		table.alt tbody tr td {
-			border-color: rgba(0, 0, 0, 0.125);
-		}
-
-		input.submit,
-		input.reset,
-		input.button,
-		button,
-		.button {
-			box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.125);
-			color: white;
-		}
-
-		input.submit:hover,
-		input.reset:hover,
-		input.button:hover,
-		button:hover,
-		.button:hover {
-			background-color: rgba(255, 255, 255, 0.075);
-		}
-
-		input.submit:active,
-		input.reset:active,
-		input.button:active,
-		button:active,
-		.button:active {
-			background-color: rgba(255, 255, 255, 0.2);
-		}
-
-		@media screen and (max-width: 736px) {
-
-			.features li {
-				border-top-color: rgba(0, 0, 0, 0.125);
-			}
-
-		}
+		@include wrapper(accent5);
 	}
 
 	&.style4 {
@@ -1594,173 +1466,15 @@ button,
 	}
 
 	&.style5 {
-		background-color: white;
-		color: #4E4852;
-
-		strong,
-		b,
-		h2,
-		h3,
-		h4,
-		h5,
-		h6 {
-			color: #2E3842;
-		}
-
-		hr,
-		blockquote {
-			border-color: #dfdfdf;
-		}
-
-		code {
-			background: rgba(0, 0, 0, 0.0375);
-		}
-
-		header p {
-			color: #8E8892;
-		}
-
-		header.major {
-
-			h2,
-			h3,
-			h4,
-			h5,
-			h6 {
-				border-color: #dfdfdf;
-			}
-
-			p {
-				color: #4E4852;
-			}
-		}
-
-		label {
-			color: #2E3842;
-		}
-
-		input.text,
-		input.password,
-		input.email,
-		select,
-		textarea {
-			background-color: rgba(0, 0, 0, 0.0375);
-		}
-
-		select {
-			background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'%3E%3Cpath d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='%23dfdfdf' /%3E%3C/svg%3E");
-
-			option {
-				color: #2E3842;
-				background: white;
-			}
-		}
-
-		input {
-
-			&.checkbox+label,
-			&.radio+label {
-				color: #4E4852;
-			}
-
-			&.checkbox+label:before,
-			&.radio+label:before {
-				background: rgba(0, 0, 0, 0.0375);
-			}
-
-			&.checkbox:checked+label:before,
-			&.radio:checked+label:before {
-				background: #2E3842;
-				color: white;
-			}
-		}
-
-
-
-		::-webkit-input-placeholder {
-			color: #8E8892 !important;
-		}
-
-		:-moz-placeholder {
-			color: #8E8892 !important;
-		}
-
-		::-moz-placeholder {
-			color: #8E8892 !important;
-		}
-
-		:-ms-input-placeholder {
-			color: #8E8892 !important;
-		}
-
-		.formerize-placeholder {
-			color: #8E8892 !important;
-		}
-
-		.icon.major {
-			border-color: #dfdfdf;
-		}
-
-		ul.alt li {
-			border-color: #dfdfdf;
-		}
-
-		table tbody tr {
-			border-color: #dfdfdf;
-		}
-
-		table tbody tr:nth-child(2n + 1) {
-			background-color: rgba(0, 0, 0, 0.0375);
-		}
-
-		table th {
-			color: #2E3842;
-		}
-
-		table thead {
-			border-color: #dfdfdf;
-		}
-
-		table tfoot {
-			border-color: #dfdfdf;
-		}
-
-		table.alt tbody tr td {
-			border-color: #dfdfdf;
-		}
-
-		input.submit,
-		input.reset,
-		input.button,
-		button,
-		.button {
-			box-shadow: inset 0 0 0 2px #dfdfdf;
-			color: #2E3842;
-
-			&:hover {
-				background-color: rgba(0, 0, 0, 0.0375);
-			}
-
-			&:active {
-				background-color: rgba(0, 0, 0, 0.1);
-			}
-		}
-
-		@media screen and (max-width: 736px) {
-
-			.features li {
-				border-top-color: #dfdfdf;
-			}
-
-		}
+		@include wrapper(accent7);
 	}
 
-	@media screen and (max-width: 980px) {
-		padding: 4em 3em 2em 3em;
+	@include breakpoint('<=medium') {
+		@include padding(4em, 3em);
 	}
 
-	@media screen and (max-width: 736px) {
-		padding: 3em 2em 1em 2em;
+	@include breakpoint('<=small') {
+		@include padding(3em, 2em);
 	}
 }
 
