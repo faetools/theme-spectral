@@ -465,32 +465,66 @@ header {
 /* Form */
 
 form {
-	margin: 0 0 2em 0;
+	margin: 0 0 _size(element-margin) 0;
 }
 
 label {
-	color: white;
+	color: _palette(fg-bold);
 	display: block;
 	font-size: 0.9em;
-	font-weight: 600;
-	margin: 0 0 1em 0;
+	font-weight: _font(weight-bold);
+	margin: 0 0 (_size(element-margin) * 0.5) 0;
+}
+
+input.text,
+input.password,
+input.email,
+select,
+textarea {
+	appearance: none;
+	background-color: _palette(border-bg);
+	border-radius: 3px;
+	border: none;
+	color: inherit;
+	display: block;
+	outline: 0;
+	padding: 0 1em;
+	text-decoration: none;
+	width: 100%;
+
+	&:invalid {
+		box-shadow: none;
+	}
+
+	&:focus {
+		box-shadow: 0 0 0 2px _palette(accent1, bg);
+	}
 }
 
 select {
 	background-size: 1.25em;
 	background-repeat: no-repeat;
 	background-position: calc(100% - 1em) center;
-	height: 2.75em;
-	padding-right: 2.75em;
+	height: _size(element-height);
+	padding-right: _size(element-height);
 	text-overflow: ellipsis;
 
-	&:focus::-ms-value {
-		background-color: transparent;
+	&:focus {
+		&::-ms-value {
+			background-color: transparent;
+		}
 	}
 
 	&::-ms-expand {
 		display: none;
 	}
+}
+
+input.text,
+input.password,
+input.email,
+select {
+	height: _size(element-height);
 }
 
 textarea {
@@ -506,83 +540,82 @@ input.radio {
 	opacity: 0;
 	width: 1em;
 	z-index: -1;
+
+	&+label {
+		@include icon(false, solid);
+		color: _palette(fg);
+		cursor: pointer;
+		display: inline-block;
+		font-size: 1em;
+		font-weight: _font(weight);
+		padding-left: (_size(element-height) * 0.6) + 0.75em;
+		padding-right: 0.75em;
+		position: relative;
+
+		&:before {
+			background: _palette(border-bg);
+			border-radius: 3px;
+			content: '';
+			display: inline-block;
+			font-size: 0.8em;
+			height: (_size(element-height) * 0.75);
+			left: 0;
+			line-height: (_size(element-height) * 0.75);
+			position: absolute;
+			text-align: center;
+			top: 0;
+			width: (_size(element-height) * 0.75);
+		}
+	}
+
+	&:checked+label {
+		&:before {
+			background: _palette(bg);
+			color: _palette(fg-bold);
+			content: '\f00c';
+		}
+	}
+
+	&:focus+label {
+		&:before {
+			box-shadow: 0 0 0 2px _palette(accent1, bg);
+		}
+	}
 }
 
-input.checkbox+label,
-input.radio+label {
-	text-decoration: none;
-	color: white;
-	cursor: pointer;
-	display: inline-block;
-	font-size: 1em;
-	font-weight: 400;
-	padding-left: 2.4em;
-	padding-right: 0.75em;
-	position: relative;
+input.checkbox {
+	&+label {
+		&:before {
+			border-radius: 3px;
+		}
+	}
 }
 
-input.checkbox+label:before,
-input.radio+label:before {
-	-moz-osx-font-smoothing: grayscale;
-	-webkit-font-smoothing: antialiased;
-	font-family: FontAwesome;
-	font-style: normal;
-	font-weight: normal;
-	text-transform: none !important;
-}
-
-input.checkbox+label:before,
-input.radio+label:before {
-	background: rgba(144, 144, 144, 0.25);
-	border-radius: 3px;
-	content: '';
-	display: inline-block;
-	height: 1.65em;
-	left: 0;
-	line-height: 1.58125em;
-	position: absolute;
-	text-align: center;
-	top: 0;
-	width: 1.65em;
-}
-
-input.checkbox:checked+label:before,
-input.radio:checked+label:before {
-	background: #2e3842;
-	color: white;
-	content: '\f00c';
-}
-
-input.checkbox:focus+label:before,
-input.radio:focus+label:before {
-	box-shadow: 0 0 0 2px #21b2a6;
-}
-
-input.checkbox+label:before {
-	border-radius: 3px;
-}
-
-input.radio+label:before {
-	border-radius: 100%;
+input.radio {
+	&+label {
+		&:before {
+			border-radius: 100%;
+		}
+	}
 }
 
 ::-webkit-input-placeholder {
-	color: rgba(255, 255, 255, 0.5) !important;
+	color: _palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 :-moz-placeholder {
-	color: rgba(255, 255, 255, 0.5) !important;
+	color: _palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 ::-moz-placeholder {
-	color: rgba(255, 255, 255, 0.5) !important;
+	color: _palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 :-ms-input-placeholder {
-	color: rgba(255, 255, 255, 0.5) !important;
+	color: _palette(fg-light) !important;
 	opacity: 1.0;
 }
 
