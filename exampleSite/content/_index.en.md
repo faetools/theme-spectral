@@ -12,7 +12,7 @@ rename sections to something more meaningful
 have id be a parameter
 -->
 
-{{< spectral/section id="one" class="style1 special" wrap-inner=true >}}
+{{< spectral/section class="style1 special" wrap-inner=true >}}
 
 {{< spectral/header >}}
 
@@ -32,7 +32,7 @@ Aliquam ut ex ut augue consectetur interdum. Donec amet imperdiet eleifend fring
 
 
 
-{{< spectral/section id="two" class="alt style2" >}}
+{{< spectral/section class="alt style2" >}}
 
 {{< spectral/section-spotlight >}}
 
@@ -67,7 +67,7 @@ Aliquam ut ex ut augue consectetur interdum. Donec hendrerit imperdiet. Mauris e
 {{< /spectral/section >}}
 
 
-{{< spectral/section id="three" class="style3 special" wrap-inner=true >}}
+{{< spectral/section class="style3 special" wrap-inner=true >}}
 
 {{< spectral/header >}}
 
@@ -164,8 +164,6 @@ Aliquam ut ex ut augue consectetur interdum endrerit imperdiet amet eleifend fri
 Leave us a message.
 
 {{< /spectral/header >}}
-
-<!-- TODO: clean up html -->
 
 {{< formspree `mqkoqrrj` >}}
 
