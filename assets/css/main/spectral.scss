@@ -643,66 +643,62 @@ input.radio {
 /* Icon */
 
 .icon {
-	text-decoration: none;
+	@include icon;
 	border-bottom: none;
 	position: relative;
-}
 
-.icon:before {
-	-moz-osx-font-smoothing: grayscale;
-	-webkit-font-smoothing: antialiased;
-	font-family: FontAwesome;
-	font-style: normal;
-	font-weight: normal;
-	text-transform: none !important;
-}
-
-.icon>.label {
-	display: none;
-}
-
-.icon.major {
-	transform: rotate(-45deg);
-	border-radius: 3px;
-	border: solid 2px white;
-	display: inline-block;
-	font-size: 1.35em;
-	height: calc(3em + 2px);
-	line-height: 3em;
-	text-align: center;
-	width: calc(3em + 2px);
-}
-
-.icon.major:before {
-	transform: rotate(45deg);
-	display: inline-block;
-	font-size: 1.5em;
-}
-
-@media screen and (max-width: 736px) {
-
-	.icon.major {
-		font-size: 1em;
+	>.label {
+		display: none;
 	}
 
-}
+	&:before {
+		line-height: inherit;
+	}
 
+	&.solid {
+		&:before {
+			font-weight: 900;
+		}
+	}
 
-.icon {
+	&.brands {
+		&:before {
+			font-family: 'Font Awesome 5 Brands';
+		}
+	}
+
+	&.major {
+		transform: rotate(-45deg);
+		border-radius: 3px;
+		border: solid 2px _palette(border);
+		display: inline-block;
+		font-size: 1.35em;
+		height: calc(3em + 2px);
+		line-height: 3em;
+		text-align: center;
+		width: calc(3em + 2px);
+
+		&:before {
+			transform: rotate(45deg);
+			display: inline-block;
+			font-size: 1.5em;
+		}
+
+		@include breakpoint('<=small') {
+			font-size: 1em;
+		}
+	}
 
 	&.style1 {
-		// light green
-		color: #00ffcc;
+		color: _palette(accent2, bg);
 	}
 
 	&.style2 {
-		// light blue
-		color: #00f0ff;
+		color: _palette(accent3, bg);
 	}
 
 	&.style3 {
-		// light blue
-		color: #76ddff;
+		color: _palette(accent4, bg);
 	}
 }
 
