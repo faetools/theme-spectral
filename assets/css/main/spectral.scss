@@ -4,13 +4,6 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-$color_primary: #21b2a6;
-$color_primary_light: #00ffcc;
-
-$color_highlight: #ed4933;
-$color_highlight_light: #ef5e4a;
-$color_highlight_dark: #eb341c;
-
 html,
 body,
 div,
@@ -1895,7 +1888,7 @@ input.radio:checked+label:before {
 
 input.checkbox:focus+label:before,
 input.radio:focus+label:before {
-	box-shadow: 0 0 0 2px $color_primary;
+	box-shadow: 0 0 0 2px #21b2a6;
 }
 
 input.checkbox+label:before {
@@ -1999,7 +1992,7 @@ input.radio+label:before {
 
 	&.style1 {
 		// light green
-		color: $color_primary_light;
+		color: #00ffcc;
 	}
 
 	&.style2 {
@@ -2354,16 +2347,16 @@ button,
 	// MR: added &.submit in order to not having to add .primary to the submit button
 	&.primary,
 	&.submit {
-		background-color: $color_highlight;
+		background-color: #ed4933;
 		box-shadow: none !important;
-		color: contrast($color_highlight) !important;
+		color: contrast(#ed4933) !important;
 
 		&:hover {
-			background-color: $color_highlight_light !important;
+			background-color: #ef5e4a !important;
 		}
 
 		&:active {
-			background-color: $color_highlight_dark !important;
+			background-color: #eb341c !important;
 		}
 	}
 
@@ -2445,7 +2438,7 @@ button,
 
 .features li:before {
 	display: block;
-	color: $color_primary_light;
+	color: #00ffcc;
 	position: absolute;
 	left: 1.75em;
 	top: 2.75em;
@@ -2601,7 +2594,7 @@ button,
 
 	&.style1 {
 		// light green
-		background-color: $color_primary;
+		background-color: #21b2a6;
 		color: #c8ece9;
 
 		h2,
@@ -2659,7 +2652,7 @@ button,
 
 			option {
 				color: white;
-				background: $color_primary;
+				background: #21b2a6;
 			}
 		}
 
@@ -2676,7 +2669,7 @@ button,
 		input.checkbox:checked+label:before,
 		input.radio:checked+label:before {
 			background: white;
-			color: $color_primary;
+			color: #21b2a6;
 		}
 
 		::-webkit-input-placeholder {
@@ -3140,8 +3133,8 @@ button,
 	transform: translateX(20em);
 	transition: transform 0.5s ease;
 	-webkit-overflow-scrolling: touch;
-	background: $color_primary;
-	color: contrast($color_primary);
+	background: #21b2a6;
+	color: contrast(#21b2a6);
 	height: 100%;
 	max-width: 80%;
 	overflow-y: auto;
