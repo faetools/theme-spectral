@@ -381,7 +381,7 @@ pre {
 	text-align: left;
 }
 
-.align-center {
+.center {
 	text-align: center;
 }
 
@@ -1728,9 +1728,11 @@ pre {
 
 /* Section/Article */
 
-section.special,
-article.special {
-	text-align: center;
+section,
+article {
+	&.center {
+		text-align: center;
+	}
 }
 
 header {
@@ -2112,7 +2114,7 @@ ul.actions {
 		vertical-align: middle;
 	}
 
-	&.special {
+	&.center {
 		justify-content: center;
 		width: 100%;
 		margin-left: 0;

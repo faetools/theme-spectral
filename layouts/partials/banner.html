@@ -4,7 +4,7 @@
 		<p>{{ .Site.Params.description | safeHTML }}</p>
 
 		{{ with .Site.Menus.start }}
-			<ul class="actions special">
+			<ul class="actions center">
 				{{ range . }}
 				<li>
 					<a href="{{ .URL }}" class="button primary">
