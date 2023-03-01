@@ -1,3 +1,16 @@
+// fix icons
+
+time.icon {
+	display: inline;
+}
+
+li.icon,
+span.icon {
+	margin-right: initial;
+	max-height: initial;
+	max-width: initial;
+}
+
 .post,
 .page {
 	img {
