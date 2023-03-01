@@ -2,6 +2,11 @@
 
 time.icon {
 	display: inline;
+
+	// leave some space between the icon and the text
+	&::before {
+		margin-right: 0.5em;
+	}
 }
 
 li.icon,
