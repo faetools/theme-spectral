@@ -5,7 +5,7 @@
 		</h2>
 		<time class="icon fa-clock-o">{{ .Date.Format "02.01.2006" }}</time>
 		{{/*  <time class="icon fa-clock-o">{{ .Date.Format "02.01.2006 15:04" }}</time>  */}}
-		<p>{{ .Summary }}</p>
+		<p>{{ .Params.Summary | default .Summary }}</p>
 
 		{{ if .Truncated }}
 		<a href="{{ .RelPermalink }}">{{ i18n "readmore" }}</a>
