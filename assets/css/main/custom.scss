@@ -20,6 +20,7 @@ span.icon {
 
 		// don't make the images too big
 		height: auto;
+		width: auto;
 		max-width: 80%;
 		max-height: unquote('min(100vw, 60ch)');
 	}
