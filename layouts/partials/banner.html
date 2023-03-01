@@ -1,7 +1,7 @@
 <section id="banner">
 	<div class="inner">
-		<h2>{{ .Site.Params.fancytitle | default .Site.Title | safeHTML }}</h2>
-		<p>{{ .Site.Params.description | safeHTML }}</p>
+		<h2>{{ .Site.Params.fancytitle | default .Site.Title | default .Title | safeHTML }}</h2>
+		<p>{{ .Site.Params.description | default .Params.description | safeHTML }}</p>
 
 		{{ with .Site.Menus.start }}
 			<ul class="actions center">
