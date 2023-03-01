@@ -1,10 +1,9 @@
 ---
-aliases: ["posts", "articles", "blog", "showcase", "docs"]
-title: "Posts"
-author: "Hugo Authors"
-tags: ["index"]
+title: "All Posts"
 menu:
   main:
     title: Posts
     weight: 2
 ---
+
+Below you will find all posts.

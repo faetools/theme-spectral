@@ -1,5 +1,22 @@
-// don't make the images bigger than the container
-img {
-	max-width: 100%;
-	height: auto;
+.post,
+.page {
+	img {
+		// center images
+		display: block;
+		margin: auto;
+
+		// don't make the images too big
+		height: auto;
+		max-width: 80%;
+		max-height: unquote('min(100vw, 60ch)');
+	}
+}
+
+// remove extra padding for the content of list pages
+.section section.content {
+	padding: 1em 0;
+
+	div>*:last-child {
+		margin: 0;
+	}
 }

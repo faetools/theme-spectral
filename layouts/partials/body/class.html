@@ -1,1 +1,9 @@
-{{ return (slice "landing" "is-preload" .Kind) }}
+{{ $classes := slice "landing" "is-preload" }}
+
+{{ if and (eq .Section "posts") (ne .Kind "section") }}
+	{{ $classes = $classes | append "post" }}
+{{ else }}
+	{{ $classes = $classes | append .Kind }}
+{{ end }}
+
+{{ return $classes }}

@@ -7,11 +7,19 @@
   	{{ with (partialCached "img/featured" . .) -}}
 		style="background-image: url('{{ .default }}')"
 	{{- end }}>
-    <h2>{{ i18n "allarticles" }}</h2>
+    <h2>{{ .Title | default (i18n "allarticles") }}</h2>
     {{ with .Params.subtitle }}
     <p>{{ . }}</p>
     {{ end }}
 	</header>
+
+	{{ with .Content }}
+	<section class="content wrapper style5">
+		<div class="inner">
+			{{ . }}
+		</div>
+	</section>
+	{{ end }}
 
 	{{ range .Paginator.Pages }}
 		{{ partial "summary" . }}
