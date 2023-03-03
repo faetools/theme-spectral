@@ -65,7 +65,7 @@
 	{{ end }}
 
 	{{ with $author.Get "social" }}
-		{{ $author.Set "social" (partialCached "social/to-map" . .) }}
+		{{ $author.Set "social" (partialCached "social/links-to-map" . .) }}
 	{{ end }}
 
 	{{/* Add to slice of all authors */}}

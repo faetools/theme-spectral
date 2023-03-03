@@ -5,7 +5,7 @@
 {{ $map := slice }}
 
 {{ with site.Params.social }}
-	{{ $map = partialCached "social/to-map" . . }}
+	{{ $map = partialCached "social/links-to-map" . . }}
 {{ end }}
 
 {{ return $map }}

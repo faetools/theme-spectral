@@ -4,3 +4,4 @@ module:
     - path: github.com/faetools/module-gtm
     - path: github.com/faetools/module-css-bundler
     - path: github.com/faetools/module-images
+    - path: github.com/faetools/module-social
