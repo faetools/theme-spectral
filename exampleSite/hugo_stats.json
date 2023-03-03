@@ -27,6 +27,7 @@
       "input",
       "li",
       "link",
+      "main",
       "meta",
       "nav",
       "noscript",
@@ -55,6 +56,7 @@
       "ul"
     ],
     "classes": [
+      "404",
       "__h_video",
       "actions",
       "align-center",
