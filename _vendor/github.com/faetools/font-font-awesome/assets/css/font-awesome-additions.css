@@ -1,0 +1,24 @@
+.fa-heart-o:before {
+	content: "\f08a";
+}
+
+.fa-flag-o:before {
+	content: "\f11d";
+}
+
+.fa-send-o:before,
+.fa-paper-plane-o:before {
+	content: "\f1d9";
+}
+
+.fa-clock-o:before {
+	content: "\f017";
+}
+
+.fa-chart-network:before {
+	content: "\f78a";
+}
+
+.fa-meat:before {
+	content: "\f814";
+}
