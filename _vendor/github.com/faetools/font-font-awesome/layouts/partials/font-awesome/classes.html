@@ -1,0 +1,4 @@
+{{ $name := partial "font-awesome/name" . }}
+{{ $style := partial "font-awesome/style" $name }}
+
+{{ return (printf "%s %s" $style $name) }}

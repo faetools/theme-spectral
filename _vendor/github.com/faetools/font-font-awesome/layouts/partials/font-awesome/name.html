@@ -1,0 +1,20 @@
+{{ $name := trim . " " |
+	lower |
+	strings.TrimPrefix "fa-solid " |
+	strings.TrimPrefix "fa-brands " |
+	strings.TrimPrefix "fa-" |
+	replaceRE " " "-" }}
+
+{{ if ne $name "o" }}
+	{{ $name = $name | strings.TrimSuffix "-o" }}
+{{ end }}
+
+{{ if eq $name "visa" }}{{ $name = "cc-visa" }}
+{{ else if eq $name "send" }}{{ $name = "paper-plane" }}
+{{ end }}
+
+{{ $name = printf "fa-%s" $name }}
+
+
+
+{{ return $name }}

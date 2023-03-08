@@ -18,7 +18,8 @@
 	{{/* Extract the ID out of the link */}}
 	{{ $id := $url.Path |
 		strings.TrimSuffix "/" |
-		replaceRE `^.*\/` "" }}
+		replaceRE `^.*\/` "" |
+		strings.TrimPrefix "@" }}
 
 	{{/* Get the name of the service */}}
 	{{ $name := $url.Host |
@@ -44,19 +45,20 @@
 
 		{{/* prompt user to subscribe  */}}
 		{{ $followURL = print "https://" $url.Host $url.Path "?sub_confirmation=1" }}
-	{{ end }}
-
-	{{ if eq $name "Twitter" }}
+	{{ else if eq $name "Twitter" }}
 		{{/* prompt user to follow */}}
 		{{ $followURL = print "https://twitter.com/intent/follow?screen_name=" $id }}}
-	{{ end }}
-
-	{{ if eq $name "WhatsApp" }}
+	{{ else if eq $name "WhatsApp" }}
 		{{ warnf "TODO: smart implementation of WhatsApp" }}
 		{{/*  {{ $source := $.Permalink | querify "source" }}
 		<!-- TODO i18n -->
 		{{ $text := printf "Hi, I was just looking at %s. I wanted to send you this message: " $.Permalink | querify "text" | replaceRE "\\+" "%20" }}
 		{{ $link = printf "%s&%s&%s" $link $text $source }}  */}}
+	{{ else if eq $name "Odysee" }}
+		{{/* prompt user to follow */}}
+		{{ $followURL = printf "https://odysee.com/$/invite/@%s:f" $id }}
+		{{ $icon = "fa-brands fa-odysee" }}
+		{{/*  {{ $icon = "fab fa-odysee" }}  */}}
 	{{ end }}
 
 	{{ $s.Set "id" $id }}

@@ -1,0 +1,11 @@
+{{- $name := .Get 0 -}}
+
+{{- if not $name -}}
+	{{- errorf "icon shortcode requires a parameter" -}}
+{{- end -}}
+
+<i aria-hidden=true class="{{ partial "font-awesome/classes" $name }}"></i>
+
+{{- with .Inner -}}
+	<span>{{ . }}</span>
+{{- end -}}
