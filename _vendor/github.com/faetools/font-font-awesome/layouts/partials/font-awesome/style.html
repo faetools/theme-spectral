@@ -1,4 +1,4 @@
-{{ $style := "fa-solid" }}
+{{ $style := "fas" }}
 
 {{ if . | in (slice
 	"fa-monero"
@@ -503,7 +503,7 @@
 	"fa-pix"
 	"fa-steam-symbol"
 	) }}
-	{{ $style = "fa-brands" }}
+	{{ $style = "fab" }}
 {{ end }}
 
 {{ return $style }}

@@ -1,5 +1,7 @@
 {{ $name := trim . " " |
 	lower |
+	strings.TrimPrefix "fas " |
+	strings.TrimPrefix "fab " |
 	strings.TrimPrefix "fa-solid " |
 	strings.TrimPrefix "fa-brands " |
 	strings.TrimPrefix "fa-" |
