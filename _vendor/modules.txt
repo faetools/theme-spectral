@@ -1,4 +1,4 @@
-# github.com/faetools/module-base v0.0.0-20230308190913-f1cdafad3a45
+# github.com/faetools/module-base v0.0.0-20230308221346-5d57067ff18b
 # github.com/faetools/module-head v0.0.0-20230308190846-3237fbf58da0
 # github.com/faetools/module-katex v0.0.0-20230303175902-e2f24680abe7
 # github.com/faetools/module-css-bundler v0.0.0-20230303175824-37a560b11819
@@ -19,4 +19,5 @@
 # github.com/faetools/module-columns v0.0.0-20230303175944-994e703bc7c1
 # github.com/faetools/module-toggle v0.0.0-20230303175953-ccf6d632f632
 # github.com/faetools/module-spotify v0.0.0-20230303175936-909903e7af19
+# github.com/faetools/module-podcast v0.0.0-20230308220154-4d2cda382086
 # github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04

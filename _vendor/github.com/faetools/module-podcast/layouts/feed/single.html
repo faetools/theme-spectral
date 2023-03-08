@@ -1,0 +1,12 @@
+{{/* This will redirect `/feed/foo/` to `/feed/foo/index.xml`. */}} {{- $feed := .OutputFormats.Get "PodcastFeed" -}}
+
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+	<head>
+		<title>{{ .Title }}</title>
+		<link rel="canonical" href="{{ $feed.RelPermalink }}" />
+		<meta name="robots" content="noindex" />
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content="0; url={{ $feed.RelPermalink }}" />
+	</head>
+</html>

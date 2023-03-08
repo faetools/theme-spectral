@@ -1,0 +1,12 @@
+{{/* This will redirect `/feed/` to the main podcast feed. */}} {{- $mainFeed := index .Pages.ByWeight 0 -}} {{- $xml := $mainFeed.OutputFormats.Get "PodcastFeed" -}}
+
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+	<head>
+		<title>{{ $mainFeed.Title }}</title>
+		<link rel="canonical" href="{{ $xml.RelPermalink }}" />
+		<meta name="robots" content="noindex" />
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content="0; url={{ $xml.RelPermalink }}" />
+	</head>
+</html>

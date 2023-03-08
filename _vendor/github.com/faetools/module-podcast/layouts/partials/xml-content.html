@@ -1,0 +1,15 @@
+{{- $content := . |
+	htmlUnescape |
+	replaceRE `<(|/)p[^>]*>` "\n\n" |
+	replaceRE `<(|/)[^a/][^>]*>` "" |
+	replaceRE `\s{3,}` "\n\n" |
+	replaceRE `^\s+|\s+$` "" |
+	safeHTML |
+	truncate 4000 |
+	safeHTML -}}
+{{- $cdata := in $content "<a" -}}
+{{- if $cdata -}}
+	{{- $content | printf "<![CDATA[%s]]>" | safeHTML -}}
+{{- else -}}
+{{- $content | safeHTML -}}
+{{- end -}}
