@@ -16,6 +16,9 @@
 	<section class="wrapper style5">
 		<div class="inner">
 			{{/* TODO replace with {{ partialCached "content" . . }} once that is its own module  */}}
+			
+			{{ partial "audio/player" . }}
+
       		{{ .Content }}
 		</div>
 	</section>
