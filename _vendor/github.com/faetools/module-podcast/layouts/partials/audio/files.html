@@ -1,0 +1,10 @@
+{{ $page := . }}
+{{ $files := slice }}
+
+{{ if eq (printf "%T" .) "[]map[string]interface {}" }}
+	{{ $files = . }}
+{{ else }}
+	{{ $files = partial "audio/featured" $page }}
+{{ end }}
+
+{{ return $files }}

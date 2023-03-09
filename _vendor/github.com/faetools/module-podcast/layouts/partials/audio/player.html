@@ -1,0 +1,8 @@
+{{ with partial "audio/files" . }}
+<audio controls>
+	{{- range . -}}
+	<source src="{{ .URL }}" type="{{ .Type }}">
+	{{- end -}}
+  Your browser does not support the audio element.
+</audio>
+{{ end }}

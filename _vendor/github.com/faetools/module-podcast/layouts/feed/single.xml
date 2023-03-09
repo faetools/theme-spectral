@@ -246,52 +246,13 @@
 	></rawvoice:subscribe>
 
 {{ range $episodes }}
+	{{ $files := partial "audio/featured" (dict "Page" . "MediaTypes" $mediaTypes) }}
 
-	{{ $file := dict }}
-	{{- range .Params.featuredMedia -}}{{ if not $file }}
-		{{ $isString := eq (printf "%T" .) "string" }}
-		{{ $url := "" }}
-		{{ if $isString }}
-			{{- $url = urls.Parse . -}}
-		{{ else }}
-			{{- $url = urls.Parse .URL -}}
-		{{ end }}
-
-		{{ $ext := path.Ext $url.Path }}
-
-		{{ $type := "" }}
-		{{ if $isString }}
-			{{ if eq ".mp3" $ext }}
-				{{- $type = "audio/mpeg" -}}
-			{{ else if in (slice ".jpg" ".jpeg" ".png") $ext }}
-				{{/* not an audio file */}}
-			{{ else }}
-				{{- errorf "can't infer file type from ext %q (%q)" $ext $url -}}
-			{{ end }}
-		{{ end }}
-
-		{{ if or (in $mediaTypes $ext) (in $mediaTypes $type) }}
-			{{ if $isString }}
-				{{- $file = dict
-					"URL" $url
-					"Type" $type
-				}}
-			{{ else }}
-				{{- $file = dict
-					"URL" .URL
-					"Type" .type
-					"Size" .size
-					"Duration" .duration
-				}}
-			{{ end }}
-		{{ end }}
-
-	{{- end }}{{ end -}}
-
-	{{ if $file }}
+	{{ if $files }}
     <item>
 		<title>{{ .Title }}</title>
 
+		{{ $file := index $files 0 }}
 		<enclosure
 			url="{{ $file.URL }}"
 			{{ with $file.Type }}type="{{ . }}"{{ end }}
