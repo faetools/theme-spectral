@@ -1,4 +1,4 @@
-{{ with partial "audio/files" . }}
+{{ with partialCached "audio/files" . . }}
 <audio controls>
 	{{- range . -}}
 	<source src="{{ .URL }}" type="{{ .Type }}">

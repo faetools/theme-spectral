@@ -64,4 +64,9 @@
 
 {{ end }}{{ end }}
 
-{{ return (slice $audio) }}
+{{ $audios := slice }}
+{{ with $audio }}
+	{{ $audios = $audios | append . }}
+{{ end }}
+
+{{ return $audios }}

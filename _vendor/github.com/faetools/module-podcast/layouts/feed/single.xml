@@ -165,15 +165,20 @@
 
 		Artwork must be a minimum size of 1400 x 1400 pixels and a maximum size of 3000 x 3000 pixels, in JPEG or PNG format, 72 dpi, with appropriate file extensions (.jpg, .png), and in the RGB colorspace. These requirements are different from the standard RSS image tag specifications.
 	*/}}
-	{{ with partial "img/featured" . }}{{ with .original.Permalink }}
-	<itunes:image href="{{ . }}" />
+	{{ $showImage := dict }}
+	{{ with partialCached "img/featured" . . }}
+		{{ $showImage = . }}
 
-	<image>
-		<title>{{ $title }}</title>
-		<url>{{ . }}</url>
-		<link>{{ site.Home.Permalink }}</link>
-	</image>
-	{{ end }}{{ end }}
+		{{ with .original.Permalink }}
+		<itunes:image href="{{ . }}" />
+
+		<image>
+			<title>{{ $title }}</title>
+			<url>{{ . }}</url>
+			<link>{{ site.Home.Permalink }}</link>
+		</image>
+		{{ end }}
+	{{ end }}
 
 	{{/*
 		The type of show.
@@ -250,7 +255,8 @@
 
 	{{ if $files }}
     <item>
-		<title>{{ .Title }}</title>
+		{{ $episodeTitle := .Title }}
+		<title>{{ $episodeTitle }}</title>
 
 		{{ $file := index $files 0 }}
 		<enclosure
@@ -258,6 +264,25 @@
 			{{ with $file.Type }}type="{{ . }}"{{ end }}
 			{{ with $file.Size }}length="{{ . }}"{{ end }}
 		/>
+
+		{{ $episodeLink := .Permalink }}
+
+		{{ with partialCached "img/featured" . . | default $showImage }}
+			{{ with .original.Permalink }}
+			{{/*
+				The episode artwork.
+
+				You should use this tag when you have a high quality, episode-specific image you would like listeners to see.
+			*/}}
+			<itunes:image href="{{ . }}" />
+
+			<image>
+				<title>{{ $episodeTitle }}</title>
+				<url>{{ . }}</url>
+				<link>{{ $episodeLink }}</link>
+			</image>
+			{{ end }}
+		{{ end }}
 
 		{{ with $file.Duration }}
 		<itunes:duration>{{ . }}</itunes:duration>

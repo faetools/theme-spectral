@@ -16,7 +16,17 @@
 {{ $imgPath := "" }}
 {{ $imgName := "" }}
 {{ range $media }}{{ if not $imgName }}
-	{{ $url := urls.Parse . }}
+	{{/* Check if it's just the URL or has metadata. */}}
+	{{ $isString := eq (printf "%T" .) "string" }}
+
+	{{/* Parse the URL. */}}
+	{{ $url := "" }}
+	{{ if $isString }}
+		{{ $url = urls.Parse . }}
+	{{ else }}
+		{{ $url = urls.Parse .URL }}
+	{{ end }}
+
 	{{ $ext := path.Ext $url.Path }}
 	{{ if in (partial "img/exts") $ext }}
 		{{ $imgPath = . }}
