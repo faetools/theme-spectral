@@ -3,9 +3,17 @@
 -->
 {{ with partialCached "img/icons" site site }}
 	{{ range . }}
-		{{ $dim := print .Height "x" .Width }}
-		<link rel="icon" type="{{ print .MediaType }}" href="{{ .RelPermalink }}" sizes="{{ $dim }}"/>
-		<link rel="apple-touch-icon" href="{{ .RelPermalink }}" sizes="{{ $dim }}"/>
+		{{ $dim := "" }}
+		{{ if ne "svg" .MediaType.SubType }}
+			{{ $dim = print .Height "x" .Width }}
+		{{ end }}
+		<link
+			rel="icon" type="{{ print .MediaType }}"
+			href="{{ .RelPermalink }}"
+			{{- with $dim }} sizes="{{ . }}"{{ end }}/>
+		<link
+			rel="apple-touch-icon" href="{{ .RelPermalink }}"
+			{{- with $dim }} sizes="{{ . }}"{{ end }}/>
 
 		{{ if eq $dim "270x270" }}
 			<meta name="msapplication-TileImage" content="{{ .RelPermalink }}">

@@ -16,11 +16,14 @@
 {{- end -}}
 
 {{- /* try to find the page */ -}}
+{{- $slug := trim $dest "/" -}}
 {{- if $dest }}{{ with or
-	(where site.Pages "RelPermalink" $dest)
 	(where site.Pages "Permalink" $dest)
-	(where site.Pages "Aliases" "intersect" (slice $dest))
-	(where site.Pages "Params.id" ($dest | strings.TrimPrefix "/"))
+	(where site.Pages "RelPermalink" $dest)
+	(where site.Pages "RelPermalink" (print $dest "/"))
+	(where site.Pages "Slug" $slug)
+	(where site.Pages "Aliases" "intersect" (slice $slug))
+	(where site.Pages "Params.id" $slug)
 }}{{ with index . 0 -}}
 	{{- $page = . -}}
 	{{- $dest = .RelPermalink -}}

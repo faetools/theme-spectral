@@ -245,10 +245,14 @@
 
 		<!-- Get all URLs contained in the bundle. -->
 		{{ $urls := slice }}
-		{{ range findRE "url\\(([^')]+)\\)" $bundle.Content }}{{ if not (hasPrefix . "url(data:") }}
+		{{ range findRE `url\(([^)]+)\)` $bundle.Content }}
 			{{ $url := . |
 				strings.TrimPrefix "url(" |
-				strings.TrimSuffix ")"  }}
+				strings.TrimSuffix ")" }}
+			{{ $url = trim $url "\"\"" }}
+			{{ $url = trim $url "'" }}
+
+		{{ if not (hasPrefix $url "data:") }}
 			{{ $assetName := $url |
 				replaceRE `(#|\?).*$` "" |
 				relURL }}
@@ -278,7 +282,7 @@
 			{{ if $asset }}
 				{{ $urls = $urls | append (dict "url" $url "type" $asset.MediaType) }}
 			{{ else }}
-				{{ warnf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
+				{{ errorf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
 			{{ end }}
 		{{ end }}{{ end }}
 
