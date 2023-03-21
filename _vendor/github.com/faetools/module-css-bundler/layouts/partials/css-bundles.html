@@ -232,7 +232,14 @@
 			Make any errors appear right away.
 			If you get an error here it means PostCSS has failed.
 		-->
-		{{ $bundle.Content }}
+		{{ $c := $bundle.Content }}
+
+		<!--
+			Check if any variables weren't resolved.
+		-->
+		{{ range findRE `\$[\w-]+` $c }}
+			{{ warnf "found unresolved variable in %s: %s" $bundle.Key . }}
+		{{ end }}
 	{{ end }}
 
 	<!-- Check if CSS was fully purged, only minify and set in scratch if not. -->
