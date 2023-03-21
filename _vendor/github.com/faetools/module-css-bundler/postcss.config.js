@@ -10,11 +10,6 @@
 
 module.exports = {
 	plugins: {
-		"postcss-css-variables": {},
-
-		// use the contrast() function anywhere and get contrasting color
-		"postcss-contrast": {},
-
 		// tree shaking: remove all unneeded css rules
 		'@fullhuman/postcss-purgecss': {
 			content: [ './hugo_stats.json' ],
@@ -23,6 +18,11 @@ module.exports = {
 				return [].concat(els.tags, els.classes, els.ids);
 			},
 		},
+
+		"postcss-css-variables": {},
+
+		// use the contrast() function anywhere and get contrasting color
+		"postcss-contrast": {},
 
 		// add needed fonts, i.e. links to Google fonts
 		'postcss-font-magician': {},

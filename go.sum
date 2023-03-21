@@ -1,4 +1,4 @@
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04 h1:TJWGza0gyatJvW+7jv5s4A0Khr2EoiH3evFgSzF44x8=
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04/go.mod h1:ZaSEIa3kRi7hkPDxyEavQiZkmETZSMn/EEOxZOA69sQ=
-github.com/faetools/module-base v0.0.0-20230319103342-afb4fa9b8bd9 h1:yozjTQjp8QN8bdmk6rMvSYZUB63K14Wv9Pbixkkdr2s=
-github.com/faetools/module-base v0.0.0-20230319103342-afb4fa9b8bd9/go.mod h1:YMS/qJzqar+jj1IJf/KI0N3DyWpVkqP7JwcnCZxKgqY=
+github.com/faetools/module-base v0.0.0-20230321133424-afbef55efdd1 h1:3uAmcuiD5Ke42U+peLTWnTmZl9QHQlZIeU9Kd0L64XQ=
+github.com/faetools/module-base v0.0.0-20230321133424-afbef55efdd1/go.mod h1:VoQ22QsFzfOlAW9vzVvxj5K1+Thz654SeiSV85t1izI=

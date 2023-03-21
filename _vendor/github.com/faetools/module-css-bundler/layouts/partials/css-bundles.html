@@ -20,20 +20,30 @@
 
 <!-- Start with config files -->
 {{ range $ext := slice "css" "scss" "sass" }}
-	{{ with resources.Match (printf "{%s/,css/,}config/*.%s.tpl" $ext $ext) }}
-		{{ $path := printf "config.%s.%s" site.Language $ext }}
+	{{ $matches := resources.Match (printf "{%s/,css/,}config/*.%s.tpl" $ext $ext) }}
+
+	{{ with $matches }}
+		{{/* Prefix with aaa so it is the first after sorting. */}}
+		{{ $path := printf "aaa-config.%s.%s" site.Language $ext }}
 
 		<!-- Execute as template so we can load style options. -->
 		{{ $config := . | resources.Concat $path | resources.ExecuteAsTemplate $path site }}
 		{{ $hasTemplates = true }}
 
+		{{ $matches = slice $config }}
+	{{ end }}
+
+	{{ $matches = $matches | append (resources.Match (printf "{css/,%s/,}{config/,mixins/}*.%s" $ext $ext)) }}
+	{{ $matches = $matches | append (resources.Match (printf "{css/,%s/,}{config,variables,mixins}.%s" $ext $ext)) }}
+
+	{{ $matches = sort $matches "Key" }}
+
+	{{ with $matches }}
+		{{ $path := printf "config.%s.%s" site.Language $ext }}
+		{{ $config := . | resources.Concat $path }}
+
 		<!-- Save to scratch. -->
 		{{ $configs.Set (print "." $ext) $config }}
-	{{ else }}
-		{{ with resources.Match (printf "{css/,%s/,}config/*.%s" $ext $ext) }}
-			<!-- Save to scratch. -->
-			{{ $configs.Set (print "." $ext) $config }}
-		{{ end }}
 	{{ end }}
 {{ end }}
 
@@ -76,11 +86,10 @@
 {{ $top2 := printf "{%s}{css/,scss/,sass/,}" (delimit $shortcodes ",") }}
 
 <!-- Append all top files to main. -->
-{{ with resources.Match (print $top "*.{css,scss,sass}{,.tpl}") }}
-	{{ $collections.Add "main" . }}
-{{ end }}
-{{ with resources.Match (print $top2 "*.{css,scss,sass}{,.tpl}") }}
-	{{ $collections.Add "main" . }}
+
+{{ with resources.Match (print $top "[!_]*.{css,scss,sass}{,.tpl}") |
+	append (resources.Match (print $top2 "[!_]*.{css,scss,sass}{,.tpl}")) }}
+	{{ $collections.Set "main" . }}
 {{ end }}
 
 <!-- Append all single use shortcode files. -->
@@ -133,21 +142,10 @@
 		Unfortunately, Hugo's uniq and sort functions do not work on slices of resources.
 	*/}}
 
-	{{/* Make a map of files and slice of keys */}}
-	{{ $filesMap := newScratch }}
-	{{ $keys := slice }}
+	{{/* Makes files unique and sort them by key. */}}
+	{{ $files = sort (uniq $files) "Key" }}
+
 	{{ range $files }}
-		{{ $keys = $keys | append .Key }}
-		{{ $filesMap.Set .Key . }}
-	{{ end }}
-
-	{{/* Reinitialize the slice and fill it again */}}
-	{{ $files = slice }}
-	{{ range $keys | uniq | sort }}
-		{{ $files = $files | append ($filesMap.Get .) }}
-	{{ end }}
-
-	{{ range ($files | uniq | sort) }}
 		{{ $path := .Key }}
 		{{ $style := . }}
 
@@ -210,6 +208,10 @@
 	{{ end }}
 
 	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" $bundleNameFormat $key }}
+	{{ if not . }}
+		{{ errorf "no files for %s" $key }}
+	{{ end }}
+
 	{{ $bundle := . | resources.Concat $bundleName }}
 
 	<!-- Check if we actually have content. -->
