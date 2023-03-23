@@ -15,7 +15,7 @@
 <!-- Initialize scratches, media types, flag. -->
 {{ $collections := newScratch }}
 {{ $configs := newScratch }}
-{{ $media := slice "main" "tablet" "desktop" "print" "noscript" }}
+{{ $media := slice "main" "dark" "tablet" "desktop" "print" "noscript" }}
 {{ $hasTemplates := false }}
 
 <!-- Start with config files -->
@@ -87,45 +87,34 @@
 
 <!-- Append all top files to main. -->
 
-{{ with resources.Match (print $top "[!_]*.{css,scss,sass}{,.tpl}") |
-	append (resources.Match (print $top2 "[!_]*.{css,scss,sass}{,.tpl}")) }}
+{{ $filename := "[!_]*.{css,scss,sass}{,.tpl}" }}
+
+{{ with resources.Match (print $top $filename) |
+	append (resources.Match (print $top2 $filename)) }}
 	{{ $collections.Set "main" . }}
 {{ end }}
 
 <!-- Append all single use shortcode files. -->
 {{ range $sc := $singleUseShortcodes }}
-	{{ $scFiles := resources.Match (printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}*.{css,scss,sass}{,.tpl}" $sc $sc) }}
-
-	{{ with $scFiles }}
-		{{ $collections.Add (print "main-" $sc) $scFiles }}
-	{{ end }}
-
-	{{ $scFiles = resources.Match (printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}*.{css,scss,sass}{,.tpl}" $sc $sc) }}
-
-	{{ with $scFiles }}
-		{{ $collections.Add (print "main-" $sc) $scFiles }}
+	{{ $pattern1 := printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}%s" $sc $sc $filename }}
+	{{ $pattern2 := printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}%s" $sc $sc $filename }}
+	{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
+		{{ $collections.Add (print "main-" $sc) . }}
 	{{ end }}
 {{ end }}
 
 <!-- Append all files in assets or respective folders for the medium. -->
 {{ range $medium := $media }}
-	{{ with resources.Match (printf "%s%s/**.{css,scss,sass}{,.tpl}" $top $medium) }}
-		{{ $collections.Add $medium . }}
-	{{ end }}
-	{{ with resources.Match (printf "%s%s/**.{css,scss,sass}{,.tpl}" $top2 $medium) }}
+	{{ with resources.Match (printf "%s%s/%s" $top $medium $filename) |
+		append (resources.Match (printf "%s%s/%s" $top2 $medium $filename)) }}
 		{{ $collections.Add $medium . }}
 	{{ end }}
 
 	{{ range $sc := $singleUseShortcodes }}
-		{{ $scFiles := resources.Match (printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}%s/*.{css,scss,sass}{,.tpl}" $sc $sc $medium) }}
+		{{ $pattern1 := printf "{css/,scss/,sass/,}{%s/,shortcodes/%s/}%s/%s" $sc $sc $medium $filename }}
+		{{ $pattern2 := printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}%s/%s" $sc $sc $medium $filename }}
 
-		{{ with $scFiles }}
-			{{ $collections.Add (print $medium "-" $sc) . }}
-		{{ end }}
-
-		{{ $scFiles = resources.Match (printf "{%s/,shortcodes/%s/}{css/,scss/,sass/,}%s/*.{css,scss,sass}{,.tpl}" $sc $sc $medium) }}
-
-		{{ with $scFiles }}
+		{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
 			{{ $collections.Add (print $medium "-" $sc) . }}
 		{{ end }}
 	{{ end }}

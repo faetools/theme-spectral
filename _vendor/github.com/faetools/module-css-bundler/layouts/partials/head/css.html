@@ -21,7 +21,7 @@
 {{/* Collect bundles for this page */}}
 {{ $pageBundles := newScratch }}
 
-{{ range $medium := slice "main" "tablet" "desktop" "print" "noscript" }}
+{{ range $medium := slice "main" "dark" "tablet" "desktop" "print" "noscript" }}
 	{{ with index $bundles $medium }}
 		{{ $pageBundles.Add $medium (slice .) }}
 	{{ end }}
@@ -45,6 +45,12 @@
 		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
 {{ end }}{{ end }}
 
+{{ range $pageBundles.Get "dark" }}{{ with index . "bundle" }}
+	<link rel="stylesheet"
+		media="screen and (prefers-color-scheme:dark)"
+		href="{{ .RelPermalink }}"
+		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+{{ end }}{{ end }}
 
 {{ range $pageBundles.Get "tablet" }}{{ with index . "bundle" }}
 	{{ $min := $.Site.Params.Style.MinTablet | default "600px" }}
