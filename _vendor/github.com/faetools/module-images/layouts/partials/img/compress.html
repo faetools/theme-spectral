@@ -106,7 +106,16 @@
 
 <!-- Rename the image. -->
 {{ if and $img .Name }}
-	{{ $img = $img | resources.Copy .Name }}
+	{{ $name := .Name }}
+
+	{{/* If the desired name is the same as the original, change it so we don't have duplicate target paths. */}}
+	{{ if eq $original.Name $name }}
+		{{ $ext := path.Ext $name }}
+		{{ $name = $name | strings.TrimSuffix $ext }}
+		{{ $name = printf "%s_%dx%d%s" $name $height $width $ext }}
+	{{ end }}
+
+	{{ $img = $img | resources.Copy $name }}
 {{ end }}
 
 {{ return $img }}
