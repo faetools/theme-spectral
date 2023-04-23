@@ -1,9 +1,9 @@
-# github.com/faetools/module-base v0.0.0-20230421125835-ee62893ba7c2
-# github.com/faetools/module-head v0.0.0-20230421125815-40c9cafd90be
+# github.com/faetools/module-base v0.0.0-20230423102220-c0cd6fb9b88a
+# github.com/faetools/module-head v0.0.0-20230423102204-7e80d478771a
 # github.com/faetools/module-katex v0.0.0-20230323130623-50877f4090ea
 # github.com/faetools/module-css-bundler v0.0.0-20230323122529-5b8a2cd49fa9
 # github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed
-# github.com/faetools/module-images v0.0.0-20230421125527-2bd467c5a15f
+# github.com/faetools/module-images v0.0.0-20230423101719-96bdbf34aa37
 # github.com/faetools/module-render-link v0.0.0-20230319100316-acb81cba0ec5
 # github.com/faetools/module-social v0.0.0-20230323130610-49db6c88746b
 # github.com/faetools/font-font-awesome v0.0.0-20230323130603-c23cfa4b7d0a
@@ -12,12 +12,12 @@
 # github.com/faetools/module-callout v0.0.0-20230323130627-f7d972e3598b
 # github.com/faetools/module-util v0.0.0-20230319103152-cf3b6e7e3f41
 # github.com/faetools/module-toc v0.0.0-20230303175919-d31f200583a5
-# github.com/faetools/module-giphy v0.0.0-20230421125802-a52c226540eb
+# github.com/faetools/module-giphy v0.0.0-20230423102154-0d312cdc17a3
 # github.com/faetools/module-formspree v0.0.0-20230323130633-3355d9494d8f
 # github.com/faetools/module-stripe v0.0.0-20230303175931-94ba24ad094f
 # github.com/faetools/module-paypal v0.0.0-20230303175934-748d8aef6f71
 # github.com/faetools/module-columns v0.0.0-20230323130642-f84f2f0db8ae
 # github.com/faetools/module-toggle v0.0.0-20230323130648-ec1e57c53e42
 # github.com/faetools/module-spotify v0.0.0-20230303175936-909903e7af19
-# github.com/faetools/module-podcast v0.0.0-20230421125758-19be78955bcc
+# github.com/faetools/module-podcast v0.0.0-20230423102151-415b5433b20f
 # github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04
