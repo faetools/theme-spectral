@@ -1,0 +1,79 @@
+{{ $map := .Map }}
+{{ $rest := .Rest | replaceRE `^\s+|\s+$` "" }}
+
+{{ if $rest }}
+	{{/* Check if it starts with an HTML tag. */}}
+	{{ $pattern := `(?s)^<([^ >]+).*` }}
+	{{ if findRE $pattern $rest }}
+		{{/* Get the next tag. */}}
+		{{ $tag := $rest | replaceRE `(?s)^<([^ >]+).*` "$1" }}
+
+		{{/* Get the tag with its content. */}}
+		{{ $pattern := printf `(?sU)^<%s([^>]*)>(.*)</%s>` $tag $tag }}
+		{{ with findRE $pattern $rest }}
+			{{ $html := newScratch }}
+			{{ $raw := index . 0 }}
+			{{ $html.Set "raw" (safeHTML $raw) }}
+
+			{{ $content := $raw | replaceRE $pattern "$2" }}
+			{{ $html.Set "content" (partial "html-map" $content) }}
+
+			{{ $attr := $raw | replaceRE $pattern "$1" }}
+
+			{{ $attrPattern := `(\w+)="([^""]+)"` }}
+			{{ range findRE $attrPattern $attr }}
+				{{ $key := replaceRE $attrPattern "$1" . }}
+				{{ $value := replaceRE $attrPattern "$2" . }}
+				{{ $html.Set $key $value }}
+			{{ end }}
+
+			{{ if not ($map.Get $tag) }}
+				{{ $map.Set (print $tag "_first") $html.Values }}
+			{{ end }}
+
+			{{ $map.Add $tag (slice $html.Values) }}
+
+			{{ $rest = replace $rest $raw "" 1 }}
+
+			{{ if $rest }}
+				{{ $map = partial "html-map-recursive" (dict
+					"Map" $map
+					"Rest" $rest) }}
+			{{ end }}
+		{{ else }}
+			{{ $pattern := printf `(?sU)^<%s([^>]*)>` $tag }}
+			{{ with findRE $pattern $rest }}
+				{{ $html := newScratch }}
+				{{ $raw := index . 0 }}
+				{{ $html.Set "raw" (safeHTML $raw) }}
+
+				{{ $attr := $raw | replaceRE $pattern "$1" }}
+
+				{{ $attrPattern := `(\w+)="([^""]+)"` }}
+				{{ range findRE $attrPattern $attr }}
+					{{ $key := replaceRE $attrPattern "$1" . }}
+					{{ $value := replaceRE $attrPattern "$2" . }}
+					{{ $html.Set $key $value }}
+				{{ end }}
+
+				{{ if not ($map.Get $tag) }}
+					{{ $map.Set (print $tag "_first") $html.Values }}
+				{{ end }}
+
+				{{ $map.Add $tag (slice $html.Values) }}
+
+				{{ $rest = replace $rest $raw "" 1 }}
+
+				{{ if $rest }}
+					{{ $map = partial "html-map-recursive" (dict
+						"Map" $map
+						"Rest" $rest) }}
+				{{ end }}
+			{{ else }}
+				{{ errorf "Unexpected content in featured section: %s, cant't find %s" $rest $pattern }}
+			{{ end }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ return $map }}
