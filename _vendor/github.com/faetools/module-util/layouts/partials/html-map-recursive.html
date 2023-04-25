@@ -14,6 +14,7 @@
 			{{ $html := newScratch }}
 			{{ $raw := index . 0 }}
 			{{ $html.Set "raw" (safeHTML $raw) }}
+			{{ $html.Set "tagName" $tag }}
 
 			{{ $content := $raw | replaceRE $pattern "$2" }}
 			{{ $html.Set "content" (partial "html-map" $content) }}
@@ -32,6 +33,7 @@
 			{{ end }}
 
 			{{ $map.Add $tag (slice $html.Values) }}
+			{{ $map.Add "elements" (slice $html.Values) }}
 
 			{{ $rest = replace $rest $raw "" 1 }}
 
@@ -46,6 +48,7 @@
 				{{ $html := newScratch }}
 				{{ $raw := index . 0 }}
 				{{ $html.Set "raw" (safeHTML $raw) }}
+				{{ $html.Set "tagName" $tag }}
 
 				{{ $attr := $raw | replaceRE $pattern "$1" }}
 
@@ -61,6 +64,7 @@
 				{{ end }}
 
 				{{ $map.Add $tag (slice $html.Values) }}
+				{{ $map.Add "elements" (slice $html.Values) }}
 
 				{{ $rest = replace $rest $raw "" 1 }}
 
