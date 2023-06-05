@@ -8,7 +8,7 @@
 {{- $dest := index (split .Destination "#") 0 -}}
 {{- $anchor := index (split .Destination "#") 1 -}}
 {{- $doNotLink := false -}}
-{{- $external := strings.HasPrefix $dest "http" -}}
+{{- $external := or (strings.HasPrefix $dest "http") (strings.HasPrefix $dest "mailto:") -}}
 
 {{- $page := slice -}}
 {{- if and (not $dest) $anchor -}}
