@@ -28,7 +28,8 @@
 {{ end }}
 
 <!-- We may want to add the website title. -->
-{{ $expanded := printf "%s | %s" $title .Site.Title }}
+{{ $siteTitle := .Site.Title | replaceRE "<br>" " " | replaceRE "\\s+" " " }}
+{{ $expanded := printf "%s | %s" $title $siteTitle }}
 
 <!-- Only expand the title if it's not too long. -->
 {{ if le (len $expanded) $maxTitleLen }}
