@@ -7,7 +7,7 @@
     If not, we'll fall back to the link title and after that the actual title.
     Accidental extra spaces are ignored.
 -->
-{{ $title := .Params.seotitle | default .LinkTitle | default .Title | replaceRE "\\s+" " " | replaceRE "\\A\\s+|\\s+\\z" "" }}
+{{ $title := .Params.seotitle | default .LinkTitle | default .Title | replaceRE "<br>" " " | replaceRE "\\s+" " " | replaceRE "\\A\\s+|\\s+\\z" "" }}
 
 <!-- Google shows approximately 50 to 70 characters in the SERPs. -->
 {{ $maxTitleLen := 70 }}

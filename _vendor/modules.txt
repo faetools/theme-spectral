@@ -1,5 +1,5 @@
-# github.com/faetools/module-base v0.0.0-20230606180136-cee70617a6b5
-# github.com/faetools/module-head v0.0.0-20230606180105-bd44bf0b0b6b
+# github.com/faetools/module-base v0.0.0-20230606183842-8b93e98c7597
+# github.com/faetools/module-head v0.0.0-20230606183551-47550a09c7d3
 # github.com/faetools/module-katex v0.0.0-20230606175959-bd8dbce0c240
 # github.com/faetools/module-css-bundler v0.0.0-20230606175857-db8e9ecb90ee
 # github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed

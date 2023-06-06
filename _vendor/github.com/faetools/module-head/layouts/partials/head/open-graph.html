@@ -60,7 +60,7 @@
 	og:site_name
 	If your object is part of a larger web site, the name which should be displayed for the overall site, e.g. "IMDb".
 -->
-<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:site_name" content="{{ .Site.Title | replaceRE `<br>` ` ` | replaceRE `\\s+` ` ` }}">
 
 
 {{ $authorFB := dict }}
