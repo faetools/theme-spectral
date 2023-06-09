@@ -39,3 +39,19 @@ span.icon {
 		margin: 0;
 	}
 }
+
+// center image captions
+figcaption {
+	text-align: center;
+}
+
+// don't make images too big
+figure {
+	img {
+		max-height: 80vh;
+		max-width: 80vw;
+		width: auto;
+		height: auto;
+
+	}
+}
