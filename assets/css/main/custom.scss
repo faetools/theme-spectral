@@ -16,8 +16,7 @@ span.icon {
 	max-width: initial;
 }
 
-.post,
-.page {
+figure {
 	img {
 		// center images
 		display: block;
@@ -29,6 +28,11 @@ span.icon {
 		max-width: 80%;
 		max-height: unquote('min(100vw, 60ch)');
 	}
+
+	// center image captions
+	figcaption {
+		text-align: center;
+	}
 }
 
 // remove extra padding for the content of list pages
@@ -37,21 +41,5 @@ span.icon {
 
 	div>*:last-child {
 		margin: 0;
-	}
-}
-
-// center image captions
-figcaption {
-	text-align: center;
-}
-
-// don't make images too big
-figure {
-	img {
-		max-height: 80vh;
-		max-width: 80vw;
-		width: auto;
-		height: auto;
-
 	}
 }
