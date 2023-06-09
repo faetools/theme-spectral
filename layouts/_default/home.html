@@ -9,7 +9,7 @@
 	{{/* Set an anchor */}}
 	<div id="content"></div>
 
-	{{ .Content }}
+	{{ partialCached "content" . . }}
 
 	{{ partial "footer" . }}
 </div>

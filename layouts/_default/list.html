@@ -13,7 +13,7 @@
     {{ end }}
 	</header>
 
-	{{ with .Content }}
+	{{ with partialCached "content" . . }}
 	<section class="content wrapper style5">
 		<div class="inner">
 			{{ . }}
