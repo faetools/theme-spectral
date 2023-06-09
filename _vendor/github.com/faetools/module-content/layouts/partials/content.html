@@ -1,0 +1,6 @@
+{{ $c := .Content }}
+
+{{/* Replace non-breaking spaces with normal space. */}}
+{{ $c = $c | replaceRE `\x{00A0}` " " }}
+
+{{ return safeHTML $c }}
