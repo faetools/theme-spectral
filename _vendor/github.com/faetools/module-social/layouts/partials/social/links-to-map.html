@@ -26,6 +26,7 @@
 		replaceRE `^(www\.|api\.|)` "" |
 		replaceRE `\..*$` "" |
 		title }}
+	{{ if eq $url.Host "t.me" }}{{ $name = "Telegram" }}{{ end }}
 
 	{{ $icon := partial "font-awesome/classes" $name }}
 	{{ $followURL := $link }}

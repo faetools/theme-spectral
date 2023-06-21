@@ -1,11 +1,11 @@
-# github.com/faetools/module-base v0.0.0-20230621134010-f02fb26bf696
-# github.com/faetools/module-head v0.0.0-20230606184333-0f35f11973ca
+# github.com/faetools/module-base v0.0.0-20230621212841-74c6d6d49dbc
+# github.com/faetools/module-head v0.0.0-20230621212818-7fbdb53030bf
 # github.com/faetools/module-katex v0.0.0-20230606175959-bd8dbce0c240
 # github.com/faetools/module-css-bundler v0.0.0-20230606175857-db8e9ecb90ee
 # github.com/faetools/module-gtm v0.0.0-20230303175955-b6ac3641ffed
 # github.com/faetools/module-images v0.0.0-20230605223527-0310a422f607
 # github.com/faetools/module-render-link v0.0.0-20230605223341-82ca17395a44
-# github.com/faetools/module-social v0.0.0-20230606175944-7112aebbaae9
+# github.com/faetools/module-social v0.0.0-20230621212620-4d227bc617c2
 # github.com/faetools/font-font-awesome v0.0.0-20230606175937-73d20f48d893
 # github.com/faetools/module-content v0.0.0-20230609114754-c35e65a71db8
 # github.com/faetools/module-loom v0.0.0-20230606175949-74b062fe9527
