@@ -37,8 +37,15 @@
 		{{ $url = urls.Parse .URL }}
 	{{ end }}
 
-	{{ $ext := path.Ext $url.Path }}
+	{{/* Get the name and extension. */}}
+	{{ $name := path.Base $url.Path }}
+	{{ if not $isString }}{{ with .name }}
+		{{ $name = . }}
+	{{ end }}{{ end }}
 
+	{{ $ext := path.Ext $name }}
+
+	{{/* Get the type. */}}
 	{{ $type := "" }}
 	{{ if $isString }}
 		{{ if in $exts $ext }}
@@ -49,12 +56,24 @@
 	{{ if or (in $mediaTypes $ext) (in $mediaTypes $type) }}
 		{{ if $isString }}
 			{{ $audio = dict
+				"Name" $name
 				"URL" $url
 				"Type" $type
 			}}
 		{{ else }}
+			{{ $url := .URL }}
+			{{ if not $url }}
+				{{ $nameEscaped := $name | replaceRE `(\[|\])` `\$1` }}
+				{{ with $.Resources.GetMatch $nameEscaped }}
+					{{ $url = .RelPermalink }}
+				{{ else }}
+					{{ errorf "could not find resource %q in %s" $name $.Page }}
+				{{ end }}
+			{{ end }}
+
 			{{ $audio = dict
-				"URL" .URL
+				"URL" $url
+				"Name" $name
 				"Type" .type
 				"Size" .size
 				"Duration" .duration
