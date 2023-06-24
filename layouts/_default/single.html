@@ -4,7 +4,7 @@
 <article id="main">
   <header
   	{{ with (partialCached "img/featured" . .) -}}
-		style="background-image: url('{{ .default }}')"
+		style="background-image: url('{{ .default.RelPermalink }}')"
 	{{- end }}>
     <h2>{{ .Title }}</h2>
 
