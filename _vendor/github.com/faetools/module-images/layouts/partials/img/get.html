@@ -6,6 +6,11 @@
 <!-- Get the image if it is local. -->
 {{- $img := .Page.Resources.GetMatch .Path -}}
 
+<!-- Try assets if home page was given. -->
+{{ if .Page.IsHome }}{{ if not $img }}
+	{{ $img = resources.GetMatch .Path }}
+{{ end }}{{ end }}
+
 <!-- Try translations if not found. -->
 {{ range .Page.Translations }}{{ if not $img }}
 	{{ $img = .Resources.GetMatch $.Path }}
