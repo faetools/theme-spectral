@@ -1,0 +1,23 @@
+{{/* convert amount to string */}}
+{{- $out := "" -}}
+{{- $afterComma := sub .Amount (math.Floor .Amount) -}}
+{{- if eq 0.0 $afterComma -}}
+    {{- $out = lang.NumFmt 0 .Amount -}}
+{{- else -}}
+    {{- $out = lang.NumFmt 2 .Amount -}}
+{{- end -}}
+
+{{/* define the symbols */}}
+{{- $currency_symbols := dict "EUR" "€" "BGN" "Лв" "NZD" "NZ$" "ILS" "₪" "RUB" "₽" "CAD" "C$" "USD" "$" "PHP" "₱" "CHF" "Fr" "ZAR" "R" "AUD" "A$" "JPY" "¥" "TRY" "₺" "HKD" "HK$" "MYR" "RM" "THB" "฿" "HRK" "kn" "NOK" "kr" "IDR" "Rp" "DKK" "kr" "CZK" "Kč" "HUF" "Ft" "GBP" "£" "MXN" "mex$" "KRW" "₩" "ISK" "kr" "SGD" "S$" "BRL" "R$" "PLN" "zł" "INR" "₹" "RON" "L" "CNY" "元" "SEK" "kr" "CRC" "₡" "NGN" "₦" "PYG" "₲" "UAH" "₴" "VND" "₫" -}}
+
+{{ with index $currency_symbols .Currency }}
+	{{ if eq $.Currency "USD" }}
+		{{ $out = print . $out }}
+	{{ else }}
+		{{ $out = printf "%s %s" $out . }}
+	{{ end }}
+{{ else }}
+	{{ errorf "unknown currency %s" .Currency }}
+{{ end }}
+
+{{ return $out }}

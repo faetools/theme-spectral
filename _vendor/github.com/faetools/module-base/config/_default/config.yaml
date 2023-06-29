@@ -17,3 +17,4 @@ module:
     - path: github.com/faetools/module-toggle
     - path: github.com/faetools/module-spotify
     - path: github.com/faetools/module-podcast
+    - path: github.com/faetools/module-money

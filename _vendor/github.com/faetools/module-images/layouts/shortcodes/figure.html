@@ -63,7 +63,9 @@
 				remove superflous newlines since they don't work well with partial "a".
 			*/}}
 			{{- $caption = $caption |
+				replaceRE `<br>\s*` "\n" |
 				markdownify |
+				replaceRE `<br>\s*` `<br>`|
 				replaceRE ">\n<" "><"|
 				replaceRE "\n$" "" |
 				safeHTML -}}

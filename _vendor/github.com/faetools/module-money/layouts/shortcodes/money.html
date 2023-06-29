@@ -1,0 +1,59 @@
+{{- $base_amount := .Get "amount" | default (.Get 0) | float -}}
+{{- $base := .Get "currency" | default (.Get 1) -}}
+{{- $replace := .Get "replace" -}}
+
+<!-- define the symbols -->
+{{- $currency_symbols := dict "EUR" "€" "BGN" "Лв" "NZD" "NZ$" "ILS" "₪" "RUB" "₽" "CAD" "C$" "USD" "$" "PHP" "₱" "CHF" "Fr" "ZAR" "R" "AUD" "A$" "JPY" "¥" "TRY" "₺" "HKD" "HK$" "MYR" "RM" "THB" "฿" "HRK" "kn" "NOK" "kr" "IDR" "Rp" "DKK" "kr" "CZK" "Kč" "HUF" "Ft" "GBP" "£" "MXN" "mex$" "KRW" "₩" "ISK" "kr" "SGD" "S$" "BRL" "R$" "PLN" "zł" "INR" "₹" "RON" "L" "CNY" "元" "SEK" "kr" "CRC" "₡" "NGN" "₦" "PYG" "₲" "UAH" "₴" "VND" "₫" -}}
+
+<!-- target USD for US market or according to config -->
+{{- $target := site.Params.money.target | default "USD" -}}
+
+<!-- get the amount as is -->
+{{- $base_str := partial "money/string" (dict "Amount" $base_amount "Currency" $base) -}}
+
+<!-- only write now if it should not be replaced by conversion -->
+{{- if not $replace -}}
+    {{- $base_str -}}
+{{- end -}}
+
+{{- /* define span for eventual use by the script  */ -}}
+<span
+	class="money"
+	amount="{{ $base_amount }}"
+	currency="{{ $base }}"
+	{{ if $replace }}replace="true"{{ end }}
+>
+
+{{- /* now add converted amount */ -}}
+{{- if eq $base $target -}}
+	{{- /* if it needs to be replaced, write it in the span */ -}}
+	{{- if $replace -}}
+		{{- $base_str -}}
+	{{- end -}}
+{{- else -}}
+	{{ $appID := getenv "OPENEXCHANGERATES_APP_ID"}}
+	{{ if not $appID }}
+		{{ errorf "OPENEXCHANGERATES_APP_ID not set" }}
+	{{ end }}
+
+    <!-- get the exchange rates -->
+	{{- $rates := (getJSON (printf "https://openexchangerates.org/api/latest.json?app_id=%s&base=USD&symbols=%s,%s" $appID $base $target)).rates -}}
+
+	{{/*
+		convert to USD and then to target currency
+		if target is USD, then $target_rate will be 1
+	*/}}
+	{{ $base_rate := index $rates $base | float }}
+	{{ $target_rate := index $rates $target | float }}
+	{{ $target_amount := div $base_amount $base_rate | mul $target_rate }}
+
+	{{- $target_str := partial "money/string" (dict "Amount" $target_amount "Currency" $target) -}}
+
+	{{- if $replace -}}
+		~{{ $target_str }}
+	{{- else -}}
+		(~ {{ $target_str }})
+	{{- end -}}
+
+{{- end -}}
+</span>{{ "" -}}
