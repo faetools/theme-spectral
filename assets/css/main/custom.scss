@@ -48,3 +48,14 @@ figcaption {
 article header h2 {
 	background: #00000080;
 }
+
+
+// remove margin for nested lists
+ul,
+ol {
+
+	ul,
+	ol {
+		margin: 0;
+	}
+}
