@@ -1,4 +1,4 @@
-# github.com/faetools/module-base v0.0.0-20230707233314-6a1bb1338a7a
+# github.com/faetools/module-base v0.0.0-20230707235605-bccb3037c5fb
 # github.com/faetools/module-head v0.0.0-20230625233311-69883fea78b7
 # github.com/faetools/module-katex v0.0.0-20230625035351-37d2eaa0a25a
 # github.com/faetools/module-css-bundler v0.0.0-20230606175857-db8e9ecb90ee
@@ -24,5 +24,5 @@
 # github.com/faetools/module-podcast v0.0.0-20230625233256-c1b6b52b5f68
 # github.com/faetools/module-money v0.0.0-20230628235706-31d021566340
 # github.com/faetools/module-whatsapp v0.0.0-20230707233220-2db3308c4021
-# github.com/faetools/module-pagination v0.0.0-20230707231521-341238256a5c
+# github.com/faetools/module-pagination v0.0.0-20230707235342-4b5aac040a27
 # github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04

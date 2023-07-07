@@ -1,9 +1,9 @@
 <nav class="prev-next">
 	{{ with .Prev }}
-		<a href="{{ .RelPermalink }}" class="prev">&laquo; {{ .Title }}</a>
+		<a href="{{ .RelPermalink }}" class="prev">&laquo;&nbsp;{{ .Title }}</a>
 	{{ end }}
 
 	{{ with .Next }}
-		<a href="{{ .RelPermalink }}" class="next">{{ .Title }} &raquo;</a>
+		<a href="{{ .RelPermalink }}" class="next">{{ .Title }}&nbsp;&raquo;</a>
 	{{ end }}
 </nav>

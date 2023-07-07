@@ -1,8 +1,13 @@
 nav.prev-next {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+
+	gap: 2rem;
 	margin-bottom: 2rem;
 
 	.next {
-		float: right;
-		text-align: right;
+		// align-self: end;
+		margin-left: auto;
 	}
 }
