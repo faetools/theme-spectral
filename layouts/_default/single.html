@@ -15,9 +15,13 @@
 	</header>
 	<section class="wrapper style5">
 		<div class="inner">
+			{{ partial "prev-next" . }}
+
 			{{ partial "audio/player" . }}
 
 			{{ partialCached "content" . . }}
+
+			{{ partial "prev-next" . }}
 		</div>
 	</section>
 </article>
