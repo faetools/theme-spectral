@@ -1,0 +1,10 @@
+<div class="whatsapp chat-bubble">
+	{{- if not .Number -}}
+		{{- errorf "chat-bubble: Number is required" -}}
+	{{- end -}}
+
+	<a target="_blank" href="https://web.whatsapp.com/send?phone={{ .Number }}&text={{ .Text }}" rel="noreferrer">
+		{{- partialCached "whatsapp/chat-bubble-logo" site site -}}
+		{{- .ButtonText | default "Let me help you" -}}
+	</a>
+</div>

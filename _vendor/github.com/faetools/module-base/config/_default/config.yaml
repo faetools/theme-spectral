@@ -18,3 +18,5 @@ module:
     - path: github.com/faetools/module-spotify
     - path: github.com/faetools/module-podcast
     - path: github.com/faetools/module-money
+    - path: github.com/faetools/module-whatsapp
+    - path: github.com/faetools/module-pagination
