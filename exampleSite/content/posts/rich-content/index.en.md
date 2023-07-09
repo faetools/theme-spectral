@@ -13,6 +13,12 @@ Hugo ships with several [Built-in Shortcodes](https://gohugo.io/content-manageme
 <!--more-->
 ---
 
+Callout:
+
+{{< callout icon=📖 >}}We learned something.{{< /callout >}}
+
+---
+
 ## YouTube Privacy Enhanced Shortcode
 
 {{< youtube ZJthWmvUzzc >}}
