@@ -1,9 +1,9 @@
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04 h1:TJWGza0gyatJvW+7jv5s4A0Khr2EoiH3evFgSzF44x8=
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04/go.mod h1:ZaSEIa3kRi7hkPDxyEavQiZkmETZSMn/EEOxZOA69sQ=
-github.com/faetools/module-base v0.0.0-20230709225004-f7004e005595 h1:2KZq37Qyk4UrHO2UNHIiatpzrCBDVjK/3edM2Iv+BUw=
-github.com/faetools/module-base v0.0.0-20230709225004-f7004e005595/go.mod h1:FTia7tLppMrG1HkFYikiY+hTVjkIYJCY/IeXX1zC6tc=
+github.com/faetools/module-base v0.0.0-20230709230141-c296724c1e05 h1:HBIG5wXGuX3Xtqn50PDrR6qs2410AHR1dh2mJGgkygI=
+github.com/faetools/module-base v0.0.0-20230709230141-c296724c1e05/go.mod h1:KjmfAY1pxq3MOv7YoIGT76Ixt5u2ytsD4N1xTfjzEyI=
 github.com/faetools/module-calendly v0.0.0-20230606175604-c9670e55a169/go.mod h1:7VKWQWJ4C7exKTVBxmSXPY8eYjwja9IUXio0bWWbFQk=
-github.com/faetools/module-callout v0.0.0-20230709224735-a24a605547ee/go.mod h1:IyL+roCNETUctdYa2re+ThFz/R7zxI+DDVfN70+U3RU=
+github.com/faetools/module-callout v0.0.0-20230709225923-2cec368c7c2a/go.mod h1:IyL+roCNETUctdYa2re+ThFz/R7zxI+DDVfN70+U3RU=
 github.com/faetools/module-color v0.0.0-20230625035347-737044e3a881/go.mod h1:O/W4Gi63ToTTYvZqhU9A4ahrR7Em4cWlQg8ADkXM02E=
 github.com/faetools/module-columns v0.0.0-20230625035412-d120a3193c72/go.mod h1:kE2laZ4+bWf+zW5/+nO2qAxBbtCewIXrnXnQAp8o7b0=
 github.com/faetools/module-content v0.0.0-20230609114754-c35e65a71db8/go.mod h1:+zU1a/LmKmUQOaEps+EQ621R9baIGOXqhFxW95GxVi8=
