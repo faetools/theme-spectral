@@ -4,40 +4,7 @@
 {{ $alt := .Get "alt" }}
 {{ $slug := .Get "slug" }}
 
-{{ with site.Data.giphy -}}{{ with index . $id -}}{{ with .data }}
-	{{ with .title }}
-		{{- if not $alt }}{{ $alt = . }}{{ end -}}
-	{{- end -}}
-
-	{{ with .slug }}
-		{{- if not $slug }}{{ $slug = . }}{{ end -}}
-	{{- end -}}
-
-	{{ with .url }}
-		{{- if not $slug }}{{ $slug = .
-			| replaceRE "^.*/([^/]+)$" "$1"
-			| strings.TrimSuffix $id
-			| strings.TrimSuffix "-"
-		}}{{ end -}}
-	{{- end -}}
-{{- end }}{{ end }}{{ end }}
-
-{{/*  get image if it was downloaded  */}}
-{{- $imgs := partial "img/get" (dict "Search" (print $id ".webp") "Page" $.Page "IgnoreErrors" true) -}}
-{{ $img := index $imgs 0 }}
-
-{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $id }}
-{{ if not $imgs }}
-	{{ $img = resources.GetRemote $link }}
-{{ end }}
-
-{{ with $img.Err }}
-	{{ errorf "getting %s: %v" $link . }}
-{{ else }}
-
-{{ with $slug }}
-	{{ $img = $img | resources.Copy (print . ".webp") }}
-{{ end }}
+{{ $img := partialCached "img/giphy" (dict "ID" $id "Alt" $alt "Slug" $slug "Page" $.Page) $id }}
 
 {{ $h := .Get "height" }}
 {{ $w := .Get "width" }}
@@ -62,5 +29,3 @@
         <p><a href="{{ $source }}" title="GIPHY Source" target=_blank>via GIPHY</a></p>
     </figcaption>  */}}
 </figure>
-
-{{ end }}
