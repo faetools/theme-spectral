@@ -1,15 +1,29 @@
-<!---
-	This partial returns the first defined website logo.
---->
+{{- /*
+  Purpose: Returns the first defined website logo.
 
-{{ $key := site }}
-{{ if eq (printf "%T" .) "map[string]interface {}" }}
-	{{ $key = . }}
-{{ end }}
+  Input Parameters:
+	- Site (optional): The site object. If not set, we call the `site` function.
 
+  Output:
+    Returns exactly one logo image or an empty object.
+*/ -}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*hugolib.SiteInfo" }}{{/* input is the site */}}
+{{ $in = dict "Site" . }}
+{{ else if eq $inputType "*hugolib.pageState" }}{{/* input is a page */}}
+{{ $in = dict "Site" .Site }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
+{{ $in = . }}
+{{ else }}{{ errorf "img/logo: input type %q not supported" $inputType }}{{ end }}
+
+{{/* If there are logos defined, return the first.  */}}
 {{ $logo := dict }}
-
-{{ with partialCached "img/logos" . $key }}
+{{ with partial "img/logos" $in }}
 	{{ $logo = index . 0 }}
 {{ end }}
 

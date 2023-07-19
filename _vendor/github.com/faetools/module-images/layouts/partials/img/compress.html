@@ -1,121 +1,77 @@
-<!---
-	This partial compresses an image so it's always of a low enough size as is recommended for web.
---->
+{{/*
+  Purpose: Compresses an image so it's always of a low enough size and dimensions as is recommended for web.
 
-{{ $original := .Image }}
+  Input Parameters:
+    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
+	- ImageName (optional): The name of the image to find.
+	- Page (optional): The current page context.
+	- Format (optional): The desired image format. If not set, defaults to "webp".
+	- MaxFileSize (optional): The maximum file size in bytes. If not set, defaults to 200000 (200kb).
+	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
+	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
 
-<!-- OPTIONS -->
-
-{{ $format := .Format | default "webp" }}
-
-<!-- We want our image to be at most 200kb. -->
-{{ $max_file_size := 200000 }}
+  Output:
+    Returns the compressed image.
+*/}}
 
 {{/*
-	TODO
-	- custom settings via config
-	- custom setting for location e.g. in an article vs. featured image
+  Section: Calculate the final parameters out of the given parameters.
 */}}
-<!-- We want the image to have maximally 1500 width and 900 height. -->
-{{ $max_width := 1500 }}
-{{ $max_height := 900 }}}
 
-<!-- PROGRAM -->
+{{/* Input defaults */}}
+{{ $in := dict "Format" "webp" "MaxFileSize" 200000 }}
 
-{{/* Calculate width and height */}}
-{{ $width  := .Width  | default $max_width  | int }}
-{{ $height := .Height | default $max_height | int }}
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
+{{ $in = merge $in (dict "Image" .) }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary, merge */}}
+{{ $in = merge $in . }}
 
-{{ if and (not .Width) (not .Height) }}
-	{{/*
-		Get the maximum ratio by which to shrink the image.
-		Do not expand the image.
-	*/}}
-	{{ $ratio := math.Max (math.Min
-		(div $original.Width (float $max_width))
-		(div $original.Height (float $max_height)))
-		1.0
-	}}
-
-	{{/* Determine the new dimensions according to the maximum shrink ratio */}}
-	{{ $width = div $original.Width $ratio | math.Round | int }}
-	{{ $height = div $original.Height $ratio | math.Round | int }}
-{{ else if and .Width .Height }}
-	{{/* Respect the user's input */}}
-{{ else if .Width }}
-	{{/* Calculate the height according to the width */}}
-	{{ $height = div (mul $original.Height $width) $original.Width | math.Round | int }}
-{{ else if .Height }}
-	{{/* Calculate the width according to the height */}}
-	{{ $width = div (mul $original.Width $height) $original.Height | math.Round | int }}
+{{ if isset . "Name" }}
+	{{ warnf "renaming in img/compress deprecated (got %#v)" . }}
 {{ end }}
 
-<!--
-    Define boundaries on the quality we choose.
-    Note: We want the highest image quality where the image size is still below our $max_file_size.
-    $lower_q will always give an image size below our maximum, $upper_q maybe.
--->
-{{ $lower_q := 0 }}
-{{ $upper_q := 100 }}
+{{ else }}{{ errorf "img/compress: input type %q not supported" $inputType }}{{ end }}
 
-<!-- We increase our lower bound or increase our upper bound until they are the same. -->
-{{ $img := $original }}
-{{ range $i := seq 0 8 }}
-    {{ if ne $lower_q $upper_q }} <!-- If they are equal, we are done. -->
-
-        <!-- Check quality 100 at first iteration so we don't waste time on all the images who are already small. -->
-        {{ $quality := 100 }}
-        {{ if ne $i 0 }}
-            <!-- Test the quality value in the middle between our bounds. -->
-            {{ $quality = add $lower_q (div (sub $upper_q $lower_q) 2 ) }} <!-- lower + (upper - lower)/2 -->
-
-            <!--
-                Make sure we stay within the bounds and test a new quality value.
-                With this check, we also make sure quality from within the [1, 100] range.
-                We don't combine the checks with "else if" because the bounds could have a difference of 1 - then we want to test the upper bound.
-            -->
-            {{ if ge $quality $upper_q }}
-                {{ $quality = sub $upper_q 1 }}
-            {{ end }}
-            {{ if le $quality $lower_q }}
-                {{ $quality = add $lower_q 1 }}
-            {{ end }}
-        {{ end }}
-
-        <!-- Generate a new image with selected quality and convert to a different format. -->
-		{{ $options := printf "%dx%d q%d Smart %s" $width $height $quality $format }}
-        {{ $new_image := $original.Fill $options }}
-
-        <!-- Check the size of the new image. This line is a bit of a hack, but it seems we have no choice, see: https://discourse.gohugo.io/t/get-processed-image-file-size/13817/4 -->
-        {{ $sizeInBytes := len $new_image.Content }}
-
-        <!-- Debugging. -->
-        {{ if le $sizeInBytes 1 }}
-            {{ errorf "For some reason, resized image %s with options %s has file size %d." $original.Name $options $sizeInBytes }}
-        {{ end }}
-
-        <!-- Define new upper and lower bounds, save the image if the file size is not too large. -->
-        {{ if le $sizeInBytes $max_file_size }}
-            {{ $img     = $new_image }}
-            {{ $lower_q = $quality }}
-        {{ else }}
-            {{ $upper_q = sub $quality 1 }}
-        {{ end }}
-    {{ end }}
-{{ end }}
-
-<!-- Rename the image. -->
-{{ if and $img .Name }}
-	{{ $name := .Name }}
-
-	{{/* If the desired name is the same as the original, change it so we don't have duplicate target paths. */}}
-	{{ if eq $original.Name $name }}
-		{{ $ext := path.Ext $name }}
-		{{ $name = $name | strings.TrimSuffix $ext }}
-		{{ $name = printf "%s_%dx%d%s" $name $height $width $ext }}
+{{/* Required Parameters Check */}}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/compress: neither Image nor ImageName given but arguments: %s" . }}
 	{{ end }}
 
-	{{ $img = $img | resources.Copy $name }}
+	{{ $in = merge $in (dict "Image" (partial "img/find-cached" $in)) }}
+{{ end }}
+
+{{/*
+  Section: Recursively call the compression step until optimal quality is found.
+*/}}
+
+{{/* Check if we can compress. If not, default to the original image. */}}
+{{ $img := $in.Image }}
+{{ $tp := $img.MediaType.SubType }}
+{{ $isGif := and (eq $tp "webp") (in $img.Content "ANIM") | or (eq $tp "gif") }}
+{{ $isSVG := eq $tp "svg" }}
+
+{{ if not (or $isGif $isSVG) }}
+	{{/* Choose a suitable quality to start with. */}}
+	{{ $quality := 84 }}
+	{{ $dim := partial "img/dim" . }}
+	{{ if or (lt $dim.Height 600) (lt $dim.Width 600) }}
+		{{ $quality = 100 }}
+	{{ else if eq $in.Format "webp" }}
+		{{ $quality = 92 }}
+	{{ end }}
+
+	{{ $img = partial "img/compress-step" (dict
+		"Image" $img
+		"Dimensions" $dim
+		"Quality" $quality
+		"Format" $in.Format
+		"MinQuality" 1
+		"MaxQuality" 100
+		"MaxFileSize" $in.MaxFileSize
+	) }}
 {{ end }}
 
 {{ return $img }}

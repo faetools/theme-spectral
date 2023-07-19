@@ -1,4 +1,6 @@
-<!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html) -->
+<!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html)
+TODO: use img/render instead
+-->
 <figure
 	{{- with .Get "id" }} id="{{ . }}"{{ end -}}
 	{{- with .Get "class" }} class="{{ . }}"{{ end -}}
@@ -12,12 +14,12 @@
 		NOTE: We are not passing the class parameter
 		as this gets applied to the figure element instead.
 	*/}}
-	{{- $imgHTML := partial "img" (dict
+	{{- $imgHTML := partial "img/find-cached" (dict
 		"Page" .Page.Page
 		"Title" (.Get "title")
 		"Text" $alt
 		"PlainText" $alt
-		"Destination" (.Get "src")
+		"ImageName" (.Get "src")
 		"IsBlock" (.Get "isBlock")
 		"Ordinal" -1
 		"Width" (.Get "width")

@@ -1,0 +1,56 @@
+{{/*
+  Purpose: Find an image by image name and return the image object.
+
+  Input Parameters:
+    - Page (required): The current page context.
+    - ImageName (required): The name of the image to find.
+	- IgnoreErrors (optional): If not set to true, will give a warning if the image was not found.
+
+  Output:
+    Returns an image object representing the found image.
+*/}}
+
+{{/* Required Parameters Check */}}
+{{ if not .Page }}{{ errorf "img/find: no page given but arguments: %s" . }}{{ end }}
+{{ if not .ImageName }}{{ errorf "img/find: no image name given but arguments: %s" . }}{{ end }}
+
+{{/*
+  Section: Check if the image is local.
+  Explanation: This section queries the page and site resources for the image.
+*/}}
+
+{{/* Get the image if it is local. */}}
+{{- $img := .Page.Resources.GetMatch .ImageName -}}
+
+{{/* Try assets if the home page was given. */}}
+{{ if .Page.IsHome }}{{ if not $img }}
+	{{ $img = resources.GetMatch .ImageName }}
+{{ end }}{{ end }}
+
+{{/* Try translations if not found. */}}
+{{ range .Page.Translations }}{{ if not $img }}
+	{{ $img = .Resources.GetMatch $.ImageName }}
+{{ end }}{{ end }}
+
+{{/*
+  Section: Check if the image is remote.
+  Explanation: This section checks if the image is a URL and tries to fetch it.
+*/}}
+
+{{/* Get the image from remote if it is a URL. */}}
+{{ if not $img }}{{ if (urls.Parse .ImageName).Scheme }}
+	{{ with resources.GetRemote .ImageName }}
+		{{ with .Err }}
+    		{{ errorf "img/find: fetching %q on %s: %v" $.ImageName $.Page . }}
+  		{{ else }}
+    		{{ $img = . }}
+  		{{ end }}
+	{{ end }}
+{{ end }}{{ end }}
+
+{{/* Give a warning if the image was not found. */}}
+{{ if and (not $img) (not .IgnoreErrors) }}
+	{{ warnf "img/find: image %q not found, please put it in the bundle %s." .ImageName .Page }}
+{{ end }}
+
+{{ return $img }}

@@ -1,0 +1,44 @@
+{{/*
+  Purpose: Compresses an image so it's always of a low enough size and dimensions as is recommended for web.
+
+  Input Parameters:
+    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
+	- ImageName (optional): The name of the image to find.
+	- Page (optional): The current page context.
+	- Format (optional): The desired image format. If not set, defaults to "webp".
+	- MaxFileSize (optional): The maximum file size in bytes. If not set, defaults to 200000 (200kb).
+	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
+	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
+
+  Output:
+    Returns the compressed image.
+*/}}
+{{/*
+  Section: Calculate the final parameters out of the given parameters.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict "Format" "webp" "MaxFileSize" 200000 }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
+{{ $in = merge $in (dict "Image" .) }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary, merge */}}
+{{ $in = merge $in . }}
+{{ else }}{{ errorf "img/compress: input type %q not supported" $inputType }}{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/compress-cached: neither Image nor ImageName given but arguments: %s" . }}
+	{{ end }}
+
+	{{ $in = merge $in (dict "Image" (partial "img/find-cached" $in)) }}
+{{ end }}
+
+{{/* Calculate width and height */}}
+{{ $dim := partial "img/dim" . }}
+
+{{ $cacheKey := print $in.Image.Key "_" $in.Format "_" $dim.String }}
+{{ return (partialCached "img/compress" . $cacheKey) }}

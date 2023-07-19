@@ -38,9 +38,9 @@
 
 {{ if $imgPath }}
 	<!-- Get the images. -->
-	{{ $imgs := partial "img/get" (dict "Path" $imgPath "Page" . "SkipCompression" true)  }}
+	{{ $img := partial "img/find-cached" (dict "Page" .Page "ImageName" $imgPath) }}
 
-	{{ with $imgs }}{{ with index . 0 }}
+	{{ with $img }}
 		{{ $images.Set "alt" (
 			$imgName |
 			strings.TrimSuffix (path.Ext $imgName) |
@@ -57,23 +57,30 @@
 			{{ $imgName = $imgName | strings.TrimSuffix $ext }}
 
 			{{ $images.Set "original" . }}
-			{{ $images.Set "default" (partial "img/compress" (dict
+
+			{{ $df := partial "img/compress-cached" (dict
 				"Image" .
 				"Format" .MediaType.SubType
-				"Name" (print $.File.Dir $imgName "-df" $ext)
-			)) }}
-			{{ $images.Set "facebook" (partial "img/compress" (dict
-				"Image" (.Fill "1200x630 Center")
+			) | resources.Copy (print $.File.Dir $imgName "-df" $ext) }}
+			{{ $images.Set "default" $df }}
+
+			{{ $fb := partial "img/compress-cached" (dict
+				"Image" .
 				"Format" .MediaType.SubType
-				"Name" (print $.File.Dir $imgName "-fb" $ext)
-			)) }}
-			{{ $images.Set "twitter" (partial "img/compress" (dict
-				"Image" (.Fill "1024x512 Center")
+				"Width" 1200
+				"Height" 630
+			) | resources.Copy (print $.File.Dir $imgName "-fb" $ext) }}
+			{{ $images.Set "facebook" $fb }}
+
+			{{ $tw := partial "img/compress-cached" (dict
+				"Image" .
 				"Format" .MediaType.SubType
-				"Name" (print $.File.Dir $imgName "-tw" $ext)
-			)) }}
+				"Width" 1024
+				"Height" 512
+			) | resources.Copy (print $.File.Dir $imgName "-tw" $ext) }}
+			{{ $images.Set "twitter" $tw }}
 		{{ end }}
-	{{ end }}{{ else}}
+	{{ else}}
 		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
 			{{ errorf "%s is missing a featured image." $.Page }}
 		{{ end }}

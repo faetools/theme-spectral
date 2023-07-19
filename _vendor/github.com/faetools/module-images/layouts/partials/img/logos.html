@@ -1,35 +1,41 @@
-<!---
-	This partial returns the website logos.
---->
+{{/*
+  Purpose: Returns the website logos.
 
-{{ $skipCompression := false }}
-{{ if eq (printf "%T" .) "map[string]interface {}" }}
-	{{ $skipCompression = .SkipCompression }}
-{{ end }}
+  Input Parameters:
+	- Site (optional): The site object. If not set, we call the `site` function.
+	- SkipCompression (optional): If set to true, the images will not be compressed.
+
+  Output:
+    Returns all logos defined in the site parameters as uncompressed images.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*hugolib.SiteInfo" }}{{/* input is the site */}}
+{{ $in = dict "Site" . }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
+{{ $in = . }}
+{{ else }}{{ errorf "img/logos: input type %q not supported" $inputType }}{{ end }}
+
+{{ $site := $in.Site | default site }}
 
 {{ $media := slice }}
-{{ with site.Params.logo }}
+{{ with $site.Params.logo }}
 	{{ $media = $media | append . }}
 {{ end }}
 
 {{ $logos := slice }}
 
-{{ with $media }}{{ range . }}
-	{{ $name := . | strings.TrimSuffix (path.Ext .) }}
-
-	{{ with partial "img/get" (dict
-		"Path" .
-		"Name" $name
-		"Page" site.Home
-		"SkipCompression" $skipCompression
-		) }}
-
-		{{ $logos = $logos | append (dict
-			"formats" .
-			"alt" ($name | humanize)) }}
-	{{ else }}
-		{{ errorf "Please put '%s' in the 'content' folder." . }}
+{{ range $media }}
+	{{ $logo := partial "img/find-cached" (dict "ImageName" . "Page" $site.Home) }}
+	{{ if not $in.SkipCompression }}
+		{{ $logo = partial "img/compress-cached" $logo }}
 	{{ end }}
-{{ end }}{{ end }}
+
+	{{ $logos = $logos | append $logo }}
+{{ end }}
 
 {{ return $logos }}

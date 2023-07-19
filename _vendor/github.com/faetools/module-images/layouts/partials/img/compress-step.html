@@ -1,0 +1,74 @@
+{{/*
+  Purpose: Performs a step in the compression of an image.
+
+  Input Parameters:
+    - Image (required): The original image object.
+	- Dimensions (required): The desired image dimensions.
+	- Quality (required): The desired image quality.
+	- Format (required): The desired image format.
+	- MaxFileSize (required): The maximum file size in bytes.
+	- MinQuality (required): The minimum quality to use.
+	- MaxQuality (required): The maximum quality to use.
+
+  Output:
+    Returns the compressed image.
+*/}}
+
+{{/* Required Parameters Checks */}}
+{{ if not .Image }}{{ errorf "img/compress-step: no Image given but arguments: %s" . }}{{ end }}
+{{ if not .Dimensions }}{{ errorf "img/compress-step: no Dimensions given but arguments: %s" . }}{{ end }}
+{{ if not .Quality }}{{ errorf "img/compress-step: no Quality given but arguments: %s" . }}{{ end }}
+{{ if not .Format }}{{ errorf "img/compress-step: no Format given but arguments: %s" . }}{{ end }}
+{{ if not .MaxFileSize }}{{ errorf "img/compress-step: no MaxFileSize given but arguments: %s" . }}{{ end }}
+{{ if not .MinQuality }}{{ errorf "img/compress-step: no MinQuality given but arguments: %s" . }}{{ end }}
+{{ if not .MaxQuality }}{{ errorf "img/compress-step: no MaxQuality given but arguments: %s" . }}{{ end }}
+
+{{/*
+	Set the original as default.
+	A conversion may not be needed for quality 100 and the same dimensions and format.
+*/}}
+{{ $img := .Image }}
+
+{{/* Generate a new image with selected quality and convert to a different format. */}}
+{{ $options := printf "%s q%d Smart %s" .Dimensions.String .Quality .Format }}
+{{ if or (ne .Quality 100) (ne .Image.MediaType.SubType .Format)
+	(ne .Image.Width .Dimensions.Width) (ne .Image.Height .Dimensions.Height) }}
+	{{ $img = .Image.Fill $options }}
+{{ end }}
+
+{{/*
+	Check the size of the new image.
+	This line is a bit of a hack, but it seems we have no choice, see:
+	https://discourse.gohugo.io/t/get-processed-image-file-size/13817/4
+*/}}
+{{ $size := len $img.Content }}
+
+{{/* Debugging. */}}
+{{ if le $size 1 }}
+    {{ errorf "For some reason, resized image %s with options %s has file size %d." .Image $options $size }}
+{{ end }}
+
+{{/* Define new upper and lower bounds, save the image if the file size is not too large. */}}
+{{ $params := . }}
+{{ if le $size .MaxFileSize }}
+	{{/* Size is acceptable, set minimum quality as just above the quality we tried and save the image. */}}
+	{{ $params = dict "MinQuality" (add .Quality 1) "Compressed" $img | merge $params }}
+{{ else }}
+	{{/* Image is too big, use another compressed image we got earlier. */}}
+	{{ $img = .Compressed }}
+
+	{{/* Reduce the maximum quality to at least one lower as the quality we tried. */}}
+	{{ $params = dict "MaxQuality" (sub .Quality 1) | merge $params }}
+{{ end }}
+
+{{/* If the quality bounds are not equal, do another step. */}}
+{{ if lt $params.MinQuality $params.MaxQuality }}
+	{{/* Try the average between the quality bounds as new quality but don't reduce quality by more than 10. */}}
+	{{ $quality := div (add $params.MinQuality $params.MaxQuality) 2 |
+		math.Max (sub .Quality 10) | int }}
+
+	{{ $params = dict "Quality" $quality | merge $params }}
+	{{ $img = partial "img/compress-step" $params }}
+{{ end }}
+
+{{ return $img }}

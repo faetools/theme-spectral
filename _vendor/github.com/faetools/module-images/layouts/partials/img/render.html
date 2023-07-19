@@ -1,0 +1,78 @@
+{{- /*
+  Purpose: Renders an image in a picture element, along with other sources recommended for web.
+
+  Input Parameters:
+    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
+	- ImageName (optional): The name of the image to find.
+	- Page (optional): The current page context.
+	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
+	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
+	- Class (optional): The class to add to the picture element.
+	- Alt (optional): The alt text to add to the image.
+	- Text (optional): The text to use as alt text if Alt is not set.
+	- Title (optional): The title to add to the image.
+	- DisableLazyLoading (optional): If set to true, will disable lazy loading.
+	- IsBlock (optional): True, if this is a standalone image. False, if this is an image in a paragraph. Does nothing at the moment.
+	- Ordinal (optional): Zero-based ordinal for all the images in the current document. Does nothing at the moment.
+
+  Output:
+    Renders the picture element.
+*/ -}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
+{{ $in = dict "Image" . "ImageName" .Name }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
+{{ $in = . }}
+{{ else }}{{ errorf "img/render: input type %q not supported" $inputType }}{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ $img := $in.Image }}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/render: neither Image nor ImageName given but arguments: %s" . }}
+	{{ end }}
+
+	{{ $img = partial "img/find-cached" $in }}
+{{ end }}
+
+{{/* Get all image variations. */}}
+{{- $imgs := partial "img/sources" $in -}}
+
+{{/* Construct a class to target specific images. */}}
+{{- $class := .ImageName | replaceRE `.*/` `` | replaceRE `[\.\s]+` `-` -}}
+
+{{/* Add user defined class. */}}
+{{- with $in.Class }}{{ $class = print $class " " . }}{{ end -}}
+
+<picture class="{{ $class }}">
+	{{- $img := index $imgs 0 -}}
+
+	{{/* Start with user defined dimensions. */}}
+	{{- $width  := .Width -}}
+	{{- $height := .Height -}}
+
+	{{/* If the image is not SVG, we can get the actual dimensions of the image. */}}
+	{{- if ne "svg" $img.MediaType.SubType -}}
+		{{- $width = $img.Width -}}
+		{{- $height = $img.Height -}}
+	{{- end -}}
+
+	{{/* Suggest other sources that may be more efficient. */}}
+	{{- range $i, $src := $imgs }}{{ if ne $i 0 -}}
+  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
+	{{- end }}{{ end -}}
+
+	<img
+		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}
+		{{- with .Title}} title="{{ . }}"{{ end -}}
+		{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}
+		{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}
+		{{- with $width }} width="{{ . }}"{{ end -}}
+		{{- with $height }} height="{{ . }}"{{ end -}}
+	>{{ "" -}}
+</picture>{{ "" -}}

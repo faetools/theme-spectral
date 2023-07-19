@@ -145,9 +145,10 @@
 		image: An array of references-by-ID to ImageObject nodes which represent the person.
 	*/}}
 	{{ with .image }}
-		{{ $imgName := . | strings.TrimSuffix (path.Ext .) | urlize }}
+		{{ $imgName := . | urlize }}
 
-	{{ with partial "img/get" (dict "Path" . "Page" site.Home "Name" $imgName) }}{{ with index . 0 }}
+	{{ with partial "img/find-cached" (dict "ImageName" . "Page" site.Home) }}
+	{{ with partial "img/compress-cached" . | resources.Copy $imgName }}
 		{{ $img := newScratch }}
 		{{ $img.Set "@type" "ImageObject" }}
 
@@ -659,41 +660,40 @@
 
 	However, in practice Yoast puts the whole ImageObject.
 */}}
-{{ with partialCached "img/logo" . . }}
+{{ with partialCached "img/logo" site site }}
 	{{ $logo := newScratch }}
 	{{ $logoID := print $baseURL "#/schema/logo/image/"  }}
 
-	{{ with index .formats 0 }}
-		{{ $logo.Set "@type" "ImageObject" }}
+	{{ $logo.Set "@type" "ImageObject" }}
 
-		{{/*
-			@id: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
+	{{/*
+		@id: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
 
-			However, in practice Yoast does just appends '#/schema/logo/image/' to the URL of the site.
-		*/}}
-		{{ $logo.Set "@id" $logoID }}
+		However, in practice Yoast does just appends '#/schema/logo/image/' to the URL of the site.
+	*/}}
+	{{ $logo.Set "@id" $logoID }}
 
-		{{/*
-			url: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
-		*/}}
-		{{ $logo.Set "url" .Permalink }}
+	{{/*
+		url: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
+	*/}}
+	{{ $logo.Set "url" .Permalink }}
 
-		{{/*
-			contentUrl: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
-		*/}}
-		{{ $logo.Set "contentUrl" .Permalink }}
+	{{/*
+		contentUrl: The fully-qualified, absolute URL of the image file (e.g., https://www.example.com/images/cat.jpg?size=large).
+	*/}}
+	{{ $logo.Set "contentUrl" .Permalink }}
 
-		{{/*
-			When both height and width dimensions are known
-			height: The height of the image in pixels
-			width: The width of the image in pixels
-		*/}}
-		{{ if ne .MediaType.SubType "svg" }}
-			{{ $logo.Set "width" .Width }}
-			{{ $logo.Set "height" .Height }}
-		{{ end }}
+	{{/*
+		When both height and width dimensions are known
+		height: The height of the image in pixels
+		width: The width of the image in pixels
+	*/}}
+	{{ if ne .MediaType.SubType "svg" }}
+		{{ $logo.Set "width" .Width }}
+		{{ $logo.Set "height" .Height }}
 	{{ end }}
-	{{ with .alt }}
+
+	{{ with partial "img/alt" . }}
 		{{/*
 			caption: A text string describing the image.
 			Fall back to the image alt attribute if no specific caption field exists or is defined.

@@ -1,0 +1,74 @@
+{{/*
+  Purpose: Get all format variations of an image to be used in a picture element.
+
+  Input Parameters:
+    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
+	- ImageName (optional): The name of the image to find.
+	- Page (optional): The current page context.
+	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
+	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
+
+  Output:
+    Returns the images.
+*/}}
+
+{{/*
+  Section: Calculate the final parameters out of the given parameters.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
+{{ $in = dict "Image" . }}
+{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
+{{ $in = . }}
+{{ else }}{{ errorf "img/sources: input type %q not supported" $inputType }}{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ $img := $in.Image }}
+{{ if not $in.Image }}
+	{{ if not $in.ImageName }}
+		{{ errorf "img/sources: neither Image nor ImageName given but arguments: %s" . }}
+	{{ end }}
+
+	{{ $img = partial "img/find-cached" $in }}
+{{ end }}
+
+{{ $imgs := slice }}
+
+{{/*
+  Section: Only return one SVG image or multiple compressed images.
+*/}}
+
+<!-- only compress if this action is supported -->
+{{ $tp := $img.MediaType.SubType }}
+{{ if eq "svg" $tp }}
+	{{ $imgs = slice $img }}
+{{ else }}
+	{{/*
+		Compress the image and return original type and webp type.
+		TODO: Add "avif" once supported as ouput type by Hugo.
+	*/}}
+	{{ $types := slice $tp "webp" | uniq }}
+
+	{{/* Don't provide other media types for gifs. */}}
+	{{- if eq "gif" $tp -}}
+		{{ $types = slice $tp }}
+	{{- end -}}
+
+	{{ $params := dict "Image" $img }}
+	{{ with $in.Width  }}{{ $params = merge $params (dict "Width"  .) }}{{ end }}
+	{{ with $in.Height }}{{ $params = merge $params (dict "Height" .) }}{{ end }}
+
+	{{ range $types }}
+		{{/* Add compressed image in the given format. */}}
+		{{ $imgs = $imgs | append (partial "img/compress-cached"
+			(merge $params (dict "Format" .))
+		) }}
+	{{ end }}
+{{ end }}
+
+{{ return $imgs }}

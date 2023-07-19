@@ -1,12 +1,12 @@
-{{ partial "img" (dict
+{{- partial "img/render" (dict
 	"Page" .Page.Page
 	"Title" (.Get "title")
 	"Text" (.Get "alt")
 	"PlainText" (.Get "alt")
-	"Destination" (.Get "src")
+	"ImageName" (.Get "src")
 	"IsBlock" (.Get "isBlock")
 	"Ordinal" -1
 	"Class" (.Get "class")
 	"Width" (.Get "width")
 	"Height" (.Get "height")
-) }}
+) -}}

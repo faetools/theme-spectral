@@ -1,0 +1,73 @@
+{{/*
+  Purpose: Calculate the ideal dimensions for an image.
+
+  Input Parameters:
+    - Image (required): The image object. Must have the properties Width and Height. May be the only input parameter.
+	- Width (optional): The desired image width. If not set, defaults to the width of the image or maximum possible width.
+	- Height (optional): The desired image height. If not set, defaults to the height of the image or maximum possible height.
+	- MaxWidth (optional): The maximum image width. If not set, defaults to 1500.
+	- MaxHeight (optional): The maximum image height. If not set, defaults to 900.
+
+  Output:
+    Returns the calculated dimensions as a dictionary with keys Width, Height, String (equal to "{Width}x{Height}").
+*/}}
+
+{{/*
+  Section: Calculate the final parameters out of the given parameters.
+*/}}
+
+{{/* Input defaults */}}
+{{ $in := dict "Image" . "MaxWidth" 1500 "MaxHeight" 900 }}
+
+{{/* Parse input type */}}
+{{ $inputType := printf "%T" . }}
+{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
+{{ else if eq $inputType (printf "%T" dict) }}{{ $in = merge $in . }}{{/* input is dictionary, merge */}}
+{{ else }}{{ errorf "img/dim: input type %q not supported" $inputType }}{{ end }}
+
+{{/* Required Parameters Check */}}
+{{ if not $in.Image }}{{ errorf "img/dim: no image given but arguments: %s" . }}{{ end }}
+
+{{/* Calculate desired width and height */}}
+{{ $width  := $in.Width  | default $in.MaxWidth  | int }}
+{{ $height := $in.Height | default $in.MaxHeight | int }}
+
+{{/*
+  Section: Adjust the width and height according to user input.
+  Explanation: We go through each case of no dimensions given, one dimension given and both dimensions given.
+*/}}
+
+{{ if and (not $in.Width) (not $in.Height) }}
+	{{/*
+		No dimensions given: Get the maximum ratio by which to shrink the image.
+		Do not expand the image.
+	*/}}
+	{{ $ratio := math.Max (math.Min
+		(div $in.Image.Width (float $in.MaxWidth))
+		(div $in.Image.Height (float $in.MaxHeight)))
+		1.0
+	}}
+
+	{{/* Determine the new dimensions according to the maximum shrink ratio. */}}
+	{{ $width  = div $in.Image.Width  $ratio | math.Round | int }}
+	{{ $height = div $in.Image.Height $ratio | math.Round | int }}
+{{ else if and $in.Width $in.Height }}
+	{{/*
+		Both width and height given: Make sure the image is not expanded.
+		We may not respect the image ratio.
+	*/}}
+	{{ $width  = math.Min $in.Image.Width  $in.Width  | int }}
+	{{ $height = math.Min $in.Image.Height $in.Height | int }}
+{{ else if $in.Width }}
+	{{/*
+		Only width given: Calculate the height according to the width.
+	*/}}
+	{{ $height = div (mul $in.Image.Height $width) $in.Image.Width | math.Round | int }}
+{{ else if .Height }}
+	{{/*
+		Only height given: Calculate the width according to the height.
+	*/}}
+	{{ $width = div (mul $in.Image.Width $height) $in.Image.Height | math.Round | int }}
+{{ end }}
+
+{{ return (dict "Width" $width "Height" $height "String" (printf "%dx%d" $width $height)) }}

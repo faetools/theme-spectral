@@ -19,21 +19,22 @@
 	{{- end -}}
 {{- end }}{{ end }}{{ end }}
 
-{{/*  get image if it was downloaded  */}}
-{{- $imgs := partial "img/get" (dict "Search" (print $.ID ".webp") "Page" $.Page "IgnoreErrors" true) -}}
-{{ $img := index $imgs 0 }}
+{{/* get image if it was downloaded  */}}
+{{- $img := partial "img/find-cached" (dict
+	"ImageName" (print $.ID ".webp")
+	"Page" $.Page
+	"IgnoreErrors" true) -}}
 
-{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}
-{{ if not $imgs }}
+{{ if not $img }}
+	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}
 	{{ $img = resources.GetRemote $link }}
+	{{ with $img.Err }}
+		{{ errorf "getting %s: %v" $link . }}
+	{{ end }}
 {{ end }}
 
-{{ with $img.Err }}
-	{{ errorf "getting %s: %v" $link . }}
-{{ else }}
-	{{ with $slug }}
-		{{ $img = $img | resources.Copy (print . ".webp") }}
-	{{ end }}
+{{ with $slug }}
+	{{ $img = $img | resources.Copy (print . ".webp") }}
 {{ end }}
 
 {{ return $img }}
