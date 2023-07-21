@@ -36,6 +36,24 @@
 {{ $width  := $in.Width  | default $in.MaxWidth  | int }}
 {{ $height := $in.Height | default $in.MaxHeight | int }}
 
+{{ $tp := $in.Image.MediaType.SubType }}
+{{ $out := dict }}
+
+{{ if eq $tp "svg" }}
+{{/*
+  Section: Special case of SVG.
+  Explanation: Do nothing if only the image was given so that this partial can be called via `{{ with partial "img/dim" $img }}` and have the inner part only be executed if the dimensions can be determined.
+*/}}
+
+{{ if and (not $in.Width) (not $in.Height) }}
+	{{/* No dimensions given: Return empty dictionary. */}}
+{{ else }}
+	{{/* Use case not defined (yet). */}}
+	{{ errorf "img/dim: SVG image given but dimensions also given: %s" . }}}
+{{ end }}
+
+{{ else }}
+
 {{/*
   Section: Adjust the width and height according to user input.
   Explanation: We go through each case of no dimensions given, one dimension given and both dimensions given.
@@ -74,4 +92,8 @@
 	{{ $width = div (mul $in.Image.Width $height) $in.Image.Height | math.Round | int }}
 {{ end }}
 
-{{ return (dict "Width" $width "Height" $height "String" (printf "%dx%d" $width $height)) }}
+{{ $out = dict "Width" $width "Height" $height "String" (printf "%dx%d" $width $height) }}
+
+{{ end }}
+
+{{ return $out }}

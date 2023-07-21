@@ -4,5 +4,5 @@ go 1.20
 
 require (
 	github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04 // indirect
-	github.com/faetools/module-base v0.0.0-20230721102828-4a0b0c54c396 // indirect
+	github.com/faetools/module-base v0.0.0-20230721103450-a6852af861cc // indirect
 )
