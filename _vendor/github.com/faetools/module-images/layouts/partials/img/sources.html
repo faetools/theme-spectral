@@ -30,13 +30,13 @@
 {{ end }}
 
 {{/* Required Parameters Check */}}
-{{ $img := $in.Image }}
 {{ if not $in.Image }}
 	{{ if not $in.ImageName }}
 		{{ errorf "img/sources: neither Image nor ImageName given but arguments: %s" . }}
 	{{ end }}
 
-	{{ $img = partial "img/find-cached" $in }}
+	{{ $img := partial "img/find-cached" $in }}
+	{{ $in = merge $in (dict "Image" $img) }}
 {{ end }}
 
 {{ $imgs := slice }}
@@ -46,9 +46,9 @@
 */}}
 
 <!-- only compress if this action is supported -->
-{{ $tp := $img.MediaType.SubType }}
+{{ $tp := $in.Image.MediaType.SubType }}
 {{ if eq "svg" $tp }}
-	{{ $imgs = slice $img }}
+	{{ $imgs = slice $in.Image }}
 {{ else }}
 	{{/*
 		Compress the image and return original type and webp type.
@@ -61,15 +61,17 @@
 		{{ $types = slice $tp }}
 	{{- end -}}
 
-	{{ $params := dict "Image" $img }}
+	{{ $params := dict "Image" $in.Image }}
 	{{ with $in.Width  }}{{ $params = merge $params (dict "Width"  .) }}{{ end }}
 	{{ with $in.Height }}{{ $params = merge $params (dict "Height" .) }}{{ end }}
 
 	{{ range $types }}
 		{{/* Add compressed image in the given format. */}}
-		{{ $imgs = $imgs | append (partial "img/compress-cached"
-			(merge $params (dict "Format" .))
-		) }}
+		{{ with partial "img/compress-cached" (merge $params (dict "Format" .)) }}
+			{{ $imgs = $imgs | append . }}
+		{{ else }}
+			{{ errorf "img/sources: could not compress image %s to %q" $in.Image . }}
+		{{ end }}
 	{{ end }}
 {{ end }}
 
