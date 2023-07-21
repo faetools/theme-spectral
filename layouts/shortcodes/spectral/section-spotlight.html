@@ -1,5 +1,5 @@
-{{ $pattern1 := `^\s*(<p>|)(<picture[^>]*>.*<\/picture>)(<\/p>|)(.*)\s*$` }}
-{{ $pattern2 := `(?U)^\s*(.*)(<p>|)(<picture[^>]*>.*<\/picture>)(<\/p>|)\s*$` }}
+{{ $pattern1 := `^\s*(<p>|)\s*(<picture[^>]*>.*<\/picture>)\s*(<\/p>|)(.*)\s*$` }}
+{{ $pattern2 := `(?U)^\s*(.*)(<p>|)\s*(<picture[^>]*>.*<\/picture>)\s*(<\/p>|)\s*$` }}
 {{- $inner := partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
 
 {{ if findRE $pattern1 $inner }}
