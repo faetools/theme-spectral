@@ -27,7 +27,7 @@
 {{ else if eq $inputType "dict" }}{{/* input is dictionary, merge */}}
 	{{ $in = merge $in . }}
 {{ else }}
-	{{ errorf "img/compress: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/compress: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{/* Required Parameters Check */}}

@@ -21,7 +21,7 @@
 {{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
 	{{ $params = . | merge $params }}
 {{ else }}
-	{{ errorf "img/icons: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/icons: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{ $icons := slice }}

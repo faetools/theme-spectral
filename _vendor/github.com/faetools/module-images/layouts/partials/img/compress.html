@@ -32,7 +32,7 @@
 		{{ warnf "renaming in img/compress deprecated (got %#v)" . }}
 	{{ end }}
 {{ else }}
-	{{ errorf "img/compress: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/compress: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{/* Required Parameters Check */}}

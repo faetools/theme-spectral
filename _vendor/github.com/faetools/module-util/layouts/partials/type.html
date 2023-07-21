@@ -5,7 +5,7 @@
 	{{ $tp = "dict" }}
 {{ else if eq $tp "*resources.resourceAdapter" }}
 	{{ $tp = .ResourceType }}
-{{ else if findRE `^Site\(.*\)$` $str }}
+{{ else if or (findRE `^Site\(.*\)$` $str) (eq $tp "*page.siteWrapper") }}
 	{{ $tp = "site" }}
 {{ else if findRE `^Page\(.*\)$` $str }}
 	{{ $tp = "page" }}

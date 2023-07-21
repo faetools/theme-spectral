@@ -21,7 +21,7 @@
 {{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
 	{{ $in = . }}
 {{ else }}
-	{{ errorf "img/alt: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/alt: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt |

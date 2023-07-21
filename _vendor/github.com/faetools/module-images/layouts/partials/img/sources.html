@@ -26,7 +26,7 @@
 {{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
 	{{ $in = . }}
 {{ else }}
-	{{ errorf "img/sources: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/sources: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{/* Required Parameters Check */}}

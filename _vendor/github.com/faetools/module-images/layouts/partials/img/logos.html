@@ -19,7 +19,7 @@
 {{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
 	{{ $in = . }}
 {{ else }}
-	{{ errorf "img/logos: input %q of type %q not supported" . $inputType }}
+	{{ errorf "img/logos: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
 {{ $site := $in.Site | default site }}
