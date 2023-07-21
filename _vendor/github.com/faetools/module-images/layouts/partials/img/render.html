@@ -46,7 +46,7 @@
 {{- $imgs := partial "img/sources" $in -}}
 
 {{/* Construct a class to target specific images. */}}
-{{- $class := .ImageName | replaceRE `.*/` `` | replaceRE `[\.\s]+` `-` -}}
+{{- $class := $in.ImageName | default $in.Image.Name | replaceRE `.*/` `` | replaceRE `[\.\s]+` `-` -}}
 
 {{/* Add user defined class. */}}
 {{- with $in.Class }}{{ $class = print $class " " . }}{{ end -}}
