@@ -15,12 +15,14 @@
 {{ $params := dict "SkipCompression" true }}
 
 {{/* Parse input type */}}
-{{ $inputType := printf "%T" . }}
-{{ if eq $inputType "*hugolib.SiteInfo" }}{{/* input is the site */}}
-{{ $params = dict "Site" . | merge $params }}
-{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
-{{ $params = . | merge $params }}
-{{ else }}{{ errorf "img/icons: input type %q not supported" $inputType }}{{ end }}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "site" }}{{/* input is the site */}}
+	{{ $params = dict "Site" . | merge $params }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $params = . | merge $params }}
+{{ else }}
+	{{ errorf "img/icons: input %q of type %q not supported" . $inputType }}
+{{ end }}
 
 {{ $icons := slice }}
 

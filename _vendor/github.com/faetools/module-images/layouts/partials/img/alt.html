@@ -15,12 +15,14 @@
 {{ $in := dict }}
 
 {{/* Parse input type */}}
-{{ $inputType := printf "%T" . }}
-{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
-{{ $in = dict "Image" . }}
-{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
-{{ $in = . }}
-{{ else }}{{ errorf "img/alt: input type %q not supported" $inputType }}{{ end }}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}
+	{{ $in = dict "Image" . }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $in = . }}
+{{ else }}
+	{{ errorf "img/alt: input %q of type %q not supported" . $inputType }}
+{{ end }}
 
 {{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt |
 	default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}

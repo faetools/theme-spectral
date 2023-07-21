@@ -17,11 +17,11 @@
 {{ $imgName := "" }}
 {{ range $media }}{{ if not $imgName }}
 	{{/* Check if it's just the URL or has metadata. */}}
-	{{ $isString := eq (printf "%T" .) "string" }}
+	{{ $tp := partial "type" . }}
 
 	{{/* Parse the URL. */}}
 	{{ $url := "" }}
-	{{ if $isString }}
+	{{ if eq $tp "string" }}
 		{{ $url = urls.Parse . }}
 	{{ else }}
 		{{ $url = urls.Parse .URL }}

@@ -1,0 +1,14 @@
+{{ $tp := printf "%T" . }}
+{{ $str := print . }}
+
+{{ if eq $tp (printf "%T" dict) }}
+	{{ $tp = "dict" }}
+{{ else if eq $tp "*resources.resourceAdapter" }}
+	{{ $tp = .ResourceType }}
+{{ else if findRE `^Site\(.*\)$` $str }}
+	{{ $tp = "site" }}
+{{ else if findRE `^Page\(.*\)$` $str }}
+	{{ $tp = "page" }}
+{{ end }}
+
+{{ return $tp }}

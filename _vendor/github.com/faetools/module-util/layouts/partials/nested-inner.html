@@ -53,4 +53,4 @@
 	{{ $lines = $lines | append (trim $line "\n") }}
 {{ end }}
 
-{{ delimit $lines "" | replaceRE `^\s+|\s+$` "" | safeHTML }}
+{{ return (delimit $lines "" | replaceRE `^\s+|\s+$` "" | safeHTML) }}

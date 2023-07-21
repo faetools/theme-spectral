@@ -21,12 +21,14 @@
 {{ $in := dict "Format" "webp" "MaxFileSize" 200000 }}
 
 {{/* Parse input type */}}
-{{ $inputType := printf "%T" . }}
-{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
-{{ $in = merge $in (dict "Image" .) }}
-{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary, merge */}}
-{{ $in = merge $in . }}
-{{ else }}{{ errorf "img/compress: input type %q not supported" $inputType }}{{ end }}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}{{/* default, input is image */}}
+	{{ $in = merge $in (dict "Image" .) }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary, merge */}}
+	{{ $in = merge $in . }}
+{{ else }}
+	{{ errorf "img/compress: input %q of type %q not supported" . $inputType }}
+{{ end }}
 
 {{/* Required Parameters Check */}}
 {{ if not $in.Image }}

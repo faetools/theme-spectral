@@ -20,12 +20,14 @@
 {{ $in := dict }}
 
 {{/* Parse input type */}}
-{{ $inputType := printf "%T" . }}
-{{ if eq $inputType "*resources.resourceAdapter" }}{{/* default, input is image */}}
-{{ $in = dict "Image" . }}
-{{ else if eq $inputType (printf "%T" dict) }}{{/* input is dictionary */}}
-{{ $in = . }}
-{{ else }}{{ errorf "img/sources: input type %q not supported" $inputType }}{{ end }}
+{{ $inputType := partial "type" . }}
+{{ if eq $inputType "image" }}{{/* default, input is image */}}
+	{{ $in = dict "Image" . }}
+{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
+	{{ $in = . }}
+{{ else }}
+	{{ errorf "img/sources: input %q of type %q not supported" . $inputType }}
+{{ end }}
 
 {{/* Required Parameters Check */}}
 {{ $img := $in.Image }}
