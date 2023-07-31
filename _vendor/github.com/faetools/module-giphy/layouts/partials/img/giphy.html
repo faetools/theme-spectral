@@ -34,7 +34,8 @@
 {{ end }}
 
 {{ with $slug }}
-	{{ $img = $img | resources.Copy (print . ".webp") }}
+	{{/* NOTE: Does not work for some reason at the moment. */}}
+	{{/*  {{ $img = $img | resources.Copy (print . (path.Ext $img.Key)) }}  */}}
 {{ end }}
 
 {{ return $img }}
