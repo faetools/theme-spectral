@@ -55,13 +55,14 @@
 	{{ $params = dict "MinQuality" (add .Quality 1) "Compressed" $img | merge $params }}
 {{ else }}
 	{{/*
-		Image is too big, use another compressed image we got earlier.
-		However, if we already tried the lowest quality, we have to use the image at that quality.
+		Image is too big, use another compressed image we got earlier if it is smaller.
 	*/}}
-	{{ if ne .Quality 1 }}{{ with .Compressed }}{{ $img = . }}{{ end }}{{ end }}
+	{{ with .Compressed }}{{ if lt (len .Content) $size }}
+		{{ $img = . }}
+	{{ end }}{{ end }}
 
 	{{/* Reduce the maximum quality to at least one lower as the quality we tried. */}}
-	{{ $params = dict "MaxQuality" (sub .Quality 1) | merge $params }}
+	{{ $params = dict "MaxQuality" (sub .Quality 1) "Compressed" $img | merge $params }}
 {{ end }}
 
 {{/* If the quality bounds are not equal, do another step. */}}
