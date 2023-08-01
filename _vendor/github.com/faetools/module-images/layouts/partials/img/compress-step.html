@@ -58,7 +58,7 @@
 		Image is too big, use another compressed image we got earlier.
 		However, if we already tried the lowest quality, we have to use the image at that quality.
 	*/}}
-	{{ if ne .Quality 1 }}{{ $img = .Compressed }}{{ end }}
+	{{ if ne .Quality 1 }}{{ with .Compressed }}{{ $img = . }}{{ end }}{{ end }}
 
 	{{/* Reduce the maximum quality to at least one lower as the quality we tried. */}}
 	{{ $params = dict "MaxQuality" (sub .Quality 1) | merge $params }}
