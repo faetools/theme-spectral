@@ -5,7 +5,7 @@
 
 	In `assets/config`, you may put any configuration files that will be prepended to each style file before resources.ToCSS is called, so you can define colors, values etc. there.
 
-	It checks your site.Params.shortcodes to see if you have style files in any folders corresponding to your shortcode. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
+	It checks if you have style files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
 
 	Note:
 	- If you care about order: We will start with the config files and then go alphabetically. So you can name your files accordingly so they are in the order you desire.
@@ -64,7 +64,7 @@
 {{ range $sc := uniq $dirs }}
 	{{ $numUses := 0 }}
 	{{ range site.Pages }}{{ if .HasShortcode $sc }}
-		{{ $numUses = add $numUses 1 }}
+		{{ $numUses = $numUses | add 1 }}
 	{{ end }}{{ end }}
 
 	{{ if and (eq $sc "tex") (gt $numUses 0) }}
@@ -132,9 +132,12 @@
 	*/}}
 
 	{{/* Makes files unique and sort them by key. */}}
-	{{ $files = sort (uniq $files) "Key" }}
-
+	{{ $s := newScratch }}
 	{{ range $files }}
+		{{ $s.SetInMap "files" .Key . }}
+	{{ end }}
+
+	{{ range $s.GetSortedMapValues "files" }}
 		{{ $path := .Key }}
 		{{ $style := . }}
 
@@ -148,7 +151,7 @@
 		{{ if $hasTemplates }}
 			<!--
 				Transform foo.css.tpl (or foo.css with a template config) into foo-en.css.
-				This ensures the template is execute once per website.
+				This ensures the template is executed once per website.
 			-->
 			{{ $path = $path | strings.TrimSuffix ".tpl" }}
 			{{ $ext := path.Ext $path }}
@@ -239,7 +242,11 @@
 			are kept which usually contains the license.
 			See https://github.com/tdewolff/minify#css for more details.
 		*/}}
-		{{ $bundle = $bundle | minify | resources.Fingerprint "md5" }}
+		{{ $bundle = $bundle | minify }}
+
+		{{ if hugo.IsProduction }}
+			{{ $bundle = $bundle | resources.Fingerprint "sha256" }}
+		{{ end }}
 
 		<!-- Get all URLs contained in the bundle. -->
 		{{ $urls := slice }}

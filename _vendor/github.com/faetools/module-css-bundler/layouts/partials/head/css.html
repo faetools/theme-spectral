@@ -42,14 +42,14 @@
 	<link rel="stylesheet"
 		{{ if $hasPrint }} media="screen"{{ end }}
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 {{ end }}{{ end }}
 
 {{ range $pageBundles.Get "dark" }}{{ with index . "bundle" }}
 	<link rel="stylesheet"
 		media="screen and (prefers-color-scheme:dark)"
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 {{ end }}{{ end }}
 
 {{ range $pageBundles.Get "tablet" }}{{ with index . "bundle" }}
@@ -57,7 +57,7 @@
 	<link rel="stylesheet"
 		media="screen and (min-width: {{ $min }})"
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 {{ end }}{{ end }}
 
 {{ range $pageBundles.Get "desktop" }}{{ with index . "bundle" }}
@@ -65,14 +65,14 @@
 	<link rel="stylesheet"
 		media="screen and (min-width: {{ $min }})"
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 {{ end }}{{ end }}
 
 {{ range $pageBundles.Get "print" }}{{ with index . "bundle" }}
 	<link rel="stylesheet"
 		media="print"
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 {{ end }}{{ end }}
 
 {{ range $pageBundles.Get "noscript" }}{{ with index . "bundle" }}
@@ -80,7 +80,7 @@
 		<link rel="stylesheet"
 		media="print"
 		href="{{ .RelPermalink }}"
-		{{ printf "integrity=%q" .Data.Integrity | safeHTMLAttr }}>
+		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 	</noscript>
 {{ end }}{{ end }}
 

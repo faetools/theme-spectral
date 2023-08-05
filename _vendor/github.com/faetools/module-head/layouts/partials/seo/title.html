@@ -29,7 +29,8 @@
 
 <!-- We may want to add the website title. -->
 {{ $siteTitle := .Site.Title | replaceRE "<br>" " " | replaceRE "\\s+" " " }}
-{{ $expanded := printf "%s | %s" $title $siteTitle }}
+{{ $titleSeparator := .Site.Params.titleSeparator | default "|" }}
+{{ $expanded := printf "%s %s %s" $title $titleSeparator $siteTitle }}
 
 <!-- Only expand the title if it's not too long. -->
 {{ if le (len $expanded) $maxTitleLen }}

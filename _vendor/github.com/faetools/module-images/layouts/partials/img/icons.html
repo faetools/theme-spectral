@@ -52,7 +52,7 @@
 			{{ $icon := partial "img/compress-cached" (merge $params (dict
 				"Width" (index $dimSplit 0 | int)
 				"Height" (index $dimSplit 1 | int)
-			))  }}
+			)) }}
 			{{ $icon = $icon | resources.Copy (printf "%s-%dx%d%s" $base $icon.Height $icon.Width $ext) }}
 
 			{{ $icons = $icons | append $icon }}
@@ -60,4 +60,4 @@
 	{{ end }}
 {{ end }}
 
-{{ return $icons }}
+{{ return (uniq $icons) }}
