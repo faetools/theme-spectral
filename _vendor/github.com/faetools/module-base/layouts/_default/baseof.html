@@ -6,21 +6,27 @@
 <!DOCTYPE html>
 
 <!--
+	Employ a hack to make sure we got the correct 404 page.
+	TODO: Investigate exactly why this is needed.
+-->
+{{- $page := . -}}
+
+{{- if eq .Kind "404" }}{{ with .Site.GetPage "404" -}}
+	{{- $page = . -}}
+{{- end }}{{ end -}}
+
+{{- $htmlClass := "" -}}
+{{- with partial "html/class" $page -}}
+	{{- $htmlClass = delimit . " " -}}
+{{- end -}}
+
+<!--
 	Declare the language in the html tag.
 
 	*Just* use the language, since according to [this article](https://www.w3.org/International/articles/language-tags/):
 	"The golden rule when creating language tags is to keep the tag as short as possible. Avoid region, script or other subtags except where they add useful distinguishing information. For instance, use ja for Japanese and not ja-JP, unless there is a particular reason that you need to say that this is Japanese as spoken in Japan, rather than elsewhere."
 -->
-<html lang={{ .Lang }}>
-	<!--
-		Employ a hack to make sure we got the correct 404 page.
-		TODO: Investigate exactly why this is needed.
-	-->
-	{{ $page := . }}
-
-	{{ if eq .Kind "404" }}{{ with .Site.GetPage "404" }}
-		{{ $page = . }}
-	{{ end }}{{ end }}
+<html lang={{ $page.Lang }} class="{{ $htmlClass }}">
 
 	<!--
 		The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
