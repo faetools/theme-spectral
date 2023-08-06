@@ -12,7 +12,7 @@ module.exports = {
 	plugins: {
 		// tree shaking: remove all unneeded css rules
 		'@fullhuman/postcss-purgecss': {
-			content: [ './hugo_stats.json' ],
+			content: [ 'hugo_stats.json', 'postcss-whitelist.json' ],
 			defaultExtractor: (content) => {
 				let els = JSON.parse(content).htmlElements;
 				return [].concat(els.tags, els.classes, els.ids);
@@ -33,7 +33,6 @@ module.exports = {
 
 		// TODO find a way to generate pngs from svg to use as fallback, similar to:
 		// https://github.com/justim/postcss-svg-fallback
-
 		// optimize as much as possible
 		cssnano: {
 			preset: 'advanced',
@@ -44,10 +43,8 @@ module.exports = {
 		// - also does autoprefixing
 		// - easy easing
 		// - Quantity Pseudo-Selectors: :at-least(3), :between(2,4)
-
 		// consider https://github.com/yunusga/postcss-momentum-scrolling
 		// - momentum style scrolling behavior
-
 		// add prefixes *after* optimization (so they don't get removed by css nano)
 		autoprefixer: {
 			overrideBrowserslist: [ 'last 4 version' ],
