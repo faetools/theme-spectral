@@ -1,2 +1,6 @@
 {{/* We are returning the page kind so that we can target pages with CSS based on kind. */}}
-{{ return (slice .Kind) }}
+
+{{/* We cannot target css class "404", so use "not-found" instead. */}}
+{{ $kind := .Kind | cond (eq .Kind "404") "not-found" }}
+
+{{ return (slice $kind) }}

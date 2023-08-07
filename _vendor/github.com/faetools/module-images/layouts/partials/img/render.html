@@ -19,62 +19,72 @@
     Renders the picture element.
 */ -}}
 
-{{/* Input defaults */}}
-{{ $in := dict }}
+{{- /* Input defaults */ -}}
+{{- $in := dict -}}
 
-{{/* Parse input type */}}
-{{ $inputType := partial "type" . }}
-{{ if eq $inputType "image" }}{{/* default, input is image */}}
-	{{ $in = dict "Image" . "ImageName" .Name }}
-{{ else if eq $inputType "dict" }}{{/* input is dictionary */}}
-	{{ $in = . }}
-{{ else }}
-	{{ errorf "img/render: input '%s' of type %q not supported" . $inputType }}
-{{ end }}
+{{- /* Parse input type */ -}}
+{{- $inputType := partial "type" . -}}
+{{- if eq $inputType "image" -}}{{- /* default, input is image */ -}}
+	{{- $in = dict "Image" . "ImageName" .Name -}}
+{{- else if eq $inputType "dict" -}}{{- /* input is dictionary */ -}}
+	{{- $in = . -}}
+{{- else -}}
+	{{- errorf "img/render: input '%s' of type %q not supported" . $inputType -}}
+{{- end -}}
 
-{{/* Required Parameters Check */}}
-{{ $img := $in.Image }}
-{{ if not $in.Image }}
-	{{ if not $in.ImageName }}
-		{{ errorf "img/render: neither Image nor ImageName given but arguments: %s" . }}
-	{{ end }}
+{{- /* Required Parameters Check */ -}}
+{{- $img := $in.Image -}}
+{{- if not $in.Image -}}
+	{{- if not $in.ImageName -}}
+		{{- errorf "img/render: neither Image nor ImageName given but arguments: %s" . -}}
+	{{- end -}}
 
-	{{ $img = partial "img/find-cached" $in }}
-{{ end }}
+	{{- $img = partial "img/find-cached" $in -}}
+{{- end -}}
 
-{{/* Get all image variations. */}}
+{{- /* Get all image variations. */ -}}
 {{- $imgs := partial "img/sources" $in -}}
 
-{{/* Construct a class to target specific images. */}}
+{{- /* Construct a class to target specific images. */ -}}
 {{- $class := $in.ImageName | default $in.Image.Name | replaceRE `.*/` `` | replaceRE `[\.\s]+` `-` -}}
 
-{{/* Add user defined class. */}}
-{{- with $in.Class }}{{ $class = print $class " " . }}{{ end -}}
+{{- /* Add user defined class. */ -}}
+{{- with $in.Class -}}{{- $class = print $class " " . -}}{{- end -}}
+
+{{- $img := index $imgs 0 -}}
+
+{{- /* Check if featherlight is installed. */ -}}
+{{- $featherlight := resources.GetMatch "/js/{jquery-,}featherlight.js" -}}
+{{- if $featherlight -}}
+<a href="{{ $img.RelPermalink }}" data-featherlight="image">
+{{- end -}}
 
 <picture class="{{ $class }}">
-	{{- $img := index $imgs 0 -}}
-
-	{{/* Start with user defined dimensions. */}}
+	{{- /* Start with user defined dimensions. */ -}}
 	{{- $width  := .Width -}}
 	{{- $height := .Height -}}
 
-	{{/* If the image is not SVG, we can get the actual dimensions of the image. */}}
+	{{- /* If the image is not SVG, we can get the actual dimensions of the image. */ -}}
 	{{- if ne "svg" $img.MediaType.SubType -}}
 		{{- $width = $img.Width -}}
 		{{- $height = $img.Height -}}
 	{{- end -}}
 
-	{{/* Suggest other sources that may be more efficient. */}}
-	{{- range $i, $src := $imgs }}{{ if ne $i 0 -}}
+	{{- /* Suggest other sources that may be more efficient. */ -}}
+	{{- range $i, $src := $imgs -}}{{- if ne $i 0 -}}
   		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
-	{{- end }}{{ end -}}
+	{{- end -}}{{- end -}}
 
 	<img
 		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}
-		{{- with .Title}} title="{{ . }}"{{ end -}}
+		{{- with .Title }} title="{{ . }}"{{ end -}}
 		{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}
 		{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}
 		{{- with $width }} width="{{ . }}"{{ end -}}
 		{{- with $height }} height="{{ . }}"{{ end -}}
 	>{{ "" -}}
-</picture>{{ "" -}}
+</picture>
+
+{{- if $featherlight -}}
+</a>
+{{- end -}}
