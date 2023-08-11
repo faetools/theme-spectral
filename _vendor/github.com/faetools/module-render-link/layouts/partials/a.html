@@ -42,7 +42,7 @@
 	{{- $isID := findRE `^/[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$` $.Destination -}}
 
 	{{- if not $isID -}}
-		{{- warnf "internal link %q was not found and will not be rendered" $.Destination -}}
+		{{- warnf "internal link %q on %s was not found and will not be rendered" $.Destination $.Page -}}
 	{{- end -}}
 {{- end -}}
 

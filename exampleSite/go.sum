@@ -25,3 +25,4 @@ github.com/faetools/module-base v0.0.0-20230804235944-f1b2eb5311d6/go.mod h1:T67
 github.com/faetools/module-base v0.0.0-20230805103937-c82c720152a4/go.mod h1:T67Jg+R0UYd3KCNNf3AUXccGD9MIBDbwvWaNh7qWhq8=
 github.com/faetools/module-base v0.0.0-20230806161053-c54d308f69f4/go.mod h1:Br+9xuah2Mv6BULfzxd8In3GsPJqSz8rUZmD8EsaLx4=
 github.com/faetools/module-base v0.0.0-20230807153657-61a48f920c7f/go.mod h1:TQDjREBa67hoxvWXHA1nCe73vdBeI7p1grMwSWI75ys=
+github.com/faetools/module-base v0.0.0-20230811145236-7ffde08d539e/go.mod h1:RThjHrUCtDkEWOTHO63BkzyoPO3jW13uhR9Rudi07vU=
