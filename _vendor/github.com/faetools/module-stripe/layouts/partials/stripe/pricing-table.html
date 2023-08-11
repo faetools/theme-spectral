@@ -1,0 +1,24 @@
+{{- if not .ID -}}
+	{{- errorf "stripe/pricing-table id not defined on %s" .Page.Path -}}
+{{- end -}}
+
+{{- if not .Key -}}
+	{{- errorf "stripe/pricing-table publishable-key not defined on %s" .Page.Path -}}
+{{- end -}}
+
+{{- $flag := "stripe-pricing-table-script-injected" -}}
+{{- if not ($.Page.Scratch.Get $flag) -}}
+	{{- $.Page.Scratch.Set $flag true -}}
+
+	{{- $js := resources.GetRemote "https://js.stripe.com/v3/pricing-table.js" | resources.Copy "pricing-table.js" -}}
+
+	<script
+		async
+		src="{{ $js.RelPermalink }}"
+	></script>
+{{- end -}}
+
+<stripe-pricing-table
+	pricing-table-id="{{ .ID }}"
+	publishable-key="{{ .Key }}"
+></stripe-pricing-table>

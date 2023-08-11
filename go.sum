@@ -1,7 +1,7 @@
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04 h1:TJWGza0gyatJvW+7jv5s4A0Khr2EoiH3evFgSzF44x8=
 github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04/go.mod h1:ZaSEIa3kRi7hkPDxyEavQiZkmETZSMn/EEOxZOA69sQ=
-github.com/faetools/module-base v0.0.0-20230811150600-ad0dd58c449f h1:YgvYbLkvahWWD33gIXC+tHY4wEQNO3NmzeH+XlKFNM4=
-github.com/faetools/module-base v0.0.0-20230811150600-ad0dd58c449f/go.mod h1:eDL4MSc642WlrHjiAno7yGTDVggv7VAc75AVYlY3dDc=
+github.com/faetools/module-base v0.0.0-20230811211112-3d5144a96aa0 h1:hjfxH3EXVQQk6EY5i0js3C7ufjqt+yN6//SbKKWAQko=
+github.com/faetools/module-base v0.0.0-20230811211112-3d5144a96aa0/go.mod h1:YSo51EOdkHLn0gVQLjMLErE1dhTLEwIBZdxUR+RAbso=
 github.com/faetools/module-calendly v0.0.0-20230606175604-c9670e55a169/go.mod h1:7VKWQWJ4C7exKTVBxmSXPY8eYjwja9IUXio0bWWbFQk=
 github.com/faetools/module-callout v0.0.0-20230806160901-3b8aa7ca4a41/go.mod h1:gkxOSHGaQ1k3t7KS+Nim1lzCf3+dwC38ep+F5Q5F7HM=
 github.com/faetools/module-color v0.0.0-20230806160847-97aae7c27cf5/go.mod h1:2bfxA6UjTd6gWP8Yri8TQFwrc7IuaUcezBWBsTTdPQA=
@@ -16,7 +16,7 @@ github.com/faetools/module-pagination v0.0.0-20230806160753-4429dec6ba3e/go.mod 
 github.com/faetools/module-paypal v0.0.0-20230806160916-475ab6666c77/go.mod h1:nvn1YBsFqJudv7AD8YI8v9odfJye8cEiBnUdF8IZa6g=
 github.com/faetools/module-podcast v0.0.0-20230811150517-8b2b27579273/go.mod h1:jI8oJZFWem8AYMgzGOH3Xxy9bhoV5JMJADcS9FBzUdE=
 github.com/faetools/module-spotify v0.0.0-20230806160918-f7311105e4e5/go.mod h1:04Ac8oJu6k+dNB/1F+deKRTsm83DgGBJr1seLbTTy+g=
-github.com/faetools/module-stripe v0.0.0-20230806160913-862a27898fa0/go.mod h1:VdkYZe1Eou9/7DbK1yUkjgDkSkH3R7mS/tlSfYptq4k=
+github.com/faetools/module-stripe v0.0.0-20230811210921-3a39187ac6ac/go.mod h1:VdkYZe1Eou9/7DbK1yUkjgDkSkH3R7mS/tlSfYptq4k=
 github.com/faetools/module-toc v0.0.0-20230806160903-712291104dca/go.mod h1:NJV48UY21M5t+a6asfFjMl1evxoDHhKbshBECDVqMwU=
 github.com/faetools/module-toggle v0.0.0-20230806160929-07a866a47654/go.mod h1:6eAu59nzmZLOGAqHBZObcAIrsFSfFIpupneopG8xfHU=
 github.com/faetools/module-whatsapp v0.0.0-20230811150511-7fe789410146/go.mod h1:HAS5wx74qpNhogSTexeKQI+szMYOHnooL4BJ0KRB1IY=
