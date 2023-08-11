@@ -19,6 +19,7 @@
 {{- $slug := trim $dest "/" -}}
 {{- if $dest }}{{ with or
 	(where site.Pages "Permalink" $dest)
+	(where site.Pages "RelPermalink" (print "/" site.Language $dest))
 	(where site.Pages "RelPermalink" $dest)
 	(where site.Pages "RelPermalink" (print $dest "/"))
 	(where site.Pages "Slug" $slug)
