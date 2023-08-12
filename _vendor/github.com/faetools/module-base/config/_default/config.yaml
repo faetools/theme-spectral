@@ -20,3 +20,4 @@ module:
     - path: github.com/faetools/module-money
     - path: github.com/faetools/module-whatsapp
     - path: github.com/faetools/module-pagination
+    - path: github.com/faetools/module-index # creates index necessary for search and prevents error since we always define JSON as output format for home

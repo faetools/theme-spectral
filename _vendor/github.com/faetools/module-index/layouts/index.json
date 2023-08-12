@@ -1,0 +1,25 @@
+{{- $data := slice -}}
+
+{{- range .Site.Pages -}}
+	{{- $s := newScratch -}}
+	{{- $s.Set "uri" .RelPermalink -}}
+	{{- $s.Set "title" (htmlEscape .Title) -}}
+	{{- with .Params.tags -}}
+		{{- $s.Set "tags" . -}}
+	{{- end -}}
+	{{- with .Description -}}
+		{{- $s.Set "description" (htmlEscape .) -}}
+	{{- end -}}
+
+	{{- /* Remove dynamic content because it might be premium. */ -}}
+	{{- $content := .Plain | replaceRE `(?s)\[\[.*$` "" }}
+
+	{{- /* Trim whitespace. */ -}}
+	{{- $content = trim $content "\n" -}}
+
+	{{- $s.Set "content" $content -}}
+
+	{{- $data = $data | append $s.Values -}}
+{{- end -}}
+
+{{- jsonify $data -}}
