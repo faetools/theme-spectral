@@ -8,6 +8,7 @@
 	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
 	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
 	- Class (optional): The class to add to the picture element.
+	- Link (optional): The input for the "a" partial to wrap wrap the image in a link.
 	- Alt (optional): The alt text to add to the image.
 	- Text (optional): The text to use as alt text if Alt is not set.
 	- Title (optional): The title to add to the image.
@@ -54,7 +55,7 @@
 {{- $img := index $imgs 0 -}}
 
 {{- /* Check if featherlight is installed. */ -}}
-{{- $featherlight := resources.GetMatch "/js/{jquery-,}featherlight.js" -}}
+{{- $featherlight := and (not .NoFeatherlight) (not .DisableFeatherlight) (resources.GetMatch "/js/{jquery-,}featherlight.js") -}}
 {{- if $featherlight -}}
 <a href="{{ $img.RelPermalink }}" data-featherlight="image">
 {{- end -}}
