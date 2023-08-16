@@ -1,0 +1,174 @@
+<!--
+	This partial will bundle all JavaScript files into minified files.
+
+	It will collect all JavaScript files with an additional .tpl suffix and execute them as templates with the site as input.
+
+	It checks if you have JavaScript files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
+
+	Note:
+	- If you care about order: We will go alphabetically. So you can name your files accordingly so they are in the order you desire.
+-->
+
+<!-- Initialize scratches, location, flag. -->
+{{ $collections := newScratch }}
+{{ $locations := slice "footer" }}
+{{ $hasTemplates := false }}
+
+<!-- Find all folders that could be named after a shortcode. -->
+{{ $dirs := slice }}
+<!-- Must contain a JavaScript file. -->
+{{ range resources.Match "**.js{,.tpl}" }}
+	<!-- Get top folder or one directly under a folder named after a script location. -->
+	{{ range findRE "^/(js/|)(shortcodes/|)([^/]*)/" .Key }}
+		{{ $dirs = $dirs | append (replaceRE "^(/js|)(/shortcodes|)/(.*)/" "$3" .) }}
+	{{ end }}
+{{ end }}
+
+<!-- Check how often a supposed shortcode is used. -->
+{{ $shortcodes := slice }}
+{{ $singleUseShortcodes := slice }}
+{{ range $sc := uniq $dirs }}
+	{{ $numUses := 0 }}
+	{{ range site.Pages }}{{ if .HasShortcode $sc }}
+		{{ $numUses = $numUses | add 1 }}
+	{{ end }}{{ end }}
+
+	{{ if eq $numUses 1 }}
+		{{ $singleUseShortcodes = $singleUseShortcodes | append $sc }}
+	{{ else if gt $numUses 1 }}
+		{{ $shortcodes = $shortcodes | append (printf "%s/,shortcodes/%s/" $sc $sc) }}
+	{{ end }}
+{{ end }}
+
+<!-- Add empty string for styles not related to a shortcode. -->
+{{ $shortcodes = $shortcodes | append "" }}
+
+<!-- Construct pattern of how the top folder(s) will look like. -->
+{{ $top := printf "{js/,}{%s}" (delimit $shortcodes ",") }}
+{{ $top2 := printf "{%s}{js/,}" (delimit $shortcodes ",") }}
+
+<!-- Append all top files to footer. -->
+
+{{ $filename := "[!_]*.js{,.tpl}" }}
+
+{{ with resources.Match (print $top $filename) |
+	append (resources.Match (print $top2 $filename)) }}
+	{{ $collections.Set "footer" . }}
+{{ end }}
+
+<!-- Append all single use shortcode files. -->
+{{ range $sc := $singleUseShortcodes }}
+	{{ $pattern1 := printf "{js/,}{%s/,shortcodes/%s/}%s" $sc $sc $filename }}
+	{{ $pattern2 := printf "{%s/,shortcodes/%s/}{js/,}%s" $sc $sc $filename }}
+	{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
+		{{ $collections.Add (print "footer-" $sc) . }}
+	{{ end }}
+{{ end }}
+
+<!-- Append all files in assets or respective folders for the location. -->
+{{ range $location := $locations }}
+	{{ with resources.Match (printf "%s%s/%s" $top $location $filename) |
+		append (resources.Match (printf "%s%s/%s" $top2 $location $filename)) }}
+		{{ $collections.Add $location . }}
+	{{ end }}
+
+	{{ range $sc := $singleUseShortcodes }}
+		{{ $pattern1 := printf "{js/,}{%s/,shortcodes/%s/}%s/%s" $sc $sc $location $filename }}
+		{{ $pattern2 := printf "{%s/,shortcodes/%s/}{js/,}%s/%s" $sc $sc $location $filename }}
+
+		{{ with resources.Match $pattern1 | append (resources.Match $pattern2) }}
+			{{ $collections.Add (print $location "-" $sc) . }}
+		{{ end }}
+	{{ end }}
+{{ end }}
+
+{{ $scripts := newScratch }}
+
+<!-- Convert all files to JS. -->
+{{ range $key, $files := $collections.Values }}
+	{{ $scripts.Set $key slice }}
+
+	{{/*
+		We are making sure $files are unique by key and sorted by key.
+		Unfortunately, Hugo's uniq and sort functions do not work on slices of resources.
+	*/}}
+
+	{{/* Makes files unique and sort them by key. */}}
+	{{ $s := newScratch }}
+	{{ range $files }}
+		{{ $s.SetInMap "files" .Key . }}
+	{{ end }}
+
+	{{ range $s.GetSortedMapValues "files" }}
+		{{ $path := .Key }}
+		{{ $style := . }}
+
+		{{ $isTemplate := eq ".tpl" (path.Ext $path) }}
+		{{ $hasTemplates = $hasTemplates | or $isTemplate }}
+
+		{{/*
+			Add the language to the path if this is a template
+			so we can have different styles for different languages.
+		*/}}
+		{{ if $isTemplate }}
+			<!--
+				Transform foo.js.tpl into foo-en.js.
+				This ensures the template is executed once per website.
+			-->
+			{{ $path = $path | strings.TrimSuffix ".tpl" }}
+			{{ $ext := path.Ext $path }}
+			{{ $path = printf "%s-%s%s" (strings.TrimSuffix $ext $path) site.Language $ext }}
+
+			<!-- Execute as template so we can load style options. -->
+			{{ $style = $style | resources.ExecuteAsTemplate $path site }}
+
+			{{/* Prevent the error "Concat must be of the same Media Type" */}}
+			{{ $style = print $style.Content | resources.FromString $path }}
+		{{ end }}
+
+		<!--
+			Save the result.
+		-->
+		{{ $scripts.Add $key $style }}
+	{{ end }}
+{{ end }}
+
+{{ $out := newScratch }}
+
+<!-- Bundle all JS files. -->
+{{ range $key, $files := $scripts.Values }}
+	<!-- Construct a short bundle name. -->
+	{{ $bundleNameFormat := "$1$2.js" }}
+	{{ if $hasTemplates }}
+		{{ $bundleNameFormat = printf "$1.%s$2.js" site.Language }}
+	{{ end }}
+
+	{{ $bundleName := replaceRE "^(.)[^-]+(.*)$" $bundleNameFormat $key }}
+	{{ if not . }}
+		{{ errorf "no files for %s" $key }}
+	{{ end }}
+
+	{{/*
+		Concatenate all files into one, minify, and fingerprint them.
+
+		NOTE: Minification removes comments and unnecessary whitespace
+		but comments starting with an exclamation mark
+		are kept which usually contains the license.
+		See https://github.com/tdewolff/minify#js for more details.
+	*/}}
+	{{ $bundle := . | resources.Concat $bundleName | minify }}
+
+	{{ if hugo.IsProduction }}
+		{{ $bundle = $bundle | fingerprint }}
+	{{ end }}
+
+	<!-- Check if JS has actual content and if so, set in scratch. -->
+	{{ if and $bundle (gt (len $bundle.Content) 0) }}
+		{{ $location := index (split $key "-") 0 }}
+		{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}
+
+		{{ $out.Set $key (dict "location" $location "sc" $sc "bundle" $bundle) }}
+	{{ end }}
+{{ end }}
+
+{{ return $out.Values }}
