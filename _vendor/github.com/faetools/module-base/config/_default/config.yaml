@@ -21,4 +21,4 @@ module:
     - path: github.com/faetools/module-whatsapp
     - path: github.com/faetools/module-pagination
     - path: github.com/faetools/module-index # creates index necessary for search and prevents error since we always define JSON as output format for home
-    - path: github.com/faetools/module-query-params # if multilang, use lang parameter to switch language
+    - path: github.com/faetools/module-i18n
