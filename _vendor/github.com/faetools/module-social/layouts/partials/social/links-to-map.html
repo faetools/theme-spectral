@@ -48,7 +48,7 @@
 		{{ $followURL = print "https://" $url.Host $url.Path "?sub_confirmation=1" }}
 	{{ else if eq $name "Twitter" }}
 		{{/* prompt user to follow */}}
-		{{ $followURL = print "https://twitter.com/intent/follow?screen_name=" $id }}}
+		{{ $followURL = print "https://twitter.com/intent/follow?screen_name=" $id }}
 	{{ else if eq $name "WhatsApp" }}
 		{{ warnf "TODO: smart implementation of WhatsApp" }}
 		{{/*  {{ $source := $.Permalink | querify "source" }}
@@ -64,7 +64,7 @@
 	{{ $s.Set "name" $name }}
 	{{ $s.Set "link" $link }}
 	{{ $s.Set "followURL" $followURL }}
-	{{ $s.Set "icon_class" $icon }}}
+	{{ $s.Set "icon_class" $icon }}
 	{{ $s.Set "weight" (add $i 1) }}
 
 	{{ $social.Add "byWeight" (slice $s.Values) }}
