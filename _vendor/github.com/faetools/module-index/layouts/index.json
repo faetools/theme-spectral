@@ -3,12 +3,12 @@
 {{- range .Site.Pages -}}
 	{{- $s := newScratch -}}
 	{{- $s.Set "uri" .RelPermalink -}}
-	{{- $s.Set "title" (htmlEscape .Title) -}}
+	{{- $s.Set "title" .Title -}}
 	{{- with .Params.tags -}}
 		{{- $s.Set "tags" . -}}
 	{{- end -}}
 	{{- with .Description -}}
-		{{- $s.Set "description" (htmlEscape .) -}}
+		{{- $s.Set "description" . -}}
 	{{- end -}}
 
 	{{- /* Remove dynamic content because it might be premium. */ -}}
