@@ -14,7 +14,7 @@ TODO: use img/render instead
 		NOTE: We are not passing the class parameter
 		as this gets applied to the figure element instead.
 	*/}}
-	{{- $imgHTML := partial "img/find-cached" (dict
+	{{- $imgHTML := partial "img/render" (dict
 		"Page" .Page.Page
 		"Title" (.Get "title")
 		"Text" $alt
