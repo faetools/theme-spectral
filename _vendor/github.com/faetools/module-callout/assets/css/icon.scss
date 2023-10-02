@@ -13,4 +13,9 @@ span.icon {
 
 img.icon {
 	border-radius: 3px;
+
+	// display svg images correctly
+	min-width: 30px;
+	max-width: unset;
+	max-height: unset;
 }

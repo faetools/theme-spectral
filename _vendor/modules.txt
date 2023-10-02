@@ -1,4 +1,4 @@
-# github.com/faetools/module-base v0.0.0-20231002175315-793123ab0646
+# github.com/faetools/module-base v0.0.0-20231002200026-9ea734ce0df8
 # github.com/faetools/module-head v0.0.0-20231002175239-d6e2dd42d9f5
 # github.com/faetools/module-katex v0.0.0-20231002175112-f9fe9ee03b8d
 # github.com/faetools/module-css-bundler v0.0.0-20230929213230-863263410341
@@ -12,7 +12,7 @@
 # github.com/faetools/module-loom v0.0.0-20231002175101-b104b31f78e6
 # github.com/faetools/module-calendly v0.0.0-20230606175604-c9670e55a169
 # github.com/faetools/module-color v0.0.0-20230929213446-a2dd078e829a
-# github.com/faetools/module-callout v0.0.0-20231002175121-870ee13f238e
+# github.com/faetools/module-callout v0.0.0-20231002195520-1ddc76640406
 # github.com/faetools/module-toc v0.0.0-20230929213506-c02ea27a149c
 # github.com/faetools/module-giphy v0.0.0-20231002175225-89cc6e2c09f4
 # github.com/faetools/module-formspree v0.0.0-20231002175132-6e973881c440
