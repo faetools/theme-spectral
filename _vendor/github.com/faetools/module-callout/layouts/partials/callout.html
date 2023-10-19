@@ -1,0 +1,14 @@
+<figure class="callout{{ with .Color }} {{ . }}{{ end }}">
+	{{ with .Icon }}
+	<div>
+		{{ if hasPrefix . "http" }}
+		<img class="icon" src="{{ . }}">
+		{{ else }}
+		<span class="icon">{{ . }}</span>
+		{{ end }}
+	</div>
+	{{ end }}
+	<div class="callout-text">
+		{{- partial "nested-inner" . -}}
+	</div>
+</figure>

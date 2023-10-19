@@ -1,14 +1,6 @@
-<figure class="callout{{ with .Get "color"}} {{ . }}{{ end }}">
-	{{ with .Get "icon" }}
-	<div>
-		{{ if hasPrefix . "http" }}
-		<img class="icon" src="{{ . }}">
-		{{ else }}
-		<span class="icon">{{ . }}</span>
-		{{ end }}
-	</div>
-	{{ end }}
-	<div class="callout-text">
-		{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
-	</div>
-</figure>
+{{- partial "callout" (dict
+	"Color" (.Get "color")
+	"Icon"  (.Get "icon")
+	"Inner" .Inner
+	"Page" .Page
+ ) -}}
