@@ -8,7 +8,8 @@
 {{- $dest := index (split .Destination "#") 0 -}}
 {{- $anchor := index (split .Destination "#") 1 -}}
 {{- $doNotLink := false -}}
-{{- $external := or (strings.HasPrefix $dest "http") (strings.HasPrefix $dest "mailto:") -}}
+{{- $dynamic := findRE `^\[\[.*\]\]$` $.Destination -}}
+{{- $external := or $dynamic (strings.HasPrefix $dest "http") (strings.HasPrefix $dest "mailto:") -}}
 
 {{- $page := slice -}}
 {{- if and (not $dest) $anchor -}}
@@ -17,7 +18,7 @@
 
 {{- /* try to find the page */ -}}
 {{- $slug := trim $dest "/" -}}
-{{- if $dest }}{{ with or
+{{- if and $dest (not $external) }}{{ with or
 	(where site.Pages "Permalink" $dest)
 	(where site.Pages "RelPermalink" (print "/" site.Language $dest))
 	(where site.Pages "RelPermalink" $dest)
@@ -47,7 +48,7 @@
 	{{- end -}}
 {{- end -}}
 
-{{- if $external }}{{ with site.Data.links -}}
+{{- if and $external (not $dynamic) }}{{ with site.Data.links -}}
 	{{- with index . $.Destination }}{{ with .data -}}
 		{{- if .doNotLink -}}
 			{{- $doNotLink = true -}}
@@ -102,7 +103,12 @@
 
 	<a
 		{{- /* Link to the destination we have calculated */ -}}
-		{{- with $href }} href="{{ . }}"{{ end -}}
+		{{- with $href }}
+			{{- if $dynamic -}}
+				{{- printf ` href="%s"` . | safeHTMLAttr -}}
+			{{- else }} href="{{ . }}"
+			{{- end -}}
+		{{- end -}}
 
 		{{- /* Add the title we have determined */ -}}
 		{{- with $title }} title="{{ . }}"{{ end -}}
@@ -119,5 +125,8 @@
 		{{- end -}}
 
 	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
-	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}</a>
+	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}
+
+	{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
+	</a>
 {{- end -}}
