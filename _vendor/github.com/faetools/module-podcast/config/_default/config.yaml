@@ -1,3 +1,6 @@
 module:
   imports:
     - path: github.com/faetools/module-images
+    - path: github.com/faetools/module-css-bundler
+    - path: github.com/faetools/module-js-bundler
+    - path: github.com/faetools/font-font-awesome

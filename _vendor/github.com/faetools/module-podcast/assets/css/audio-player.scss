@@ -1,0 +1,167 @@
+$color: white;
+$bg-color: #08b059; // #74b559;
+$button-color: $bg-color; // black;
+$button-bg-color: white;
+$button-bg-color-hover: rgba(0, 0, 0, .2);
+$button-height-width: 4rem;
+$font-size: $button-height-width/2;
+$gap: 1rem;
+
+.audio-wrapper {
+	// Ensure it's above other content
+	z-index: 1001;
+
+	.audio-player {
+		padding: $gap;
+		box-sizing: border-box; // needed so padding doesn't affect width
+	}
+
+	&>* {
+		// use the full width
+		width: 100%;
+
+		// set background color
+		&,
+		&::-webkit-media-controls-panel,
+		&::-webkit-media-controls-current-time-display,
+		&::-webkit-media-controls-time-remaining-display,
+		&::-webkit-media-controls-fullscreen-button,
+		&::-webkit-media-controls-rewind-button,
+		&::-webkit-media-controls-return-to-realtime-button,
+		&::-webkit-progress-bar {
+			background-color: $bg-color;
+		}
+
+		gap: $gap;
+
+		// flex layout for the player and containing elements
+		&,
+		&>* {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+
+			// Do not allow item to grow or shrink
+			flex: 0 0 auto;
+		}
+
+		// gap for the controls
+		.audio-controls {
+			gap: $button-height-width / 10; // or $gap / 5
+		}
+
+		// h/t: https://blog.shahednasser.com/how-to-style-an-audio-element/
+
+		// Styling the control buttons
+		button,
+		select {
+			background-color: $button-bg-color;
+			// color: $button-color;
+
+			font-size: $font-size;
+
+			// perfect circle
+			border-radius: $button-height-width;
+			width: $button-height-width;
+			height: $button-height-width;
+
+			// Remove the border for a cleaner look
+			border: none;
+
+			// center the icon
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+
+			// button behavior
+			cursor: pointer;
+
+			&:hover {
+				box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.35);
+			}
+		}
+
+
+
+		.audio-progress {
+			flex-flow: column;
+			height: $button-height-width;
+
+			// Allow item to grow, but not to shrink
+			flex: 1 1 auto;
+
+			// Required to allow item to shrink if necessary
+			min-width: 0;
+
+			/* Adjust to your desired width */
+			overflow: hidden;
+		}
+
+		.ticker {
+			width: 100%;
+			position: relative;
+		}
+
+		.audio-title {
+			font-size: $font-size;
+			font-weight: bold;
+			color: $color;
+
+			// Prevent text from wrapping
+			white-space: nowrap;
+
+			// animate the text
+			position: absolute;
+
+			// text-overflow: ellipsis;
+			// text-wrap: nowrap;
+			// overflow: hidden;
+		}
+
+		.progress-bar {
+			height: $button-height-width/5;
+			align-self: baseline;
+			background: $button-bg-color-hover; // #599a3e;
+		}
+
+		.popup {
+			width: fit-content;
+			padding: 0 1rem;
+		}
+
+		a {
+			color: $button-color;
+			text-decoration: none;
+		}
+
+		select {
+			// wider shape
+			width: $button-height-width*2;
+		}
+	}
+
+	&>audio {
+		&::-webkit-media-controls-play-button {
+			background-color: $button-bg-color;
+			border-radius: 100%;
+		}
+
+		// all the controls
+		// &::-webkit-media-controls-panel,
+		// &::-webkit-media-controls-mute-button,
+		// &::-webkit-media-controls-play-button,
+		// &::-webkit-media-controls-timeline-container,
+		// &::-webkit-media-controls-current-time-display,
+		// &::-webkit-media-controls-time-remaining-display,
+		// &::-webkit-media-controls-timeline,
+		// &::-webkit-media-controls-volume-slider-container,
+		// &::-webkit-media-controls-volume-slider,
+		// &::-webkit-media-controls-seek-back-button,
+		// &::-webkit-media-controls-seek-forward-button,
+		// &::-webkit-media-controls-fullscreen-button,
+		// &::-webkit-media-controls-rewind-button,
+		// &::-webkit-media-controls-return-to-realtime-button,
+		// &::-webkit-media-controls-toggle-closed-captions-button {}
+	}
+}

@@ -1,7 +1,9 @@
 {
   "htmlElements": {
     "tags": [],
-    "classes": [],
+    "classes": [
+      "fa-pause"
+    ],
     "ids": []
   }
 }

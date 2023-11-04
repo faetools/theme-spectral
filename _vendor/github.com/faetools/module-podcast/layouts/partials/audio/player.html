@@ -1,8 +1,63 @@
-{{ with partialCached "audio/files" . . }}
-<audio controls>
-	{{- range . -}}
-	<source src="{{ .URL }}" type="{{ .Type }}">
-	{{- end -}}
-  Your browser does not support the audio element.
-</audio>
-{{ end }}
+{{- with partialCached "audio/files" .Page .Page -}}
+
+{{- /*  TODO: Make more like https://www.smartpassiveincome.com/podcasts/brand-new-visitor/ */ -}}
+
+<div class="audio-wrapper">
+	<div class="audio-player" style="display: none">
+		<div class="audio-controls">
+			<button class="back"><i class="fas fa-backward"></i></button>
+			<button class="play-pause"><i class="fas fa-play"></i></button>
+			<button class="forward"><i class="fas fa-forward"></i></button>
+		</div>
+
+		<div class="audio-progress">
+			<div class="ticker">
+				<div class="audio-title">{{ $.Title | default $.Page.Title }}</div>
+			</div>
+			<div class="progress-bar"></div>
+		</div>
+
+		{{ with $.PopupText }}{{/*  e.g. "Join Newsletter"  */}}
+		<button class="audio-popup">{{ . }}</button>
+		{{ end }}
+
+		<div class="speed-selector">
+			<select id="playback-speed">
+				{{/*  <label for="playback-speed">Speed:</label>  */}}
+				<option value="0.5">0.5x</option>
+				<option value="1.0" selected>1x</option>
+				<option value="1.5">1.5x</option>
+				<option value="2.0">2x</option>
+			</select>
+		</div>
+
+		{{ with $.FeedURL }}
+		<button>
+			<a href="{{ . }}" target="_blank">
+				<i class="fas fa-rss"></i>
+			</a>
+		</button>
+		{{ end }}
+
+		{{ if $.EnableDownload }}
+		{{ $first := index . 0 }}
+		<button class="download">
+			<a href="{{ $first.URL }}" download="{{ $first.Name }}" target="_blank">
+				<i class="fas fa-download"></i>
+			</a>
+		</button>
+		{{ end}}
+	</div>
+
+	{{- /* Vanilla audio for noscript */ -}}
+	<audio controls preload>
+		{{- range . -}}
+		<source src="{{ .URL }}" type="{{ .Type }}">
+		{{- end -}}
+		Your browser does not support the audio element.
+	</audio>
+</div>
+
+
+
+{{- end -}}
