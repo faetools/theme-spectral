@@ -1,6 +1,6 @@
 $color: white;
 $bg-color: #08b059; // #74b559;
-$button-color: $bg-color; // black;
+$button-color: black; // $bg-color;
 $button-bg-color: white;
 $button-bg-color-hover: rgba(0, 0, 0, .2);
 $button-height-width: 2rem;
@@ -126,7 +126,7 @@ $gap: 1rem;
 			background: $button-bg-color-hover; // #599a3e;
 		}
 
-		.popup {
+		.audio-popup {
 			width: fit-content;
 			padding: 0 1rem;
 		}

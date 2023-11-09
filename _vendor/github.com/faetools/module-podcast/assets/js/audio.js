@@ -44,8 +44,6 @@ d.addEventListener("DOMContentLoaded", function () {
 		ticker = audioWrapper.querySelector(".ticker");
 		title = ticker.firstElementChild;
 
-
-
 		let animation;
 
 		function startAnimation() {
@@ -57,6 +55,10 @@ d.addEventListener("DOMContentLoaded", function () {
 			offset = ticker.offsetWidth - title.offsetWidth;
 			if (offset < 0) {
 				duration = -20 * offset; // 250
+				if (duration < 2000) {
+					duration = 2000;
+				}
+
 				pause = 3000;
 
 				animation = title.animate([

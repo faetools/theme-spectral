@@ -45,7 +45,7 @@
   Section: Only return one SVG image or multiple compressed images.
 */}}
 
-<!-- only compress if this action is supported -->
+{{/* only compress if this action is supported */}}
 {{ $tp := $in.Image.MediaType.SubType }}
 {{ if eq "svg" $tp }}
 	{{ $imgs = slice $in.Image }}

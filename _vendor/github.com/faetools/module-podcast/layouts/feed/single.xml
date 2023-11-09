@@ -43,7 +43,7 @@
 
 {{ $episodes := (where .Site.RegularPages "Params.partOfPodcast" "intersect" (slice .Slug .Params.id)).ByPublishDate.Reverse }}
 
-{{ $mediaTypes := slice ".mp3" ".wav" ".ogg" "audio/mpeg" }}
+{{ $mediaTypes := partial "audio/exts" . }}
 {{ with .Params.mediaTypes }}
 	{{ $mediaTypes = . }}
 {{ end }}

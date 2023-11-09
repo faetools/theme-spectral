@@ -242,11 +242,7 @@
 			are kept which usually contains the license.
 			See https://github.com/tdewolff/minify#css for more details.
 		*/}}
-		{{ $bundle = $bundle | minify }}
-
-		{{ if hugo.IsProduction }}
-			{{ $bundle = $bundle | resources.Fingerprint "sha256" }}
-		{{ end }}
+		{{ $bundle = $bundle | minify | resources.Fingerprint "sha256" }}
 
 		<!-- Get all URLs contained in the bundle. -->
 		{{ $urls := slice }}

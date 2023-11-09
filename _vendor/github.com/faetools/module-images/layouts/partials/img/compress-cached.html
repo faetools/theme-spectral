@@ -33,7 +33,7 @@
 {{/* Required Parameters Check */}}
 {{ if not $in.Image }}
 	{{ if not $in.ImageName }}
-		{{ errorf "img/compress-cached: neither Image nor ImageName given but arguments: %s" . }}
+		{{ errorf "img/compress-cached: neither Image nor ImageName given but arguments: %v" . }}
 	{{ end }}
 
 	{{ $in = merge $in (dict "Image" (partial "img/find-cached" $in)) }}
