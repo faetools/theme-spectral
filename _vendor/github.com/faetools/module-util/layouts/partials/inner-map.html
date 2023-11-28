@@ -1,3 +1,0 @@
-{{ $inner := partial "nested-inner" (dict "Page" .Page "Inner" .Inner) | replaceRE `^\s+|\s+$` "" }}
-
-{{ return (partial "html-map" $inner) }}

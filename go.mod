@@ -1,8 +1,8 @@
 module github.com/faetools/theme-spectral
 
-go 1.21.3
+go 1.21.4
 
 require (
 	github.com/faetools/font-google-open-sans v0.0.0-20230225113942-fac4f7d73c04 // indirect
-	github.com/faetools/module-base v0.0.0-20231109192507-0d6df9834bd8 // indirect
+	github.com/faetools/module-base v0.0.0-20231128173339-b3ec337ae19e // indirect
 )

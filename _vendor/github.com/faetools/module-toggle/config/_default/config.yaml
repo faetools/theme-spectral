@@ -1,4 +1,4 @@
 module:
   imports:
-    - path: github.com/faetools/module-util
+    - path: github.com/faetools/module-helpers
     - path: github.com/faetools/module-css-bundler

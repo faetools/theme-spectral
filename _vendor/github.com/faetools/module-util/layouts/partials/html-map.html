@@ -1,6 +1,0 @@
-{{ $map := newScratch }}
-{{ $map.Set "raw" (safeHTML .) }}
-
-{{ return (partial "html-map-recursive" (dict
-	"Map" $map
-	"Rest" .)).Values }}
