@@ -3,7 +3,7 @@
 -->
 
 <!-- We always want to take the seo description or description if available. -->
-{{ $description := .Params.seoDescription | default .Description | htmlUnescape }}
+{{ $description := .Params.seoDescription | default .Description | htmlUnescape | plainify }}
 
 {{ $minDescrLen := 100 }}
 {{ $maxDescrLen := 155 }}

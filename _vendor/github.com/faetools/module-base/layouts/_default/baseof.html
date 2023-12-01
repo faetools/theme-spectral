@@ -25,27 +25,42 @@
 
 	*Just* use the language, since according to [this article](https://www.w3.org/International/articles/language-tags/):
 	"The golden rule when creating language tags is to keep the tag as short as possible. Avoid region, script or other subtags except where they add useful distinguishing information. For instance, use ja for Japanese and not ja-JP, unless there is a particular reason that you need to say that this is Japanese as spoken in Japan, rather than elsewhere."
--->
-<html lang={{ $page.Lang }} class="{{ $htmlClass }}">
 
-	<!--
+	The itemscope attribute is part of the HTML Microdata specification. It is used to indicate that the HTML element and its descendants contain microdata markup.
+	Microdata is a way to embed machine-readable data in HTML documents. It provides a standardized syntax for adding semantic meaning to your web pages.
+
+	The itemtype attribute is used to specify the type of item represented by the HTML element. We set it to "http://schema.org/WebPage," which is a URL representing the WebPage type in the Schema.org vocabulary.
+	Schema.org is a collaborative project that provides a set of schemas (HTML tags) to add semantic markup to web pages. In this context, the WebPage type indicates that the content of the page represents a web page.
+	So we are telling search engines and other tools that the content of the HTML document is marked up using the Schema.org vocabulary, and specifically, it represents a web page according to the Schema.org WebPage type. This can be useful for search engines to better understand the structure and context of the content on the web page.
+-->
+<html itemscope itemtype="http://schema.org/WebPage" lang={{ $page.Lang }} class="{{ $htmlClass }}">
+
+	{{- /*
 		The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
-	-->
-	{{ partial "head" $page }}
+	*/ -}}
+	{{- partial "head" $page -}}
 
 	<!--
 		The <body> HTML element represents the content of an HTML document. There can be only one <body> element in a document.
 	-->
 	<body {{- with partial "body/class" $page }} class="{{ delimit . " " }}"{{ end }}>
-		<!--
+		{{- /*
 			Google wants us to place this snippet "immediately after the <body> tag".
 			https://support.google.com/tagmanager/answer/6103696
-		-->
+		*/ -}}
 		{{ partialCached "gtm/body" $page }}
 
-		<!--
+		{{- /*
 			Render inner body based on the layout.
-		-->
-		{{- block "main" $page }}{{- end }}
+		*/ -}}
+		{{- block "main" $page }}{{ end -}}
+
+		{{- /*
+			It's recommended to include the javascript at the bottom of the page before the closing </body> tag.
+		*/ -}}
+		{{- partial "footer/js" $page -}}
+
+		{{- /* Custom additions to the body */ -}}
+		{{- partial "hooks/body-end" $page -}}
 	</body>
 </html>

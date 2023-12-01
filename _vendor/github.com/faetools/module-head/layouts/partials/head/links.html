@@ -12,13 +12,12 @@
 	Note that Google doesn't support these tags anymore but it's still useful to have them.
 	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 -->
-{{ with .Paginator }}
+{{ if not .IsHome }}{{ with .Paginator }}
 	{{ if .HasPrev }}
 		<link rel="prev" href="{{ .Prev.URL }}" />
 	{{ end }}
 
 	{{ if .HasNext }}
-		{{/*  TODO why does AGL homepage have this  */}}
 		<link rel="next" href="{{ .Next.URL }}" />
 
 		<!--
@@ -26,19 +25,19 @@
 		-->
 		<link rel="prefetch" href="{{ .Next.URL }}" />
 	{{ end }}
-{{ end }}
+{{- end }}{{ end -}}
 
 
-<!--
+{{- /*
 	Reference alternative output formats.
--->
-{{ range .AlternativeOutputFormats -}}
+*/ -}}
+{{- range .AlternativeOutputFormats -}}
 	<link
 		rel="{{ .Rel }}"
 		{{ printf `type="%s"` .MediaType.Type | safeHTMLAttr }}
 		href="{{ .Permalink }}"
 	>
-{{ end -}}
+{{- end -}}
 
 <!--
 	Reference translations.

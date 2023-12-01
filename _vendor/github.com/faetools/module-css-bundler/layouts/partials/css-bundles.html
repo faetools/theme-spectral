@@ -174,7 +174,9 @@
 		{{ end }}
 
 		<!-- Turn result into CSS. -->
-		{{ $options := dict "targetPath" (printf "/to-css%s.css" $path) }}
+		{{ $options := dict
+			"targetPath" (printf "/to-css%s.css" $path)
+			"enableSourceMap" (not hugo.IsProduction) }}
 		{{ $css := $style | resources.ToCSS $options }}
 
 		<!--

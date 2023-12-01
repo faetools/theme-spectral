@@ -37,4 +37,9 @@
     {{ $title = $expanded }}
 {{ end }}
 
+{{- /* Use the site title instead of the title of the page if this is home */ -}}
+{{ if .IsHome }}
+	{{ $title = .Params.seotitle | default $siteTitle | replaceRE "<br>" " " | replaceRE "\\s+" " " | replaceRE "\\A\\s+|\\s+\\z" "" }}
+{{ end }}
+
 {{ return $title }}

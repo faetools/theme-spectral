@@ -38,14 +38,16 @@
 			- Wordpress generates at least "32x32", "180x180" and "192x192".
 			- Apple needs "152x152", "180x180" and "167x167" (https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html).
 			- For Chromium, you must provide at least a 192x192 pixel icon, and a 512x512 pixel icon. If only those two icon sizes are provided, Chrome will automatically scale the icons to fit the device. Source: https://web.dev/add-manifest/
+			- A Hugo theme created by Google (https://github.com/google/docsy) also has icons of the following dimentions, so we are including them as well:
+			16x16, 36x36, 48x48, 96x96
 		*/}}
 		{{ $ext := path.Ext .Key }}
 		{{ $base := path.Base .Key | strings.TrimSuffix $ext }}
 		{{ $params := dict "Image" . "Format" .MediaType.SubType }}
 
-		{{ range $dim := slice	"32x32"	"57x57" "60x60" "72x72" "76x76"
-			"114x114" "120x120" "144x144" "152x152" "167x167" "180x180" "192x192"
-			"270x270" "512x512" }}
+		{{ range $dim := slice "16x16" "32x32" "36x36" "48x48" "57x57" "60x60"
+			"72x72" "76x76" "96x96" "114x114" "120x120" "144x144" "152x152"
+			"167x167" "180x180" "192x192" "270x270" "512x512" }}
 			{{ $dimSplit := split $dim "x" }}
 
 			{{/* Get the icon of the specified dimensions and rename it. */}}
@@ -59,5 +61,13 @@
 		{{ end }}
 	{{ end }}
 {{ end }}
+
+{{- /* Try to find favicon.ico */ -}}
+{{- with partial "img/find" (dict
+	"ImageName" "favicon.ico"
+	"Page" site.Home
+	"IgnoreErrors" true) -}}
+	{{ $icons = $icons | append . }}
+{{- end -}}
 
 {{ return (uniq $icons) }}

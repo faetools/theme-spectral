@@ -1,34 +1,36 @@
-<!--
+{{- /*
 	The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
--->
+*/ -}}
 <head>
 
-	<!--
+	{{- /*
 		Declare the document's character encoding.
 
 		"Browsers perform content type sniffing [...]. They only sniff a limited number of bytes at the beginning of the document for these purposes, though, so anything that is intended to affect the content sniffing or character encoding sniffing should be near the beginning of the document.
 
 		For this reason, HTML5 specifies that any meta tag which is used to specify the character set [...] must be within the first 1024 bytes of the file in order to take effect."
-	-->
+	*/ -}}
 	<meta charset="UTF-8">
 
-	<!--
+	{{- /*
 		NOTE: Some people put this tag here:
 
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 		However, the recommendation is "to leave this tag out altogether, unless you must support old legacy browsers".
 		https://stackoverflow.com/questions/6771258/what-does-meta-http-equiv-x-ua-compatible-content-ie-edge-do
-	-->
+	*/ -}}
 
-	<!--
+	{{- /*
 		Define the viewport.
 
 		For more info, see: https://web.dev/responsive-web-design-basics/#viewport
-	-->
-	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<!--
+		shrink-to-fit=no: This part disables the shrinking of the content to fit the screen width. In some cases, when a web page is viewed on a small screen, the browser may shrink the content to fit within the viewport. Setting this to "no" prevents that automatic shrinking.
+	*/ -}}
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	{{- /*
 		We want robots to index the site and follow links.
 		"max-image-preview:large": We want the maximum size of an image preview for this page in search results to be large.
 		"max-snippet:-1": Google should choose the snippet length that it believes is most effective to help users discover your content and direct users to your site.
@@ -37,7 +39,11 @@
 		See also: https://developers.google.com/search/docs/advanced/robots/robots_meta_tag
 
 		TODO robots module with partial for this and also defining how the robots.txt looks like
-	 -->
+	*/ -}}
+	{{/*  TODO: consider nofollow if format is print
+	{{ $outputFormat := partial "outputformat.html" . -}} {{ if and hugo.IsProduction (ne $outputFormat "print") -}}
+	<meta name="robots" content="index, follow"> {{ else -}}
+	<meta name="robots" content="noindex, nofollow"> {{ end -}}  */}}
 	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 	<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
@@ -97,11 +103,12 @@
 	-->
 	{{ partial "head/css" . }}
 
-	<!--
+	{{- /*
 		Open Graph protocol
 		We are providing open graph tags.
 		Documentation: https://ogp.me/
-	-->
+		better than template "_internal/opengraph.html" .
+	*/ -}}
 	{{ partial "head/open-graph" . }}
 
 	<!--
@@ -110,9 +117,10 @@
 	-->
 	{{ partial "head/facebook" . }}
 
-	<!--
+	{{- /*
 		Twitter Card data
-	-->
+		(better than template "_internal/twitter_cards.html" .)
+	*/ -}}
 	{{ partial "head/twitter" . }}
 
 	<!--
@@ -146,10 +154,11 @@
 	{{/*  <link rel="icon" href="">  */}}
 	{{/*  {{ partialCached "head/icons" . }}  */}}
 
-	<!--
+	{{- /*
 		Schema.org
 		Documentation: https://schema.org/docs/documents.html
-	-->
+		(better than template "_internal/schema.html" .)
+	*/ -}}
 	{{ partial "head/schema-tags" . }}
 
 	<!--
@@ -164,9 +173,9 @@
 	-->
 	{{ partial "head/dns-prefetch" . }}
 
-	<!--
-		Site icons
-	-->
+	{{- /*
+		Site icons (favicons)
+	*/ -}}
 	{{ partial "head/icons" . }}
 
 	<!--
@@ -184,4 +193,7 @@
 
 	<!-- TODO phase out in favor of JS bundler -->
 	{{ partial "inject/tex" . }}
+
+	{{- /* Custom additions to the head */ -}}
+	{{- partial "hooks/head-end" . -}}
 </head>

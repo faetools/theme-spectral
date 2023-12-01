@@ -156,11 +156,7 @@
 		are kept which usually contains the license.
 		See https://github.com/tdewolff/minify#js for more details.
 	*/}}
-	{{ $bundle := . | resources.Concat $bundleName | minify }}
-
-	{{ if hugo.IsProduction }}
-		{{ $bundle = $bundle | fingerprint }}
-	{{ end }}
+	{{ $bundle := . | resources.Concat $bundleName | minify | fingerprint }}
 
 	<!-- Check if JS has actual content and if so, set in scratch. -->
 	{{ if and $bundle (gt (len $bundle.Content) 0) }}

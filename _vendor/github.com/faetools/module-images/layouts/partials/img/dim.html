@@ -39,7 +39,7 @@
 {{ $tp := $in.Image.MediaType.SubType }}
 {{ $out := dict }}
 
-{{ if eq $tp "svg" }}
+{{ if $tp | in (slice "svg" "x-icon") }}
 {{/*
   Section: Special case of SVG.
   Explanation: Do nothing if only the image was given so that this partial can be called via `{{ with partial "img/dim" $img }}` and have the inner part only be executed if the dimensions can be determined.
@@ -49,7 +49,7 @@
 	{{/* No dimensions given: Return empty dictionary. */}}
 {{ else }}
 	{{/* Use case not defined (yet). */}}
-	{{ errorf "img/dim: SVG image given but dimensions also given: %s" . }}
+	{{ errorf "img/dim: SVG or ICO image given but dimensions also given: %s" . }}
 {{ end }}
 
 {{ else }}

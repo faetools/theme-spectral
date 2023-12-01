@@ -39,6 +39,7 @@
 */}}
 
 {{ range $pageBundles.Get "main" }}{{ with index . "bundle" }}
+	<link rel="preload" href="{{ .RelPermalink }}" as="style">
 	<link rel="stylesheet"
 		{{ if $hasPrint }} media="screen"{{ end }}
 		href="{{ .RelPermalink }}"

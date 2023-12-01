@@ -19,8 +19,6 @@ module.exports = {
 			},
 		},
 
-		"postcss-css-variables": {},
-
 		// use the contrast() function anywhere and get contrasting color
 		"postcss-contrast": {},
 
