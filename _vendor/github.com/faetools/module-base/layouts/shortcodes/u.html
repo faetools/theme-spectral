@@ -1,1 +1,14 @@
-<u>{{ .Inner | .Page.RenderString }}</u>{{ "" -}}
+{{- $content := .Inner | .Page.RenderString -}}
+
+{{- /*
+	This is a paragraph if we are at the start of the text and the end of the text string is not something that indicates that the text continues.
+	NOTE: There is probably a much more elegant way to do this.
+	For example, we could add {.underlined} to underlined paragraphs and and this shortcode only for unterlined text withing a paragraph.
+*/ -}}
+{{- $paragraph := eq .Position.ColumnNumber 1 | and (not ($content | plainify | findRE `,$`)) -}}
+
+{{- if $paragraph }}<p>{{ end -}}
+
+<u>{{ $content }}</u>
+
+{{- if $paragraph }}</p>{{ end -}}
