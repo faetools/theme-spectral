@@ -314,7 +314,7 @@
 		<itunes:explicit>{{ $explicit }}</itunes:explicit>
     </item>
     {{ else }}
-		{{ warnf "no audio file found for %q (%q)" .Title .Permalink }}
+		{{ warnf "feed/single.xml: no audio file found for %q (%q)" .Title .Permalink }}
 	{{ end }}
 
 {{ end }}
