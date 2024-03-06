@@ -1,6 +1,6 @@
 module github.com/faetools/theme-spectral/exampleSite
 
-go 1.21.5
+go 1.22.0
 
 replace github.com/faetools/theme-spectral => ../
 

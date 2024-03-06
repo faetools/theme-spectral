@@ -1,1 +1,5 @@
-{{ printf `<%s class="%s">` (.Get 0) (.Get 1) | safeHTML  }}{{ .Inner }}{{ printf `</%s>` (.Get 0) | safeHTML -}}
+{{ printf `<%s class="%s">` (.Get 0) (.Get 1) | safeHTML  }}
+
+{{- .Page.RenderString .Inner -}}
+
+{{- printf `</%s>` (.Get 0) | safeHTML -}}

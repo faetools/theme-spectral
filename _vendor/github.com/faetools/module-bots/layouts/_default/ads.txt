@@ -1,0 +1,8 @@
+{{ printf "# Ads.txt for %s\n" .Site.Title | safeHTML }}
+{{- with .Site.Params.ads -}}
+  {{- range . -}}
+    {{- printf "%s, %s, %s, %s\n" .network .publisherID .relationship .type | safeHTML -}}
+  {{- end -}}
+{{- else -}}
+  {{- printf "# No advertising partners authorized at the moment\n" | safeHTML -}}
+{{- end -}}

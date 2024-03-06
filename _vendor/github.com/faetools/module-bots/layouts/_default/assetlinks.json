@@ -1,0 +1,18 @@
+{{- $s := newScratch -}}
+
+{{- /*
+	relation: Specifies the relationship between the app and the web domain. In this case, it indicates that the app is granted permission to handle all URLs for the specified web domain.
+*/ -}}
+{{- $s.Add "relation" (slice "delegate_permission/common.handle_all_urls") -}}
+
+{{- /*
+	target: Describes the target web domain.
+		namespace: Specifies the namespace for the target, which is "web" in this case.
+		site: Specifies the web domain for which the app has permission to handle URLs.
+*/ -}}
+{{- $s.Add "target" (dict
+	"namespace" "web"
+	"site" site.Home.Permalink
+) -}}
+
+{{- $s.Values | slice | jsonify -}}
