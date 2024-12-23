@@ -1,6 +1,6 @@
 outputFormats:
-  ads:
+  txt:
     mediaType: text/plain
-    baseName: ads
+    baseName: txt
     suffixes:
       - txt

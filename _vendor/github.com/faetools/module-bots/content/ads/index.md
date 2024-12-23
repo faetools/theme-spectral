@@ -5,5 +5,5 @@ sitemap:
   filename: ""
 layout: ads
 outputs:
-  - ads
+  - txt
 ---

@@ -36,8 +36,14 @@
 		{{ errorf "OPENEXCHANGERATES_APP_ID not set" }}
 	{{ end }}
 
-    <!-- get the exchange rates -->
-	{{- $rates := (getJSON (printf "https://openexchangerates.org/api/latest.json?app_id=%s&base=USD&symbols=%s,%s" $appID $base $target)).rates -}}
+	{{/* fetch the latest exchane rates */}}
+	{{- $latestJSON := printf "https://openexchangerates.org/api/latest.json?app_id=%s&base=USD&symbols=%s,%s" $appID $base $target | resources.GetRemote  -}}
+	{{ with $latestJSON.Err }}
+		{{ errorf "fetching exchange rates: %s" . }}
+	{{ end }}
+
+	{{/* get the rates */}}
+	{{ $rates := (transform.Unmarshal $latestJSON).rates }}
 
 	{{/*
 		convert to USD and then to target currency

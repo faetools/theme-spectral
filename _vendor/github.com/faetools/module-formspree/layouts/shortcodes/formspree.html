@@ -12,7 +12,7 @@
 	<input type="hidden" name="page" value="{{ .Page.Permalink }}">
 
 	{{/* Send the language if the site is multilingual. */}}
-	{{ if .Site.IsMultiLingual }}
+	{{ if hugo.IsMultilingual }}
 	<input type="hidden" name="language" value="{{ .Page.Language }}">
 	{{ end }}
 

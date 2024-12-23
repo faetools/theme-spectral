@@ -602,7 +602,7 @@
 	inLanguage: The language code for the WebSite; e.g., en-GB.
 	If the website is available in multiple languages, then output an array of inLanguage values.
 */}}
-{{ if .Site.IsMultiLingual }}
+{{ if hugo.IsMultilingual }}
 	{{ range site.Sites }}
 		{{ $l := replace (.Params.locale | default .Language.Lang) "_" "-" }}
 		{{ $website.Add "inLanguage" (slice $l) }}

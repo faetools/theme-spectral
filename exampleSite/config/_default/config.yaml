@@ -4,7 +4,8 @@ module:
     - path: github.com/faetools/theme-spectral
 languages:
   en:
-    locale: en_US
+    params:
+      locale: en_US
 defaultContentLanguage: en
 build:
   writeStats: true
@@ -23,3 +24,7 @@ taxonomies:
   tag: tags
   category: categories
   series: series
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

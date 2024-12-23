@@ -1,4 +1,4 @@
-{{ if site.IsMultiLingual }}
+{{ if hugo.IsMultilingual }}
 
 (() => {
 	// abbreviate the variable

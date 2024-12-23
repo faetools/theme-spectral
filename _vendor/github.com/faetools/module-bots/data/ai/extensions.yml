@@ -1,0 +1,59 @@
+text:
+  - .txt
+  - .pdf
+  - .doc
+  - .docx
+  - .odt
+  - .rtf
+  - .tex
+  - .wks
+  - .wpd
+  - .wps
+  - .html
+images:
+  - .bmp
+  - .gif
+  - .ico
+  - .jpeg
+  - .jpg
+  - .png
+  - .svg
+  - .tif
+  - .tiff
+  - .webp
+audio:
+  - .aac
+  - .aiff
+  - .amr
+  - .flac
+  - .m4a
+  - .mp3
+  - .oga
+  - .opus
+  - .wav
+  - .wma
+video:
+  - .mp4
+  - .webm
+  - .ogg
+  - .avi
+  - .mov
+  - .wmv
+  - .flv
+  - .mkv
+code:
+  - .py
+  - .js
+  - .java
+  - .c
+  - .cpp
+  - .cs
+  - .h
+  - .css
+  - .php
+  - .swift
+  - .go
+  - .rb
+  - .pl
+  - .sh
+  - .sql

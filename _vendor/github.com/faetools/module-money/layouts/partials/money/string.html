@@ -2,9 +2,9 @@
 {{- $out := "" -}}
 {{- $afterComma := sub .Amount (math.Floor .Amount) -}}
 {{- if eq 0.0 $afterComma -}}
-    {{- $out = lang.NumFmt 0 .Amount -}}
+    {{- $out = lang.FormatNumber 0 .Amount -}}
 {{- else -}}
-    {{- $out = lang.NumFmt 2 .Amount -}}
+    {{- $out = lang.FormatNumber 2 .Amount -}}
 {{- end -}}
 
 {{/* define the symbols */}}

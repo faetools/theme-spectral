@@ -3,7 +3,7 @@
 
 	It will collect all style files with an additional .tpl suffix and execute them as templates with the site as input.
 
-	In `assets/config`, you may put any configuration files that will be prepended to each style file before resources.ToCSS is called, so you can define colors, values etc. there.
+	In `assets/config`, you may put any configuration files that will be prepended to each style file before css.Sass is called, so you can define colors, values etc. there.
 
 	It checks if you have style files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
 
@@ -177,11 +177,11 @@
 		{{ $options := dict
 			"targetPath" (printf "/to-css%s.css" $path)
 			"enableSourceMap" (not hugo.IsProduction) }}
-		{{ $css := $style | resources.ToCSS $options }}
+		{{ $css := $style | css.Sass $options }}
 
 		<!--
 			Check if conversion was successfull.
-			It's not possible to check $css.ResourceType since it does not change even after applying ToCSS when it goes wrong.
+			It's not possible to check $css.ResourceType since it does not change even after applying css.Sass when it goes wrong.
 		-->
 		{{ if eq (path.Ext $css.Key) ".css" }}
 			{{ $converted.Add $key $css }}
@@ -217,7 +217,7 @@
 		{{ end }}
 
 		{{ if not site.Params.skippostcss }}
-			{{ $bundle = $bundle | resources.PostCSS $options }}
+			{{ $bundle = $bundle | css.PostCSS $options }}
 		{{ else }}
 			{{ warnf "skipping PostCSS" }}
 		{{ end }}

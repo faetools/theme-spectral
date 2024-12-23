@@ -7,7 +7,7 @@
 	{{ $tp = .ResourceType }}
 {{ else if or (findRE `^Site\(.*\)$` $str) (eq $tp "*page.siteWrapper") }}
 	{{ $tp = "site" }}
-{{ else if findRE `^Page\(.*\)$` $str }}
+	{{ else if or (findRE `^Page\(.*\)$` $str) (eq $tp "*hugolib.pageState") }}
 	{{ $tp = "page" }}
 {{ end }}
 
