@@ -1,3 +1,12 @@
+{{- /*
+whatsapp/chat-bubble renders a chat bubble linking to a WhatsApp chat with
+Number, the message prefilled with Text, showing the WhatsApp logo and
+ButtonText, "Let me help you" by default. It fails without Number.
+
+Number     string
+Text       string  optional
+ButtonText string  optional
+*/ -}}
 <div class="whatsapp chat-bubble">
 	{{- if not .Number -}}
 		{{- errorf "chat-bubble: Number is required" -}}

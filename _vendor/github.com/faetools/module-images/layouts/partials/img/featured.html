@@ -1,9 +1,15 @@
-<!---
-	This partial returns the featured image of a page.
---->
+{{/*
+img/featured returns the featured image of a page, the first image its
+featuredMedia or featured parameter names, as a map of the original, of
+default, facebook and twitter, each compressed for where it is shown, and of
+alt, its name made readable.
+
+.       page.Page
+returns map[string]any
+*/}}
 
 <!--
-	Collect all featured media.
+Collect all featured media.
 -->
 {{ $media := slice }}
 {{ with .Params.featuredMedia }}
@@ -15,24 +21,26 @@
 
 {{ $imgPath := "" }}
 {{ $imgName := "" }}
-{{ range $media }}{{ if not $imgName }}
-	{{/* Check if it's just the URL or has metadata. */}}
-	{{ $tp := partial "type" . }}
+{{ range $media }}
+	{{- if not $imgName }}
+		{{/* Check if it's just the URL or has metadata. */}}
+		{{ $tp := partial "type" . }}
 
-	{{/* Parse the URL. */}}
-	{{ $url := "" }}
-	{{ if eq $tp "string" }}
-		{{ $url = urls.Parse . }}
-	{{ else }}
-		{{ $url = urls.Parse .URL }}
-	{{ end }}
+		{{/* Parse the URL. */}}
+		{{ $url := "" }}
+		{{ if eq $tp "string" }}
+			{{ $url = urls.Parse . }}
+		{{ else }}
+			{{ $url = urls.Parse .URL }}
+		{{ end }}
 
-	{{ $ext := path.Ext $url.Path }}
-	{{ if in (partial "img/exts") $ext }}
-		{{ $imgPath = . }}
-		{{ $imgName = path.Base $url.Path }}
+		{{ $ext := path.Ext $url.Path }}
+		{{ if in (partial "img/exts") $ext }}
+			{{ $imgPath = . }}
+			{{ $imgName = path.Base $url.Path }}
+		{{ end }}
 	{{ end }}
-{{ end }}{{ end }}
+{{- end }}
 
 {{ $images := newScratch }}
 
@@ -41,11 +49,9 @@
 	{{ $img := partial "img/find-cached" (dict "Page" .Page "ImageName" $imgPath) }}
 
 	{{ with $img }}
-		{{ $images.Set "alt" (
-			$imgName |
-			strings.TrimSuffix (path.Ext $imgName) |
-			humanize
-		)}}
+		{{ $images.Set "alt"
+			($imgName | strings.TrimSuffix (path.Ext $imgName) | humanize)
+		}}
 
 		{{ if eq .MediaType.SubType "svg" }}
 			{{ $images.Set "original" . }}
@@ -61,7 +67,8 @@
 			{{ $df := partial "img/compress-cached" (dict
 				"Image" .
 				"Format" .MediaType.SubType
-			) | resources.Copy (print $.File.Dir $imgName "-df" $ext) }}
+			) | resources.Copy (print $.File.Dir $imgName "-df" $ext)
+			}}
 			{{ $images.Set "default" $df }}
 
 			{{ $fb := partial "img/compress-cached" (dict
@@ -69,7 +76,8 @@
 				"Format" .MediaType.SubType
 				"Width" 1200
 				"Height" 630
-			) | resources.Copy (print $.File.Dir $imgName "-fb" $ext) }}
+			) | resources.Copy (print $.File.Dir $imgName "-fb" $ext)
+			}}
 			{{ $images.Set "facebook" $fb }}
 
 			{{ $tw := partial "img/compress-cached" (dict
@@ -77,15 +85,16 @@
 				"Format" .MediaType.SubType
 				"Width" 1024
 				"Height" 512
-			) | resources.Copy (print $.File.Dir $imgName "-tw" $ext) }}
+			) | resources.Copy (print $.File.Dir $imgName "-tw" $ext)
+			}}
 			{{ $images.Set "twitter" $tw }}
 		{{ end }}
-	{{ else}}
-		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+	{{ else }}
+		{{ if and $.Page.Site.Params.debug.missingThumbnails (not $.Page.Draft) }}
 			{{ errorf "%s is missing a featured image." $.Page }}
 		{{ end }}
 	{{ end }}
-{{ else if and site.Params.debug.missingThumbnails (not $.Page.Draft ) }}
+{{ else if and site.Params.debug.missingThumbnails (not $.Page.Draft) }}
 	{{ warnf "%s is missing a featured image." .Page }}
 {{ end }}
 

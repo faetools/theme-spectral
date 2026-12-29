@@ -1,3 +1,10 @@
+{{- /*
+img/render-with-link renders an image, as img/render does but without
+featherlight, inside a link, as the partial a of module-render-link does. It
+takes the parameters of both.
+
+. map[string]any
+*/ -}}
 {{- $m := . | merge (dict "DisableFeatherlight" true) -}}
 {{- $txt := partial "img/render" $m -}}
 {{- $m = . | merge (dict "Text" $txt) -}}

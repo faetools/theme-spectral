@@ -1,5 +1,14 @@
-{{- $id := .Get 0 | default (.Get "id") | default (.Get "pricing-table-id") -}}
+{{- /*
+stripe/pricing-table renders the Stripe pricing table id with the
+publishable-key, as the stripe/pricing-table partial renders it.
+
+0 id              string
+1 publishable-key string
+*/ -}}
+{{- $id := .Get 0 | default (.Get "id") -}}
 {{- $key := .Get 1 | default (.Get "publishable-key") -}}
 
 {{- partial "stripe/pricing-table" (dict "Page" .Page
-	"ID" $id "Key" $key) -}}
+	"ID" $id "Key" $key
+)
+-}}

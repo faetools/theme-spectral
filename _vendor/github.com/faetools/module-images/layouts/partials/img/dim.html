@@ -1,15 +1,17 @@
 {{/*
-  Purpose: Calculate the ideal dimensions for an image.
+img/dim returns the dimensions to show an image at, given alone or as Image,
+as a map of Width, Height and String, as "300x200". Without Width and Height,
+it shrinks the image to fit MaxWidth, 1500 by default, and MaxHeight, 900 by
+default, and never enlarges it. With both, it takes each unless the image is
+smaller. With one, it works out the other by the image's ratio. For an SVG or
+an ICO it returns an empty map, and fails where Width or Height is given.
 
-  Input Parameters:
-    - Image (required): The image object. Must have the properties Width and Height. May be the only input parameter.
-	- Width (optional): The desired image width. If not set, defaults to the width of the image or maximum possible width.
-	- Height (optional): The desired image height. If not set, defaults to the height of the image or maximum possible height.
-	- MaxWidth (optional): The maximum image width. If not set, defaults to 1500.
-	- MaxHeight (optional): The maximum image height. If not set, defaults to 900.
-
-  Output:
-    Returns the calculated dimensions as a dictionary with keys Width, Height, String (equal to "{Width}x{Height}").
+Image     resource.Resource
+Width     any  optional
+Height    any  optional
+MaxWidth  int  optional
+MaxHeight int  optional
+returns   map[string]any
 */}}
 
 {{/*
@@ -33,67 +35,66 @@
 {{ if not $in.Image }}{{ errorf "img/dim: no image given but arguments: %s" . }}{{ end }}
 
 {{/* Calculate desired width and height */}}
-{{ $width  := $in.Width  | default $in.MaxWidth  | int }}
+{{ $width := $in.Width | default $in.MaxWidth | int }}
 {{ $height := $in.Height | default $in.MaxHeight | int }}
 
 {{ $tp := $in.Image.MediaType.SubType }}
 {{ $out := dict }}
 
-{{ if $tp | in (slice "svg" "x-icon") }}
-{{/*
+{{/* Hugo 0.172 names .ico image/vnd.microsoft.icon; older versions image/x-icon. */}}
+{{ if $tp | in (slice "svg" "x-icon" "vnd.microsoft.icon") }}
+	{{/*
   Section: Special case of SVG.
   Explanation: Do nothing if only the image was given so that this partial can be called via `{{ with partial "img/dim" $img }}` and have the inner part only be executed if the dimensions can be determined.
 */}}
 
-{{ if and (not $in.Width) (not $in.Height) }}
-	{{/* No dimensions given: Return empty dictionary. */}}
+	{{ if and (not $in.Width) (not $in.Height) }}
+		{{/* No dimensions given: Return empty dictionary. */}}
+	{{ else }}
+		{{/* Use case not defined (yet). */}}
+		{{ errorf "img/dim: SVG or ICO image given but dimensions also given: %s" . }}
+	{{ end }}
 {{ else }}
-	{{/* Use case not defined (yet). */}}
-	{{ errorf "img/dim: SVG or ICO image given but dimensions also given: %s" . }}
-{{ end }}
-
-{{ else }}
-
-{{/*
+	{{/*
   Section: Adjust the width and height according to user input.
   Explanation: We go through each case of no dimensions given, one dimension given and both dimensions given.
 */}}
 
-{{ if and (not $in.Width) (not $in.Height) }}
-	{{/*
+	{{ if and (not $in.Width) (not $in.Height) }}
+		{{/*
 		No dimensions given: Get the maximum ratio by which to shrink the image.
 		Do not expand the image.
 	*/}}
-	{{ $ratio := math.Max (math.Min
-		(div $in.Image.Width (float $in.MaxWidth))
-		(div $in.Image.Height (float $in.MaxHeight)))
-		1.0
-	}}
+		{{ $ratio := math.Max (math.Min
+			(div $in.Image.Width (float $in.MaxWidth))
+			(div $in.Image.Height (float $in.MaxHeight))
+		)
+			1.0
+		}}
 
-	{{/* Determine the new dimensions according to the maximum shrink ratio. */}}
-	{{ $width  = div $in.Image.Width  $ratio | math.Round | int }}
-	{{ $height = div $in.Image.Height $ratio | math.Round | int }}
-{{ else if and $in.Width $in.Height }}
-	{{/*
+		{{/* Determine the new dimensions according to the maximum shrink ratio. */}}
+		{{ $width = div $in.Image.Width $ratio | math.Round | int }}
+		{{ $height = div $in.Image.Height $ratio | math.Round | int }}
+	{{ else if and $in.Width $in.Height }}
+		{{/*
 		Both width and height given: Make sure the image is not expanded.
 		We may not respect the image ratio.
 	*/}}
-	{{ $width  = math.Min $in.Image.Width  $in.Width  | int }}
-	{{ $height = math.Min $in.Image.Height $in.Height | int }}
-{{ else if $in.Width }}
-	{{/*
+		{{ $width = math.Min $in.Image.Width $in.Width | int }}
+		{{ $height = math.Min $in.Image.Height $in.Height | int }}
+	{{ else if $in.Width }}
+		{{/*
 		Only width given: Calculate the height according to the width.
 	*/}}
-	{{ $height = div (mul $in.Image.Height $width) $in.Image.Width | math.Round | int }}
-{{ else if .Height }}
-	{{/*
+		{{ $height = div (mul $in.Image.Height $width) $in.Image.Width | math.Round | int }}
+	{{ else if .Height }}
+		{{/*
 		Only height given: Calculate the width according to the height.
 	*/}}
-	{{ $width = div (mul $in.Image.Width $height) $in.Image.Height | math.Round | int }}
-{{ end }}
+		{{ $width = div (mul $in.Image.Width $height) $in.Image.Height | math.Round | int }}
+	{{ end }}
 
-{{ $out = dict "Width" $width "Height" $height "String" (printf "%dx%d" $width $height) }}
-
+	{{ $out = dict "Width" $width "Height" $height "String" (printf "%dx%d" $width $height) }}
 {{ end }}
 
 {{ return $out }}

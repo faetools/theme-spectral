@@ -1,3 +1,9 @@
+{{- /*
+loom embeds the Loom video id, without its owner, share button, title and
+top bar.
+
+0 id string
+*/ -}}
 {{- $id := .Get 0 | default (.Get "id") -}}
 
 <div class="loom">

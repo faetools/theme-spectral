@@ -11,6 +11,8 @@ aliases:
     # - /magento_version
 sitemap:
   filename: ""
+build:
+  list: never
 ---
 
 This is not a wordpress site!

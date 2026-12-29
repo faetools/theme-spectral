@@ -1,3 +1,17 @@
+{{- /*
+a renders a link to href with Inner as its text, as the a partial renders
+it, and title as its title. class adds to its class, target and rel are its
+target and rel, and download makes it a download, under that name unless
+true.
+
+href      string
+title     string         optional
+class     string         optional
+target    string         optional
+rel       string         optional
+download  any            optional
+inner     template.HTML
+*/ -}}
 {{ partial "a" (dict
 	"Page" .Page.Page
 	"Destination" (.Get "href")
@@ -8,4 +22,5 @@
 	"Target" (.Get "target")
 	"Rel" (.Get "rel")
 	"Download" (.Get "download")
-) -}}
+)
+-}}

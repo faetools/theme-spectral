@@ -1,3 +1,10 @@
+{{- /*
+render-image renders an image in Markdown with img/render, given the image's
+page, destination as ImageName, title, text, plain text, whether it is a
+block, its ordinal, and its class, width and height attributes.
+
+. hooks.ImageLinkContext
+*/ -}}
 {{- partial "img/render" (dict
 	"Page" .Page.Page
 	"Title" .Title
@@ -9,4 +16,5 @@
 	"Class" .Attributes.class
 	"Width" .Attributes.width
 	"Height" .Attributes.height
-) -}}
+)
+-}}

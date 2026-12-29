@@ -1,35 +1,47 @@
+{{- /*
+head/links links what relates to a page: its canonical URL, its canonicalURL
+parameter or else its permalink; the next and previous of its siblings, its
+parent's pages by weight, where it has a parent, to prefetch them; its
+alternative output formats; and its translations, itself included.
+
+The next and previous pages are those Hugo's Pages.Next and Pages.Prev find:
+the next is the sibling before the page in that order, of lower weight or,
+by equal weight, newer, and the previous is the sibling after it.
+
+. page.Page
+*/ -}}
 <!--
-	Reference related links.
+Reference related links.
 -->
 
 <!--
-	Provide a canonical URL.
+Provide a canonical URL.
 -->
 <link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
 
 <!--
-	Pagination
-	Note that Google doesn't support these tags anymore but it's still useful to have them.
-	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
+Pagination
+Note that Google doesn't support these tags anymore but it's still useful to have them.
+Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 -->
 
 <!--
-	Pagination
-	Note that Google doesn't support these tags anymore but it's still useful to have them.
-	Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
+Pagination
+Note that Google doesn't support these tags anymore but it's still useful to have them.
+Documentation: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel
 
-	Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
+Browsers will prefetch content when the prefetch <link> tag directs it to, giving the developer control over what resources should be prefetched.
 -->
-{{ $pages := .Pages.ByWeight }}
+{{ $siblings := and .Parent .Parent.Pages.ByWeight }}
 
-{{ with $pages.Next . }}
+{{ with and $siblings ($siblings.Next .) }}
 	<link rel="prefetch" href="{{ .Permalink }}" />
 	<link rel="next" href="{{ .Permalink }}" />
 {{ end }}
 
-{{ with $pages.Prev . }}
+{{ with and $siblings ($siblings.Prev .) }}
 	<link rel="prefetch" href="{{ .Permalink }}" />
-	<link rel="prev" href="{{ .Prev.URL }}" />
+	<link rel="prev" href="{{ .Permalink }}" />
 {{ end }}
 
 {{- /*
@@ -44,16 +56,16 @@
 {{- end -}}
 
 <!--
-	Reference translations.
-	We include the page itself.
+Reference translations.
+We include the page itself.
 -->
 {{- range .AllTranslations -}}
 	<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" title="{{ .Title }}">
 {{ end -}}
 
 <!--
-	Reference the index.
-	TODO index - check if present and if so, link
+Reference the index.
+TODO index - check if present and if so, link
 -->
 {{/*  {{ if not .IsHome }}
 	<link rel="alternate" type="application/rss+xml" href="{{ "/index.xml" | urlize | absURL }}" title="{{ .Site.Title }}"/>

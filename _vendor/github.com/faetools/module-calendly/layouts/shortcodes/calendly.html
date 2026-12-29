@@ -1,6 +1,12 @@
+{{- /*
+calendly embeds Calendly's inline widget for the scheduling page at url,
+loading Calendly's widget script. It fails without url.
+
+0 url string
+*/ -}}
 {{ $url := .Get "url" | default (.Get 0) }}
 {{ if not $url }}
-  {{ errorf "calendly shortcode on %s requires a url" .Page }}
+	{{ errorf "calendly shortcode on %s requires a url" .Page }}
 {{ end }}
 
 <!-- Calendly inline widget begin -->

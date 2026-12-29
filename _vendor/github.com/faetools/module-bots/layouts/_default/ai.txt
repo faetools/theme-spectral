@@ -6,34 +6,34 @@
 {{- $blockExts := slice -}}
 {{- $allowRoot := false -}}
 
-{{- range $tp, $exts := site.Data.ai.extensions -}}
-  {{- /* Allow text and code by default. */ -}}
-  {{- $ok := $tp | in (slice "text" "code") -}}
-  {{- $ok = $ok | or ($tp | in $allow) -}}
-  {{- $ok = $ok | and (not ($tp | in $block)) -}}
+{{- range $tp, $exts := hugo.Data.ai.extensions -}}
+	{{- /* Allow text and code by default. */ -}}
+	{{- $ok := $tp | in (slice "text" "code") -}}
+	{{- $ok = $ok | or ($tp | in $allow) -}}
+	{{- $ok = $ok | and (not ($tp | in $block)) -}}
 
-  {{- if and (eq $tp "text") $ok -}}
-    {{- $allowRoot = true -}}
-  {{- end -}}
+	{{- if and (eq $tp "text") $ok -}}
+		{{- $allowRoot = true -}}
+	{{- end -}}
 
-  {{- if $ok -}}
-    {{- $allowExts = $allowExts | append $exts -}}
-  {{- else -}}
-    {{- $blockExts = $blockExts | append $exts -}}
-  {{- end -}}
+	{{- if $ok -}}
+		{{- $allowExts = $allowExts | append $exts -}}
+	{{- else -}}
+		{{- $blockExts = $blockExts | append $exts -}}
+	{{- end -}}
 {{- end -}}
 
 {{- "" }}
 User-Agent: *
 {{ range $blockExts -}}
-Disallow: *{{ . }}
+	Disallow: *{{ . }}
 {{ end -}}
 {{- range $allowExts -}}
-Allow: *{{ . }}
+	Allow: *{{ . }}
 {{ end -}}
 
 {{- if $allowRoot -}}
-Allow: /
+	Allow: /
 {{ else -}}
-Disallow: /
+	Disallow: /
 {{ end }}

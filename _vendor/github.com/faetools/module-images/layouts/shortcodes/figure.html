@@ -1,12 +1,35 @@
+{{- /*
+figure renders the image src, as img/render finds it on the page and renders
+it, in a figure with id and class, linked to link, with target and rel,
+where given. Its caption holds title, as a heading, then caption, as
+Markdown, linked to captionlink, then attr, the attribution, and license,
+the licence, in brackets after it, each as Markdown and linked to attrlink
+and licenselink. Its alt text is alt, else caption as plain text, else
+title.
+
+src          string
+id           string  optional
+class        string  optional
+alt          string  optional
+title        string  optional
+caption      string  optional
+captionlink  string  optional
+attr         string  optional
+attrlink     string  optional
+license      string  optional
+licenselink  string  optional
+link         string  optional
+target       string  optional
+rel          string  optional
+width        int     optional
+height       int     optional
+isBlock      bool    optional
+*/ -}}
 <!-- based on the official shortcode but with smart image finding (https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/shortcodes/figure.html)
 -->
 <figure
-	{{- with .Get "id" }} id="{{ . }}"{{ end -}}
-	{{- with .Get "class" }} class="{{ . }}"{{ end -}}
-	>
-	{{- $alt := .Get "alt" |
-		default (.Get "caption" | markdownify | plainify) |
-		default (.Get "title") -}}
+	{{- with .Get "id" }} id="{{ . }}"{{ end -}}{{- with .Get "class" }} class="{{ . }}"{{ end -}}>
+	{{- $alt := .Get "alt" | default (.Get "caption" | markdownify | plainify) | default (.Get "title") -}}
 
 	{{/*
 		Render the image HTML.
@@ -23,7 +46,8 @@
 		"Ordinal" -1
 		"Width" (.Get "width")
 		"Height" (.Get "height")
-	) -}}
+	)
+	-}}
 
 	{{- with .Get "link" -}}
 		{{/* Link the image */}}
@@ -34,15 +58,15 @@
 			"PlainText" (plainify $imgHTML)
 			"Target" ($.Get "target")
 			"Rel" ($.Get "rel")
-		) -}}
+		)
+		-}}
 	{{- else -}}
 		{{- $imgHTML -}}
 	{{- end -}}
 
-    {{- if or (.Get "title") (.Get "caption") (.Get "attr") -}}
-        <figcaption
-			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}
-			>
+	{{- if or (.Get "title") (.Get "caption") (.Get "attr") (.Get "license") -}}
+		<figcaption
+			{{- with .Get "id" -}} id="caption-{{ . }}"{{ end -}}>
 			{{- $caption := "" -}}
 
 			{{/* Start with the title in markdown format */}}
@@ -63,13 +87,7 @@
 				Render the caption as markdown,
 				remove superflous newlines since they don't work well with partial "a".
 			*/}}
-			{{- $caption = $caption |
-				replaceRE `<br>\s*` "\n" |
-				markdownify |
-				replaceRE `<br>\s*` `<br>`|
-				replaceRE ">\n<" "><"|
-				replaceRE "\n$" "" |
-				safeHTML -}}
+			{{- $caption = $caption | replaceRE `<br>\s*` "\n" | markdownify | replaceRE `<br>\s*` `<br>` | replaceRE ">\n<" "><" | replaceRE "\n$" "" | safeHTML -}}
 			{{- $multilineCaption := hasPrefix $caption "<" -}}
 
 			{{- if not $multilineCaption -}}
@@ -85,43 +103,42 @@
 						"Destination" $captionLink
 						"Text" .
 						"PlainText" (plainify .)
-					) -}}
+					)
+					-}}
 				{{- else -}}
 					{{- . -}}
 				{{- end -}}
 			{{- end -}}
 
-			{{/* Add any atribution */}}
-			{{- with (.Get "attr" | markdownify | safeHTML) -}}
-				{{/*
-					If caption spans multiple lines, the attribution is in its own paragraph.
-					Otherwise, it is appended to the caption paragraph.
-				*/}}
-				{{- if $multilineCaption -}}
-					<p>
+			{{/* The attribution, then the licence in brackets, each linked where it has a link */}}
+			{{- $attr := .Get "attr" | markdownify | safeHTML -}}
+			{{- with .Get "attrlink" -}}
+				{{- with $attr -}}
+					{{- $attr = partial "a" (dict "Page" $.Page.Page "Destination" ($.Get "attrlink") "Text" . "PlainText" (plainify .)) -}}
 				{{- end -}}
-
-				{{- $link := $.Get "attrlink" -}}
-				{{- if $link -}}
-					{{/* Add attribution with link  */}}
-					{{- partial "a" (dict
-						"Page" $.Page.Page
-						"Destination" $link
-						"Text" .
-						"PlainText" (plainify .)
-					) -}}
+			{{- end -}}
+			{{- $license := .Get "license" | markdownify | safeHTML -}}
+			{{- with .Get "licenselink" -}}
+				{{- with $license -}}
+					{{- $license = partial "a" (dict "Page" $.Page.Page "Destination" ($.Get "licenselink") "Text" . "PlainText" (plainify .)) -}}
+				{{- end -}}
+			{{- end -}}
+			{{- $credit := or $attr $license -}}
+			{{- if and $attr $license -}}
+				{{- $credit = printf "%s (%s)" $attr $license | safeHTML -}}
+			{{- end -}}
+			{{- with $credit -}}
+				{{- if $multilineCaption -}}
+					<p class="attribution">{{ . }}</p>
 				{{- else -}}
-					{{- . -}}
-				{{- end -}}
-
-				{{- if $multilineCaption -}}
-					</p>
+					{{- with $caption }}{{ " " }}{{ end -}}
+					<span class="attribution">{{ . }}</span>
 				{{- end -}}
 			{{- end -}}
 
 			{{- if not $multilineCaption -}}
-				</p>
+			</p>
 			{{- end -}}
-        </figcaption>
-    {{- end -}}
+		</figcaption>
+	{{- end -}}
 </figure>{{ "" -}}

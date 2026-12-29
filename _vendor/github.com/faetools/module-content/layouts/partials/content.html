@@ -1,3 +1,10 @@
+{{- /*
+content returns the content of a page with its non-breaking spaces made
+normal spaces.
+
+.       page.Page
+returns template.HTML
+*/ -}}
 {{ $c := .Content }}
 
 {{/* Replace non-breaking spaces with normal space. */}}

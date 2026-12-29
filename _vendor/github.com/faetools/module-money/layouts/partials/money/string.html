@@ -1,10 +1,19 @@
-{{/* convert amount to string */}}
+{{- /*
+money/string returns Amount in Currency as text: the amount in the number
+format of the current language, with two decimals unless it is whole, and
+the currency's symbol after it and a space or, for USD, right before it.
+It fails for a currency it has no symbol for.
+
+Amount   float64
+Currency string
+returns  string
+*/ -}}
 {{- $out := "" -}}
 {{- $afterComma := sub .Amount (math.Floor .Amount) -}}
 {{- if eq 0.0 $afterComma -}}
-    {{- $out = lang.FormatNumber 0 .Amount -}}
+	{{- $out = lang.FormatNumber 0 .Amount -}}
 {{- else -}}
-    {{- $out = lang.FormatNumber 2 .Amount -}}
+	{{- $out = lang.FormatNumber 2 .Amount -}}
 {{- end -}}
 
 {{/* define the symbols */}}

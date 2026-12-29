@@ -1,3 +1,14 @@
+{{- /*
+spotify/track embeds Spotify's player for the track id, in theme 0, the
+default, or 1, and of size compact, the default, 152 pixels high, or normal,
+352 pixels high, unless height gives its height. It fails without id or for
+another size.
+
+0 id     string
+1 theme  int     optional
+2 size   string  optional
+height   int     optional
+*/ -}}
 {{ $id := .Get 0 | default (.Get "id") }}
 {{ $theme := .Get 1 | default (.Get "theme") | default 0 }}
 {{ $size := .Get 2 | default (.Get "size") | default "compact" }}

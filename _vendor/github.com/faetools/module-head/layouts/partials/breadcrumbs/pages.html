@@ -1,4 +1,10 @@
-{{/* The last element is this page. */}}
+{{/*
+breadcrumbs/pages returns the pages of a page's breadcrumbs, from the home
+page down through each of its ancestors. The last element is this page.
+
+.       page.Page
+returns page.Pages
+*/}}
 {{ $out := slice . }}
 
 {{ if not .IsHome }}

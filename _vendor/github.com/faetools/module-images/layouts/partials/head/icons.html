@@ -1,5 +1,7 @@
 {{- /*
-	This partial links to all available icons.
+head/icons links the icons of the site: its logo, as it is where it is an
+SVG, else in each size browsers and devices ask for, and favicon.ico where
+the site has one.
 */ -}}
 
 {{ with partialCached "img/icons" site site }}
@@ -12,21 +14,20 @@
 		{{/* NOTE: For some reason, it's not always published even though we call .RelPermalink. */}}
 		{{ .Publish }}
 
-		{{ if eq .MediaType.SubType "x-icon" }}
-		<link rel="shortcut icon" href="{{ .RelPermalink }}">
+		{{ if in (slice "x-icon" "vnd.microsoft.icon") .MediaType.SubType }}
+			<link rel="shortcut icon" href="{{ .RelPermalink }}">
 		{{- else }}
+			<link
+				rel="icon" type="{{ print .MediaType }}"
+				href="{{ .RelPermalink }}"
+				{{- with $dim }} sizes="{{ . }}"{{ end }}/>
+			<link
+				rel="apple-touch-icon" href="{{ .RelPermalink }}"
+				{{- with $dim }} sizes="{{ . }}"{{ end }}/>
 
-		<link
-			rel="icon" type="{{ print .MediaType }}"
-			href="{{ .RelPermalink }}"
-			{{- with $dim }} sizes="{{ . }}"{{ end }}/>
-		<link
-			rel="apple-touch-icon" href="{{ .RelPermalink }}"
-			{{- with $dim }} sizes="{{ . }}"{{ end }}/>
-
-		{{ if eq $dim "270x270" }}
-			<meta name="msapplication-TileImage" content="{{ .RelPermalink }}">
-		{{ end }}
+			{{ if eq $dim "270x270" }}
+				<meta name="msapplication-TileImage" content="{{ .RelPermalink }}">
+			{{ end }}
 		{{- end -}}
 	{{ end }}
 {{ end }}

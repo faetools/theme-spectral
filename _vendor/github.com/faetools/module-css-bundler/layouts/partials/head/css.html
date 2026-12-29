@@ -1,3 +1,14 @@
+{{- /*
+head/css links the style bundles css-bundles builds that a page needs, those
+of each medium followed by those of the shortcodes the page uses: main,
+preloaded and, where there is a print bundle, for screens only; dark, for a
+dark color scheme; tablet and desktop, from the widths of the site's
+Style.MinTablet and Style.MinDesktop parameters, 600px and 900px by default;
+print; and noscript, for all media, in a noscript element, so only where
+scripts are off.
+
+. page.Page
+*/ -}}
 {{ $bundles := partialCached "css-bundles" . .Lang }}
 
 <!-- Find out if we have a print stylesheet. -->
@@ -14,9 +25,11 @@
 
 {{/* Collect shortcodes we have stylesheets for */}}
 {{ $shortcodes := slice }}
-{{ range $bundles }}{{ with index . "sc" }}
-	{{ $shortcodes = $shortcodes | append . }}
-{{ end }}{{ end }}
+{{ range $bundles }}
+	{{- with index . "sc" }}
+		{{ $shortcodes = $shortcodes | append . }}
+	{{ end }}
+{{- end }}
 
 {{/* Collect bundles for this page */}}
 {{ $pageBundles := newScratch }}
@@ -26,11 +39,13 @@
 		{{ $pageBundles.Add $medium (slice .) }}
 	{{ end }}
 
-	{{ range $shortcodes }}{{ if $.HasShortcode . }}
-		{{ with index $bundles (printf "%s-%s" $medium .) }}
-			{{ $pageBundles.Add $medium (slice .) }}
+	{{ range $shortcodes }}
+		{{- if $.HasShortcode . }}
+			{{ with index $bundles (printf "%s-%s" $medium .) }}
+				{{ $pageBundles.Add $medium (slice .) }}
+			{{ end }}
 		{{ end }}
-	{{ end }}{{ end }}
+	{{- end }}
 {{ end }}
 
 {{/*
@@ -38,79 +53,91 @@
 	We must load them in order: main, table, desktop, shortcode, print.
 */}}
 
-{{ range $pageBundles.Get "main" }}{{ with index . "bundle" }}
-	<link rel="preload" href="{{ .RelPermalink }}" as="style"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-	<link rel="stylesheet"
-		{{ if $hasPrint }} media="screen"{{ end }}
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-{{ end }}{{ end }}
-
-{{ range $pageBundles.Get "dark" }}{{ with index . "bundle" }}
-	<link rel="stylesheet"
-		media="screen and (prefers-color-scheme:dark)"
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-{{ end }}{{ end }}
-
-{{ range $pageBundles.Get "tablet" }}{{ with index . "bundle" }}
-	{{ $min := $.Site.Params.Style.MinTablet | default "600px" }}
-	<link rel="stylesheet"
-		media="screen and (min-width: {{ $min }})"
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-{{ end }}{{ end }}
-
-{{ range $pageBundles.Get "desktop" }}{{ with index . "bundle" }}
-	{{ $min := $.Site.Params.Style.MinDesktop | default "900px" }}
-	<link rel="stylesheet"
-		media="screen and (min-width: {{ $min }})"
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-{{ end }}{{ end }}
-
-{{ range $pageBundles.Get "print" }}{{ with index . "bundle" }}
-	<link rel="stylesheet"
-		media="print"
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-{{ end }}{{ end }}
-
-{{ range $pageBundles.Get "noscript" }}{{ with index . "bundle" }}
-	<noscript>
+{{ range $pageBundles.Get "main" }}
+	{{- with index . "bundle" }}
+		<link rel="preload" href="{{ .RelPermalink }}" as="style"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
 		<link rel="stylesheet"
-		media="print"
-		href="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
-	</noscript>
-{{ end }}{{ end }}
+			{{ if $hasPrint }} media="screen"{{ end }}
+			href="{{ .RelPermalink }}"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+	{{ end }}
+{{- end }}
+
+{{ range $pageBundles.Get "dark" }}
+	{{- with index . "bundle" }}
+		<link rel="stylesheet"
+			media="screen and (prefers-color-scheme:dark)"
+			href="{{ .RelPermalink }}"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+	{{ end }}
+{{- end }}
+
+{{ range $pageBundles.Get "tablet" }}
+	{{- with index . "bundle" }}
+		{{ $min := $.Site.Params.Style.MinTablet | default "600px" }}
+		<link rel="stylesheet"
+			media="screen and (min-width: {{ $min }})"
+			href="{{ .RelPermalink }}"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+	{{ end }}
+{{- end }}
+
+{{ range $pageBundles.Get "desktop" }}
+	{{- with index . "bundle" }}
+		{{ $min := $.Site.Params.Style.MinDesktop | default "900px" }}
+		<link rel="stylesheet"
+			media="screen and (min-width: {{ $min }})"
+			href="{{ .RelPermalink }}"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+	{{ end }}
+{{- end }}
+
+{{ range $pageBundles.Get "print" }}
+	{{- with index . "bundle" }}
+		<link rel="stylesheet"
+			media="print"
+			href="{{ .RelPermalink }}"
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+	{{ end }}
+{{- end }}
+
+{{ range $pageBundles.Get "noscript" }}
+	{{- with index . "bundle" }}
+		<noscript>
+			<link rel="stylesheet"
+				href="{{ .RelPermalink }}"
+				{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}>
+		</noscript>
+	{{ end }}
+{{- end }}
 
 {{/*
 	Analyse the urls contained in the bundles.
 */}}
-{{ range $pageBundles.Values }}{{ range . }}
-	{{ range index . "urls" }}
-		{{ $url := index . "url" }}
+{{ range $pageBundles.Values }}
+	{{- range . }}
+		{{ range index . "urls" }}
+			{{ $url := index . "url" }}
 
-		{{/*
+			{{/*
 			We used to preload fonts.
 			However, we would get the following warning even with cache disabled:
 			"The resource <URL> was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
 
 			That's fair, since it's unlikely the user will download all fonts, especially when their browser caches these resources.
 		*/}}
-		{{ $isImage := not (hasPrefix $url "/fonts/") }}
+			{{ $isImage := not (hasPrefix $url "/fonts/") }}
 
-		{{/* Preload images defined in CSS */}}
-		{{ if $isImage }}
-			{{/*
+			{{/* Preload images defined in CSS */}}
+			{{ if $isImage }}
+				{{/*
 				We used to preload images to avoid chaining critical requests.
 				https://web.dev/codelab-preload-web-fonts/#preloading-web-fonts
 
 				NOTE: However, this is now also disabled because it results in warnings in the console that some of them are not used.
 			*/}}
-			{{/*  {{ $type := index . "type" }}
+				{{/*  {{ $type := index . "type" }}
 
 			<link
 				rel="preload"
@@ -118,6 +145,7 @@
 				as="{{ $type.MainType }}"
 				{{ $type | printf "type=%q" | safeHTMLAttr }}
 				crossorigin>  */}}
+			{{ end }}
 		{{ end }}
 	{{ end }}
-{{ end }}{{ end }}
+{{- end }}

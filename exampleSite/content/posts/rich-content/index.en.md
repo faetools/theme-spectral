@@ -27,14 +27,6 @@ Callout:
 
 ---
 
-## Twitter Simple Shortcode
-
-{{< twitter user=DesignReviewed id=1085870671291310081 >}}
-
-<br>
-
----
-
 ## Vimeo Simple Shortcode
 
 {{< vimeo_simple 48912912 >}}

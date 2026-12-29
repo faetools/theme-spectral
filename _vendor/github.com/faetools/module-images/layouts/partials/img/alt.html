@@ -1,14 +1,13 @@
 {{/*
-  Purpose: Returns the alt text for an image.
+img/alt returns the alt text of an image, given alone or as Image: Alt, else
+Text, else the image's alt parameter, else ImageName or the image's name,
+without its extension and made readable.
 
-  Input Parameters:
-	- Alt (optional): The alt text to use.
-	- Text (optional): The text to use as alt text if Alt is not set.
-	- Image (optional): The image object.
-	- ImageName (optional): The name of the image.
-
-  Output:
-    Returns the alt text as a string.
+Alt       string             optional
+Text      any                optional
+Image     resource.Resource  optional
+ImageName string             optional
+returns   string
 */}}
 
 {{/* Input defaults */}}
@@ -24,7 +23,6 @@
 	{{ errorf "img/alt: input '%s' of type %q not supported" . $inputType }}
 {{ end }}
 
-{{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt |
-	default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}
+{{ $alt := $in.Alt | default $in.Text | default $in.Image.Params.alt | default ($in.ImageName | default $in.Image.Name | replaceRE `\.[^\.]+$` "" | humanize) }}
 
 {{ return $alt }}

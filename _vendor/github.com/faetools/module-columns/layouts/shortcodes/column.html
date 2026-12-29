@@ -1,1 +1,7 @@
+{{- /*
+column renders Inner, as nested-inner renders it on the page, in a div: one
+column of the columns call around it.
+
+inner template.HTML
+*/ -}}
 <div>{{ partial "nested-inner" (dict "Inner" .Inner "Page" .Page) }}</div>

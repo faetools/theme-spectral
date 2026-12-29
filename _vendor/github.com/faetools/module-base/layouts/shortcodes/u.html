@@ -1,3 +1,9 @@
+{{- /*
+u renders Inner as inline Markdown on the page, underlined, and in a
+paragraph where the call starts its line and Inner does not end in a comma.
+
+inner template.HTML
+*/ -}}
 {{- $content := .Inner | .Page.RenderString -}}
 
 {{- /*

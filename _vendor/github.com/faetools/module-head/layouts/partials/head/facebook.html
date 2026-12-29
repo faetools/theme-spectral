@@ -1,13 +1,18 @@
+{{- /*
+head/facebook is the place for the tags Facebook reads besides the Open
+Graph tags of head/open-graph. It has none, since fb:app_id, which it once
+rendered, does nothing, so it renders only HTML comments that say so.
+*/ -}}
 <!--
-	Facebook uses the open graph protocal.
-	Additional tags are included in this partial.
+Facebook uses the open graph protocal.
+Additional tags are included in this partial.
 -->
 
 <!--
-	NOTE: We used to have the fb:app_id meta tag here.
-	However, according to Yoast documentation:
-	"The fb:app_id meta tag is not required. In fact, it doesn’t do anything, and hasn’t for years."
-	https://yoast.com/help/fb-app-id-warnings/
+NOTE: We used to have the fb:app_id meta tag here.
+However, according to Yoast documentation:
+"The fb:app_id meta tag is not required. In fact, it doesn’t do anything, and hasn’t for years."
+https://yoast.com/help/fb-app-id-warnings/
 -->
 {{/*  {{- with .Site.Params.seo.fbAppID -}}
 	<meta property="fb:app_id" content="{{ . }}" />

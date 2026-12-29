@@ -1,12 +1,11 @@
 {{/*
-  Purpose: Returns the website logos.
+img/logos returns, in a list, the first logo the logo parameter of a site
+names, the site given alone or as Site, the current one by default. It
+compresses the logo, unless SkipCompression.
 
-  Input Parameters:
-	- Site (optional): The site object. If not set, we call the `site` function.
-	- SkipCompression (optional): If set to true, the images will not be compressed.
-
-  Output:
-    Returns all logos defined in the site parameters as uncompressed images.
+Site            page.Site  optional
+SkipCompression bool       optional
+returns         []resource.Resource
 */}}
 
 {{/* Input defaults */}}

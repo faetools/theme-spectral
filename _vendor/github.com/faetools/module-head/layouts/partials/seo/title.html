@@ -1,11 +1,22 @@
+{{- /*
+seo/title returns the title of a page for search engines: its seotitle
+parameter, else its link title, else its title, on one line, followed by
+its subtitle parameter after a colon, then by the site's titleSeparator
+parameter, "|" by default, and the site's title, each where the title stays
+within 70 characters. For the home page, it is its seotitle parameter, else
+the site's title.
+
+.       page.Page
+returns string
+*/ -}}
 <!--
-    This partial generates a title for the page that is good for SEO.
+This partial generates a title for the page that is good for SEO.
 -->
 
 <!--
-    We may want to define the seo title explicitly.
-    If not, we'll fall back to the link title and after that the actual title.
-    Accidental extra spaces are ignored.
+We may want to define the seo title explicitly.
+If not, we'll fall back to the link title and after that the actual title.
+Accidental extra spaces are ignored.
 -->
 {{ $title := .Params.seotitle | default .LinkTitle | default .Title | replaceRE "<br>" " " | replaceRE "\\s+" " " | replaceRE "\\A\\s+|\\s+\\z" "" }}
 
@@ -14,17 +25,17 @@
 
 {{ $tooLong := sub (len $title) $maxTitleLen }}
 {{ if gt $tooLong 0 }}
-    {{/*  {{ warnf "Title %q is %d characters too long" $title $tooLong }}  */}}
+	{{/*  {{ warnf "Title %q is %d characters too long" $title $tooLong }}  */}}
 {{ end }}
 
 {{ with .Params.subtitle }}
-    <!-- We may want to add the subtitle. -->
-    {{ $expanded := printf "%s: %s" $title . }}
+	<!-- We may want to add the subtitle. -->
+	{{ $expanded := printf "%s: %s" $title . }}
 
-    <!-- Only expand the title if it's not too long. -->
-    {{ if le (len $expanded) $maxTitleLen }}
-        {{ $title = $expanded }}
-    {{ end }}
+	<!-- Only expand the title if it's not too long. -->
+	{{ if le (len $expanded) $maxTitleLen }}
+		{{ $title = $expanded }}
+	{{ end }}
 {{ end }}
 
 <!-- We may want to add the website title. -->
@@ -34,7 +45,7 @@
 
 <!-- Only expand the title if it's not too long. -->
 {{ if le (len $expanded) $maxTitleLen }}
-    {{ $title = $expanded }}
+	{{ $title = $expanded }}
 {{ end }}
 
 {{- /* Use the site title instead of the title of the page if this is home */ -}}

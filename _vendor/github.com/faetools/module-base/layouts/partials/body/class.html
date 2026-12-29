@@ -1,4 +1,11 @@
-{{/* We are returning the page kind so that we can target pages with CSS based on kind. */}}
+{{/*
+body/class returns the classes of the body tag of a page: its kind, so that
+CSS can target pages by kind, or not-found for the 404 page, as CSS cannot
+target the class 404. Themes and sites override it to add classes.
+
+.       page.Page
+returns []string
+*/}}
 
 {{/* We cannot target css class "404", so use "not-found" instead. */}}
 {{ $kind := .Kind | cond (eq .Kind "404") "not-found" }}

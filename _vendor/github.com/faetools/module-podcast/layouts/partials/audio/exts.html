@@ -1,1 +1,8 @@
+{{- /*
+audio/exts returns the extensions of the audio files audio/featured takes
+from a page given alone, and the podcast feed by default, where its page sets
+no mediaTypes.
+
+returns []string
+*/ -}}
 {{ return (slice ".mp3" ".wav" ".ogg" ".m4a") }}

@@ -1,41 +1,62 @@
-{{ $alt := .Alt }}
+{{- /*
+img/giphy returns the GIF the GIPHY ID names, as webp: ID.webp, as img/find
+finds it on Page, else the one GIPHY serves, and fails where it cannot get
+that. Where the GIF has a slug, Slug, else its slug in the site's giphy
+data, else the last part of its url there less the ID, it returns a copy of
+it published as that slug with .webp, at the root of the site. It takes Alt,
+which the giphy shortcode passes, but ignores it: what it returns has no
+place for alt text.
+
+ID      string
+Page    page.Page
+Alt     string     optional
+Slug    string     optional
+returns resource.Resource
+*/ -}}
 {{ $slug := .Slug }}
 
-{{ with site.Data.giphy -}}{{ with index . $.ID -}}{{ with .data }}
-	{{ with .title }}
-		{{- if not $alt }}{{ $alt = . }}{{ end -}}
-	{{- end -}}
+{{ with hugo.Data.giphy -}}
+	{{ with index . $.ID -}}
+		{{ with .data }}
+			{{ with .slug }}
+				{{- if not $slug }}{{ $slug = . }}{{ end -}}
+			{{- end -}}
 
-	{{ with .slug }}
-		{{- if not $slug }}{{ $slug = . }}{{ end -}}
-	{{- end -}}
-
-	{{ with .url }}
-		{{- if not $slug }}{{ $slug = .
-			| replaceRE "^.*/([^/]+)$" "$1"
-			| strings.TrimSuffix $.ID
-			| strings.TrimSuffix "-"
-		}}{{ end -}}
-	{{- end -}}
-{{- end }}{{ end }}{{ end }}
+			{{ with .url }}
+				{{- if not $slug }}{{ $slug = . | replaceRE "^.*/([^/]+)$" "$1" | strings.TrimSuffix $.ID | strings.TrimSuffix "-" }}
+				{{- end -}}
+			{{- end -}}
+		{{- end }}
+	{{- end }}
+{{- end }}
 
 {{/* get image if it was downloaded  */}}
 {{- $img := partial "img/find-cached" (dict
 	"ImageName" (print $.ID ".webp")
 	"Page" $.Page
-	"IgnoreErrors" true) -}}
+	"IgnoreErrors" true
+)
+-}}
 
 {{ if not $img }}
 	{{ $link := printf "https://i.giphy.com/media/%s/giphy.webp" $.ID }}
-	{{ $img = resources.GetRemote $link }}
-	{{ with $img.Err }}
-		{{ errorf "getting %s: %v" $link . }}
+	{{ with try (resources.GetRemote $link) }}
+		{{ with .Err }}
+			{{ errorf "getting %s: %v" $link . }}
+		{{ else }}
+			{{ $img = .Value }}
+		{{ end }}
 	{{ end }}
 {{ end }}
 
-{{ with $slug }}
-	{{/* NOTE: Does not work for some reason at the moment. */}}
-	{{/*  {{ $img = $img | resources.Copy (print . (path.Ext $img.Key)) }}  */}}
+{{ if and $img $slug }}
+	{{ $img = $img | resources.Copy (print $slug ".webp") }}
+
+	{{/*
+	Hugo publishes a page's resources with the page, but not a copy of one,
+	so publish it here.
+	*/}}
+	{{ $img.Publish }}
 {{ end }}
 
 {{ return $img }}

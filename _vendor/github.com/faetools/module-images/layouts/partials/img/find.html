@@ -1,13 +1,13 @@
 {{/*
-  Purpose: Find an image by image name and return the image object.
+img/find returns the image ImageName names: a resource of Page, of the site's
+assets where Page is the home page, or of one of Page's translations, or,
+where ImageName is a URL, the image there. Where there is none, it returns
+nil and warns, unless IgnoreErrors.
 
-  Input Parameters:
-    - Page (required): The current page context.
-    - ImageName (required): The name of the image to find.
-	- IgnoreErrors (optional): If not set to true, will give a warning if the image was not found.
-
-  Output:
-    Returns an image object representing the found image.
+Page         page.Page
+ImageName    string
+IgnoreErrors bool       optional
+returns      resource.Resource
 */}}
 
 {{/* Required Parameters Check */}}
@@ -23,14 +23,18 @@
 {{- $img := .Page.Resources.GetMatch .ImageName -}}
 
 {{/* Try assets if the home page was given. */}}
-{{ if .Page.IsHome }}{{ if not $img }}
-	{{ $img = resources.GetMatch .ImageName }}
-{{ end }}{{ end }}
+{{ if .Page.IsHome }}
+	{{- if not $img }}
+		{{ $img = resources.GetMatch .ImageName }}
+	{{ end }}
+{{- end }}
 
 {{/* Try translations if not found. */}}
-{{ range .Page.Translations }}{{ if not $img }}
-	{{ $img = .Resources.GetMatch $.ImageName }}
-{{ end }}{{ end }}
+{{ range .Page.Translations }}
+	{{- if not $img }}
+		{{ $img = .Resources.GetMatch $.ImageName }}
+	{{ end }}
+{{- end }}
 
 {{/*
   Section: Check if the image is remote.
@@ -38,15 +42,17 @@
 */}}
 
 {{/* Get the image from remote if it is a URL. */}}
-{{ if not $img }}{{ if (urls.Parse .ImageName).Scheme }}
-	{{ with resources.GetRemote .ImageName }}
-		{{ with .Err }}
-    		{{ errorf "img/find: fetching %q on %s: %v" $.ImageName $.Page . }}
-  		{{ else }}
-    		{{ $img = . }}
-  		{{ end }}
+{{ if not $img }}
+	{{- if (urls.Parse .ImageName).Scheme }}
+		{{ with try (resources.GetRemote .ImageName) }}
+			{{ with .Err }}
+				{{ errorf "img/find: fetching %q on %s: %v" $.ImageName $.Page . }}
+			{{ else }}
+				{{ $img = .Value }}
+			{{ end }}
+		{{ end }}
 	{{ end }}
-{{ end }}{{ end }}
+{{- end }}
 
 {{/* Give a warning if the image was not found. */}}
 {{ if and (not $img) (not .IgnoreErrors) }}

@@ -1,12 +1,22 @@
+{{- /*
+callout renders Inner, as nested-inner renders it on Page, in a figure of
+class callout and Color, after Icon where given: an image where Icon is a
+URL, else Icon as text, such as an emoji.
+
+Inner template.HTML
+Page  page.Page
+Color string         optional
+Icon  string         optional
+*/ -}}
 <figure class="callout{{ with .Color }} {{ . }}{{ end }}">
 	{{ with .Icon }}
-	<div>
-		{{ if hasPrefix . "http" }}
-		<img class="icon" src="{{ . }}">
-		{{ else }}
-		<span class="icon">{{ . }}</span>
-		{{ end }}
-	</div>
+		<div>
+			{{ if hasPrefix . "http" }}
+				<img class="icon" src="{{ . }}" alt="">
+			{{ else }}
+				<span class="icon">{{ . }}</span>
+			{{ end }}
+		</div>
 	{{ end }}
 	<div class="callout-text">
 		{{- partial "nested-inner" . -}}

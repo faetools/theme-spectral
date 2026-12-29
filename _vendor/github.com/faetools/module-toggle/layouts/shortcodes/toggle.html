@@ -1,3 +1,12 @@
+{{- /*
+toggle renders Inner, as nested-inner renders it on the page, in a details
+element with summary, rendered as inline Markdown, as its summary, open
+where open is true.
+
+0 summary  string
+1 open     bool    optional
+inner      template.HTML
+*/ -}}
 {{- $summary := .Get 0 | default (.Get "summary") -}}
 {{- $open := .Get 1 | default (.Get "open") -}}
 

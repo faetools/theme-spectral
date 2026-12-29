@@ -1,15 +1,34 @@
+{{- /*
+css-bundles returns the site's style bundles by key, each a map of medium,
+sc, bundle and urls: medium is main, dark, tablet, desktop, print or
+noscript; sc is the shortcode the bundle is for, if any, as in the key
+print-sc; bundle is the minified, fingerprinted CSS; and urls holds the url
+and media type of each file the CSS links to. It reads nothing of what it is
+given; head/css caches it per language.
+
+It bundles every CSS, Sass and SCSS file among the site's assets whose name
+does not start with an underscore: at the top, under css/, scss/ or sass/, in
+a folder named after a medium or a shortcode, or under shortcodes/. Files
+with a further .tpl extension it runs as templates with the site. It converts
+each to CSS after the config, variables and mixins of its kind, and runs each
+bundle through PostCSS, with katex-postcss.config.js where a page uses tex,
+unless the site's skippostcss parameter. It leaves out the styles of a
+shortcode no page uses, and bundles those of a shortcode one page uses apart.
+
+returns map[string]any
+*/ -}}
 <!--
-	This partial will bundle all css, sass, and scss files into minified files.
+This partial will bundle all css, sass, and scss files into minified files.
 
-	It will collect all style files with an additional .tpl suffix and execute them as templates with the site as input.
+It will collect all style files with an additional .tpl suffix and execute them as templates with the site as input.
 
-	In `assets/config`, you may put any configuration files that will be prepended to each style file before toCSS is called, so you can define colors, values etc. there.
+In `assets/config`, you may put any configuration files that will be prepended to each style file before toCSS is called, so you can define colors, values etc. there.
 
-	It checks if you have style files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
+It checks if you have style files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
 
-	Note:
-	- If you care about order: We will start with the config files and then go alphabetically. So you can name your files accordingly so they are in the order you desire.
-	- We don't need to worry about Google Fonts because we are using postcss-font-magician.
+Note:
+- If you care about order: We will start with the config files and then go alphabetically. So you can name your files accordingly so they are in the order you desire.
+- We don't need to worry about Google Fonts because we are using postcss-font-magician.
 -->
 
 <!-- Initialize scratches, media types, flag. -->
@@ -63,9 +82,11 @@
 {{ $texUsed := false }}
 {{ range $sc := uniq $dirs }}
 	{{ $numUses := 0 }}
-	{{ range site.Pages }}{{ if .HasShortcode $sc }}
-		{{ $numUses = $numUses | add 1 }}
-	{{ end }}{{ end }}
+	{{ range site.Pages }}
+		{{- if .HasShortcode $sc }}
+			{{ $numUses = $numUses | add 1 }}
+		{{ end }}
+	{{- end }}
 
 	{{ if and (eq $sc "tex") (gt $numUses 0) }}
 		{{ $texUsed = true }}
@@ -89,8 +110,7 @@
 
 {{ $filename := "[!_]*.{css,scss,sass}{,.tpl}" }}
 
-{{ with resources.Match (print $top $filename) |
-	append (resources.Match (print $top2 $filename)) }}
+{{ with resources.Match (print $top $filename) | append (resources.Match (print $top2 $filename)) }}
 	{{ $collections.Set "main" . }}
 {{ end }}
 
@@ -105,8 +125,7 @@
 
 <!-- Append all files in assets or respective folders for the medium. -->
 {{ range $medium := $media }}
-	{{ with resources.Match (printf "%s%s/%s" $top $medium $filename) |
-		append (resources.Match (printf "%s%s/%s" $top2 $medium $filename)) }}
+	{{ with resources.Match (printf "%s%s/%s" $top $medium $filename) | append (resources.Match (printf "%s%s/%s" $top2 $medium $filename)) }}
 		{{ $collections.Add $medium . }}
 	{{ end }}
 
@@ -150,8 +169,8 @@
 		*/}}
 		{{ if $hasTemplates }}
 			<!--
-				Transform foo.css.tpl (or foo.css with a template config) into foo-en.css.
-				This ensures the template is executed once per website.
+			Transform foo.css.tpl (or foo.css with a template config) into foo-en.css.
+			This ensures the template is executed once per website.
 			-->
 			{{ $path = $path | strings.TrimSuffix ".tpl" }}
 			{{ $ext := path.Ext $path }}
@@ -176,18 +195,11 @@
 		<!-- Turn result into CSS. -->
 		{{ $options := dict
 			"targetPath" (printf "/to-css%s.css" $path)
-			"enableSourceMap" (not hugo.IsProduction) }}
+			"enableSourceMap" (not hugo.IsProduction)
+		}}
 		{{ $cssResource := $style | toCSS $options }}
 
-		<!--
-			Check if conversion was successfull.
-			It's not possible to check $cssResource.ResourceType since it does not change even after applying toCSS when it goes wrong.
-		-->
-		{{ if eq (path.Ext $cssResource.Key) ".css" }}
-			{{ $converted.Add $key $cssResource }}
-		{{ else }}
-			{{ errorf "there was an error converting %s to css, you probably don't have the extended version of Hugo or the file is faulty" . }}
-		{{ end }}
+		{{ $converted.Add $key $cssResource }}
 	{{ end }}
 {{ end }}
 
@@ -223,13 +235,13 @@
 		{{ end }}
 
 		<!--
-			Make any errors appear right away.
-			If you get an error here it means PostCSS has failed.
+		Make any errors appear right away.
+		If you get an error here it means PostCSS has failed.
 		-->
 		{{ $c := $bundle.Content }}
 
 		<!--
-			Check if any variables weren't resolved.
+		Check if any variables weren't resolved.
 		-->
 		{{ range findRE `\$[\w-]+` $c }}
 			{{ warnf "found unresolved variable in %s: %s" $bundle.Key . }}
@@ -249,45 +261,45 @@
 		<!-- Get all URLs contained in the bundle. -->
 		{{ $urls := slice }}
 		{{ range findRE `url\(([^)]+)\)` $bundle.Content }}
-			{{ $url := . |
-				strings.TrimPrefix "url(" |
-				strings.TrimSuffix ")" }}
+			{{ $url := . | strings.TrimPrefix "url(" | strings.TrimSuffix ")" }}
 			{{ $url = trim $url "\"\"" }}
 			{{ $url = trim $url "'" }}
 
-		{{ if not (hasPrefix $url "data:") }}
-			{{ $assetName := $url |
-				replaceRE `(#|\?).*$` "" |
-				relURL }}
+			{{ if not (hasPrefix $url "data:") }}
+				{{ $assetName := $url | replaceRE `(#|\?).*$` "" | relURL }}
 
-			{{ $asset := resources.Get $assetName }}
-			{{ with $asset }}
-				{{/* Explicitly publish the resource so we can reference it in the css. */}}
-				{{ .Publish }}
-				{{ $url = relURL $url }}
-			{{ else }}
-				{{ $u := urls.Parse $url }}
-				{{ $ext := path.Ext $u.Path }}
-				{{/*
+				{{ $asset := resources.Get $assetName }}
+				{{ with $asset }}
+					{{/* Explicitly publish the resource so we can reference it in the css. */}}
+					{{ .Publish }}
+					{{ $url = relURL $url }}
+				{{ else }}
+					{{ $u := urls.Parse $url }}
+					{{ $ext := path.Ext $u.Path }}
+					{{/*
 					We have to exclude certain media types that Hugo does not know
 					until this is resolved: https://github.com/gohugoio/hugo/issues/10286
 				*/}}
-				{{ $blacklist := slice ".eot" ".woff" ".woff2" }}
+					{{ $blacklist := slice ".eot" ".woff" ".woff2" }}
 
-				{{ if and $u.Host (not (in $blacklist $ext)) }}
-					{{ $asset = resources.GetRemote $url }}
-					{{ with $asset.Err }}
-						{{ errorf "getting %s: %v" $url . }}
+					{{ if and $u.Host (not (in $blacklist $ext)) }}
+						{{ with try (resources.GetRemote $url) }}
+							{{ with .Err }}
+								{{ errorf "getting %s: %v" $url . }}
+							{{ else }}
+								{{ $asset = .Value }}
+							{{ end }}
+						{{ end }}
 					{{ end }}
 				{{ end }}
-			{{ end }}
 
-			{{ if $asset }}
-				{{ $urls = $urls | append (dict "url" $url "type" $asset.MediaType) }}
-			{{ else }}
-				{{ errorf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
+				{{ if $asset }}
+					{{ $urls = $urls | append (dict "url" $url "type" $asset.MediaType) }}
+				{{ else }}
+					{{ errorf "could not get URL %q specified in style resource, please correct the link or put the file in the 'assets' folder" $url }}
+				{{ end }}
 			{{ end }}
-		{{ end }}{{ end }}
+		{{- end }}
 
 		{{ $medium := index (split $key "-") 0 }}
 		{{ $sc := replaceRE "^[^-]*(-|)" "" $key }}

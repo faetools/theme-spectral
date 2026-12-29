@@ -1,23 +1,28 @@
 {{- /*
-  Purpose: Renders an image in a picture element, along with other sources recommended for web.
+img/render renders an image, given alone or as Image, or found by ImageName on
+Page, in a picture element that offers it compressed in its own format and in
+webp, at Width and Height where given. Class adds to the picture's class,
+Title is the image's title, and Alt, else Text, its alt text. Where
+featherlight is installed, the image links to its full size, unless
+DisableFeatherlight or NoFeatherlight. It loads lazily, unless
+DisableLazyLoading. Link, PlainText, IsBlock and Ordinal are not read yet.
 
-  Input Parameters:
-    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
-	- ImageName (optional): The name of the image to find.
-	- Page (optional): The current page context.
-	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
-	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
-	- Class (optional): The class to add to the picture element.
-	- Link (optional): The input for the "a" partial to wrap wrap the image in a link.
-	- Alt (optional): The alt text to add to the image.
-	- Text (optional): The text to use as alt text if Alt is not set.
-	- Title (optional): The title to add to the image.
-	- DisableLazyLoading (optional): If set to true, will disable lazy loading.
-	- IsBlock (optional): True, if this is a standalone image. False, if this is an image in a paragraph. Does nothing at the moment.
-	- Ordinal (optional): Zero-based ordinal for all the images in the current document. Does nothing at the moment.
-
-  Output:
-    Renders the picture element.
+Image               resource.Resource  optional
+ImageName           string             optional
+Page                page.Page          optional
+Width               any                optional
+Height              any                optional
+Class               string             optional
+Title               string             optional
+Alt                 string             optional
+Text                any                optional
+PlainText           string             optional
+Link                any                optional
+DisableFeatherlight bool               optional
+NoFeatherlight      bool               optional
+DisableLazyLoading  bool               optional
+IsBlock             any                optional
+Ordinal             int                optional
 */ -}}
 
 {{- /* Input defaults */ -}}
@@ -26,7 +31,7 @@
 {{- /* Parse input type */ -}}
 {{- $inputType := partial "type" . -}}
 {{- if eq $inputType "image" -}}{{- /* default, input is image */ -}}
-	{{- $in = dict "Image" . "ImageName" .Name -}}
+	{{- $in = dict "Image" . -}}
 {{- else if eq $inputType "dict" -}}{{- /* input is dictionary */ -}}
 	{{- $in = . -}}
 {{- else -}}
@@ -57,12 +62,12 @@
 {{- /* Check if featherlight is installed. */ -}}
 {{- $featherlight := and (not .NoFeatherlight) (not .DisableFeatherlight) (resources.GetMatch "/js/{jquery-,}featherlight.js") -}}
 {{- if $featherlight -}}
-<a href="{{ $img.RelPermalink }}" data-featherlight="image">
+	<a href="{{ $img.RelPermalink }}" data-featherlight="image">
 {{- end -}}
 
 <picture class="{{ $class }}">
 	{{- /* Start with user defined dimensions. */ -}}
-	{{- $width  := .Width -}}
+	{{- $width := .Width -}}
 	{{- $height := .Height -}}
 
 	{{- /* If the image is not SVG, we can get the actual dimensions of the image. */ -}}
@@ -72,20 +77,16 @@
 	{{- end -}}
 
 	{{- /* Suggest other sources that may be more efficient. */ -}}
-	{{- range $i, $src := $imgs -}}{{- if ne $i 0 -}}
-  		<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
-	{{- end -}}{{- end -}}
+	{{- range $i, $src := $imgs -}}
+		{{- if ne $i 0 -}}
+			<source srcset="{{ $src.RelPermalink }}" type="{{ .MediaType }}">
+		{{- end -}}
+	{{- end -}}
 
 	<img
-		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}
-		{{- with .Title }} title="{{ . }}"{{ end -}}
-		{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}
-		{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}
-		{{- with $width }} width="{{ . }}"{{ end -}}
-		{{- with $height }} height="{{ . }}"{{ end -}}
-	>{{ "" -}}
+		{{- with $img.RelPermalink }} src="{{ . | safeURL }}"{{ end -}}{{- with .Title }} title="{{ . }}"{{ end -}}{{- with partial "img/alt" $in }} alt="{{ . }}"{{ end -}}{{- if not .DisableLazyLoading }} loading="lazy" decoding="async"{{ end -}}{{- with $width }} width="{{ . }}"{{ end -}}{{- with $height }} height="{{ . }}"{{ end -}}>{{ "" -}}
 </picture>
 
 {{- if $featherlight -}}
-</a>
+	</a>
 {{- end -}}

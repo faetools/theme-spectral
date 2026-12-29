@@ -1,3 +1,28 @@
+{{- /*
+a renders a link to Destination, with Text, as HTML, and Title as its title.
+An internal Destination it finds among the site's pages by permalink, path,
+slug, alias or id parameter, then links by the page's path and, without
+Title, titles by its link title; where it finds none, it renders Text alone
+and warns, unless Destination looks like a page ID. An external link opens
+in a new tab, with rel noopener unless Rel is given, and takes the redirect
+and, without Title, the title the site's links data records for it, or,
+where that marks it broken, renders Text alone; one in double brackets it
+links as it is. A mailto link whose address holds Text also renders Text
+alone. Class adds to its class, which also says external, internal or
+anchor; Target and Rel are its target and rel; Download makes it a
+download, under that name unless true. Page is the page with the link, for
+anchors and warnings. PlainText is not read.
+
+Page        page.Page  optional
+Destination string
+Title       string     optional
+Text        any
+PlainText   string     optional
+Class       string     optional
+Target      string     optional
+Rel         string     optional
+Download    any        optional
+*/ -}}
 {{ if not .Destination }}
 	{{ warnf "%s has a link without destination (text: %q)" .Page .Text }}
 {{ else if not .Text }}
@@ -19,23 +44,27 @@
 
 {{- /* try to find the page */ -}}
 {{- $slug := trim $dest "/" -}}
-{{- if and $dest (not $external) }}{{ with or
-	(where site.Pages "Permalink" $dest)
-	(where site.Pages "RelPermalink" (print "/" site.Language $dest))
-	(where site.Pages "RelPermalink" $dest)
-	(where site.Pages "RelPermalink" (print $dest "/"))
-	(where site.Pages "Slug" $slug)
-	(where site.Pages "Aliases" "intersect" (slice $slug))
-	(where site.Pages "Params.id" $slug)
-}}{{ with index . 0 -}}
-	{{- $page = . -}}
-	{{- $dest = .RelPermalink -}}
+{{- if and $dest (not $external) }}
+	{{- with or
+		(where site.Pages "Permalink" $dest)
+		(where site.Pages "RelPermalink" (print "/" site.Language $dest))
+		(where site.Pages "RelPermalink" $dest)
+		(where site.Pages "RelPermalink" (print $dest "/"))
+		(where site.Pages "Slug" $slug)
+		(where site.Pages "Aliases" "intersect" (slice $slug))
+		(where site.Pages "Params.id" $slug)
+	}}
+		{{- with index . 0 -}}
+			{{- $page = . -}}
+			{{- $dest = .RelPermalink -}}
 
-	{{- /* set the title according to the defined link title */ -}}
-	{{- if not $title -}}
-		{{- $title = .LinkTitle -}}
-	{{- end -}}
-{{- end }}{{ end }}{{ end -}}
+			{{- /* set the title according to the defined link title */ -}}
+			{{- if not $title -}}
+				{{- $title = .LinkTitle -}}
+			{{- end -}}
+		{{- end }}
+	{{- end }}
+{{- end -}}
 
 {{- /* don't link if it's internal but we can't find it */ -}}
 {{- if not (or $external $page) -}}
@@ -49,22 +78,28 @@
 	{{- end -}}
 {{- end -}}
 
-{{- if and $external (not $dynamic) (not $email) }}{{ with site.Data.links -}}
-	{{- with index . $.Destination }}{{ with .data -}}
-		{{- if .doNotLink -}}
-			{{- $doNotLink = true -}}
-			{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
+{{- if and $external (not $dynamic) (not $email) }}
+	{{- with hugo.Data.links -}}
+		{{- with index . $.Destination }}
+			{{- with .data -}}
+				{{- if .doNotLink -}}
+					{{- $doNotLink = true -}}
+					{{- warnf "external link %s seems broken and will not be rendered" $.Destination -}}
+				{{- end -}}
+
+				{{- /* set the title according to the web page itself */ -}}
+				{{- if not $title }}{{ $title = .title }}{{ end -}}
+
+				{{- /* was redirected, send people to the right link. */ -}}
+				{{- with .location }}{{ $dest = . }}{{ end -}}
+			{{- end }}
+		{{- else }}
+			{{- if not $page -}}
+				{{- warnf "external link %q does not appear in the link data" $.Destination -}}
+			{{- end }}
 		{{- end -}}
-
-		{{- /* set the title according to the web page itself */ -}}
-		{{- if not $title }}{{ $title = .title }}{{ end -}}
-
-		{{- /* was redirected, send people to the right link. */ -}}
-		{{- with .location }}{{ $dest = . }}{{ end -}}
-	{{- end }}{{ else }}{{ if not $page -}}
-		{{- warnf "external link %q does not appear in the link data" $.Destination -}}
-	{{- end }}{{ end -}}
-{{- end }}{{ end -}}
+	{{- end }}
+{{- end -}}
 
 {{- if or $doNotLink (and $email (.Text | in .Destination)) -}}
 	{{- .Text | safeHTML -}}
@@ -109,25 +144,16 @@
 				{{- printf ` href="%s"` . | safeHTMLAttr -}}
 			{{- else }} href="{{ . }}"
 			{{- end -}}
-		{{- end -}}
-
-		{{- /* Add the title we have determined */ -}}
-		{{- with $title }} title="{{ . }}"{{ end -}}
-
-		{{- /* Add all classes for custom styling */ -}}
-		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}
-
-		{{- with $target }} target="{{ . }}"{{ end -}}
-		{{- with $rel }} rel="{{ . }}"{{ end -}}
+		{{- end -}}{{- /* Add the title we have determined */ -}}
+		{{- with $title }} title="{{ . }}"{{ end -}}{{- /* Add all classes for custom styling */ -}}
+		{{- with $class }} class="{{ delimit . " " }}"{{ end -}}{{- with $target }} target="{{ . }}"{{ end -}}{{- with $rel }} rel="{{ . }}"{{ end -}}
 		{{- with .Download }}
 			{{- if or (eq . "true") (eq . true) }} download
 			{{- else }} download="{{ . }}"
 			{{- end -}}
-		{{- end -}}
-
-	{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
+		{{- end -}}{{- /* Make sure the text gets properly rendered even if the user decides to have new lines in it. */ -}}
 	>{{ .Text | replaceRE "(<br>|\n)+" "<br>" | safeHTML }}
 
-	{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
+		{{- if hasPrefix $dest "https://geni.us" }}*{{ end -}}
 	</a>
 {{- end -}}

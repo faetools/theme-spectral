@@ -1,5 +1,17 @@
-{{ printf `<%s class="%s">` (.Get 0) (.Get 1) | safeHTML  }}
+{{- /*
+color renders Inner as inline Markdown on the page, in an element of tag
+with class, such as mark with red.
+
+0 tag    string
+1 class  string
+inner    template.HTML
+*/ -}}
+
+{{- $tag := .Get 0 | default (.Get "tag") -}}
+{{- $class := .Get 1 | default (.Get "class") -}}
+
+{{- printf `<%s class="%s">` $tag $class | safeHTML -}}
 
 {{- .Page.RenderString .Inner -}}
 
-{{- printf `</%s>` (.Get 0) | safeHTML -}}
+{{- printf `</%s>` $tag | safeHTML -}}

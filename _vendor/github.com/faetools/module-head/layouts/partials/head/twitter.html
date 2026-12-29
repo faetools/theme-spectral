@@ -1,88 +1,122 @@
 {{/*
-	This shortcode replaces the internal twitter_cards template.
+head/twitter renders the Twitter card of a page, in place of Hugo's internal
+twitter_cards template: a summary card, with a large image where the page
+has a featured image for Twitter; its title and description; as creator,
+the Twitter account of the page's author, as get/author finds them, else
+the site's where the page has no author parameter or it equals the site's
+author parameter, else none; the site's Twitter account as site; that
+image, with its alt text, type and size; and, as labels, the
+author.displayName parameter of the page or site, as its writer, and the
+reading time.
 
-	We followed Twitter's documentation to enable:
-	- Summary Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary
-	- Summary Card with Large Image: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image
+It follows Twitter's documentation of the Summary Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary,
+and of the Summary Card with Large Image,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image.
+Compare it with Hugo's internal template:
+https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/twitter_cards.html
 
-	Compare this snippet with the internal template:
-	https://github.com/gohugoio/hugo/blob/master/tpl/tplimpl/embedded/templates/twitter_cards.html
+TODO: the Player Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/player-card,
+and the App Card,
+https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/app-card.
 
-	TODO:
-	- Player Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/player-card
-	- App Card: https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/app-card
+. page.Page
 */}}
 
 {{ $featured := partialCached "img/featured" . . -}}
 {{ if and $featured $featured.twitter }}
 	<!--
-		twitter:card
-		Must be set to a value of “summary_large_image” if an image is specified.
+	twitter:card
+	Must be set to a value of “summary_large_image” if an image is specified.
 	-->
 	<meta name="twitter:card" content="summary_large_image">
 {{ else }}
 	<!--
-		twitter:card
-		Must be set to a value of “summary” if no image is available.
+	twitter:card
+	Must be set to a value of “summary” if no image is available.
 	-->
 	<meta name="twitter:card" content="summary">
 {{ end }}
 
 <!--
-	A concise title for the related content.
-	Platform specific behaviors:
-	iOS, Android: Truncated to two lines in timeline and expanded Tweet
-	Web: Truncated to one line in timeline and expanded Tweet
+A concise title for the related content.
+Platform specific behaviors:
+iOS, Android: Truncated to two lines in timeline and expanded Tweet
+Web: Truncated to one line in timeline and expanded Tweet
 -->
 <meta name="twitter:title" content="{{ .Title }}">
 
 <!--
-	A description that concisely summarizes the content as appropriate for presentation within a Tweet. You should not re-use the title as the description or use this field to describe the general services provided by the website. Platform specific behaviors:
-	iOS, Android: Not displayed
-	Web: Truncated to three lines in timeline and expanded Tweet
+A description that concisely summarizes the content as appropriate for presentation within a Tweet. You should not re-use the title as the description or use this field to describe the general services provided by the website. Platform specific behaviors:
+iOS, Android: Not displayed
+Web: Truncated to three lines in timeline and expanded Tweet
 -->
 {{ with partial "seo/description" . }}
 	<meta name="twitter:description" content="{{ . }}">
 {{ end }}
 
-{{ with partialCached "get/social" . .Lang }}{{ with .twitter }}
-	{{ if (eq .Site.Author .Author) }}
-		<!--
-			@username for the content creator / author.
-		-->
-		<meta name="twitter:creator" content="@{{ .id }}">
-	{{ else }}
-		{{ errorf "Page author (%s) is not equal to site author (%s), find a way to attribute creator on twitter." .Author .Site.Author }}
-	{{ end }}
+{{- $site := "" }}
+{{- with partialCached "get/social" . .Lang }}
+	{{- with .twitter }}
+		{{- $site = .id }}
+	{{- end }}
+{{- end }}
 
+{{- /*
+	The creator is the Twitter account of the page's author, else the site's,
+	where the page has no author of its own or its author is the site's.
+*/}}
+{{- $creator := "" }}
+{{- with partialCached "get/author" . . }}
+	{{- with .social }}
+		{{- with .twitter }}
+			{{- $creator = .id }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- if and (not $creator) (or (not .Params.author) (eq .Params.author .Site.Params.author)) }}
+	{{- $creator = $site }}
+{{- end }}
+
+{{ with $creator }}
 	<!--
-		The Twitter @username the card should be attributed to.
+	@username for the content creator / author.
 	-->
-	<meta name="twitter:site" content="@{{ .id }}">
-{{ end }}{{ end }}
+	<meta name="twitter:creator" content="@{{ . }}">
+{{ end }}
+
+{{ with $site }}
+	<!--
+	The Twitter @username the card should be attributed to.
+	-->
+	<meta name="twitter:site" content="@{{ . }}">
+{{ end }}
 
 <!-- Featured Image for Twitter. -->
-{{ with $featured }}{{ with .twitter }}
-	<!--
+{{ with $featured }}
+	{{- with .twitter }}
+		<!--
 		A URL to a unique image representing the content of the page. You should not use a generic image such as your website logo, author photo, or other image that spans multiple pages. Images for this Card support an aspect ratio of 2:1 with minimum dimensions of 300x157 or maximum of 4096x4096 pixels. Images must be less than 5MB in size. JPG, PNG, WEBP and GIF formats are supported. Only the first frame of an animated GIF will be used. SVG is not supported.
-	-->
-	<meta property="twitter:image" content="{{ .Permalink }}">
+		-->
+		<meta property="twitter:image" content="{{ .Permalink }}">
 
-	<!--
+		<!--
 		A text description of the image conveying the essential nature of an image to users who are visually impaired. Maximum 420 characters.
-	-->
-	<meta name="twitter:image:alt" content="{{ $featured.alt }}">
+		-->
+		<meta name="twitter:image:alt" content="{{ $featured.alt }}">
 
-	{{ $verbose := false }}
-	{{ if $verbose }}
-		<meta name="twitter:image:url" content="{{ .Permalink }}">
-		<meta name="twitter:image:secure_url" content="{{ .Permalink }}">
+		{{ $verbose := false }}
+		{{ if $verbose }}
+			<meta name="twitter:image:url" content="{{ .Permalink }}">
+			<meta name="twitter:image:secure_url" content="{{ .Permalink }}">
+		{{ end }}
+
+		<meta name="twitter:image:type" content="{{ .MediaType }}">
+		<meta name="twitter:image:width" content="{{ .Width }}">
+		<meta name="twitter:image:height" content="{{ .Height }}">
 	{{ end }}
-
-	<meta name="twitter:image:type" content="{{ .MediaType }}">
-	<meta name="twitter:image:width" content="{{ .Width }}">
-	<meta name="twitter:image:height" content="{{ .Height }}">
-{{ end }}{{ end }}
+{{- end }}
 
 {{ $labelNum := 0 }}
 
