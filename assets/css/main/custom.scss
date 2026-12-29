@@ -1,3 +1,4 @@
+@use "sass:string";
 // fix icons
 
 time.icon {
@@ -27,7 +28,7 @@ picture {
 		height: auto;
 		width: auto;
 		max-width: 80%;
-		max-height: unquote('min(100vw, 60ch)');
+		max-height: string.unquote('min(100vw, 60ch)');
 	}
 }
 

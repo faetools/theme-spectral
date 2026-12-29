@@ -1,8 +1,9 @@
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
-@import 'libs/breakpoints';
-@import 'libs/html-grid';
+@use "sass:color";
+@use 'libs/vars';
+@use 'libs/functions';
+@use 'libs/mixins';
+@use 'libs/breakpoints';
+@use 'libs/html-grid';
 
 /*
 	Spectral by HTML5 UP
@@ -12,7 +13,7 @@
 
 // Breakpoints.
 
-@include breakpoints((xlarge: (1281px, 1680px),
+@include breakpoints.breakpoints((xlarge: (1281px, 1680px),
 		large: (981px, 1280px),
 		medium: (737px, 980px),
 		small: (481px, 736px),
@@ -188,7 +189,7 @@ html {
 }
 
 body {
-	background: _palette(bg);
+	background: functions.palette(bg);
 
 	// Stops initial animations until page loads.
 	&.is-preload {
@@ -207,24 +208,24 @@ body,
 input,
 select,
 textarea {
-	color: _palette(fg);
-	font-family: _font(family);
+	color: functions.palette(fg);
+	font-family: functions.font(family);
 	font-size: 15pt;
-	font-weight: _font(weight);
-	letter-spacing: _size(letter-spacing);
+	font-weight: functions.font(weight);
+	letter-spacing: functions.size(letter-spacing);
 	line-height: 1.65em;
 
-	@include breakpoint('<=xlarge') {
+	@include breakpoints.breakpoint('<=xlarge') {
 		font-size: 13pt;
 	}
 
-	@include breakpoint('<=large') {
+	@include breakpoints.breakpoint('<=large') {
 		font-size: 12pt;
 	}
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		font-size: 11pt;
-		letter-spacing: _size(letter-spacing) * 0.5;
+		letter-spacing: functions.size(letter-spacing) * 0.5;
 	}
 }
 
@@ -241,8 +242,8 @@ a {
 
 strong,
 b {
-	color: _palette(fg-bold);
-	font-weight: _font(weight-bold);
+	color: functions.palette(fg-bold);
+	font-weight: functions.font(weight-bold);
 }
 
 em,
@@ -251,7 +252,7 @@ i {
 }
 
 p {
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 }
 
 h1,
@@ -260,11 +261,11 @@ h3,
 h4,
 h5,
 h6 {
-	color: _palette(fg-bold);
-	font-weight: _font(weight-extrabold);
-	letter-spacing: _size(letter-spacing-alt);
+	color: functions.palette(fg-bold);
+	font-weight: functions.font(weight-extrabold);
+	letter-spacing: functions.size(letter-spacing-alt);
 	line-height: 1em;
-	margin: 0 0 (_size(element-margin) * 0.5) 0;
+	margin: 0 0 (functions.size(element-margin) * 0.5) 0;
 	text-transform: uppercase;
 
 	a {
@@ -277,7 +278,7 @@ h2 {
 	font-size: 1.35em;
 	line-height: 1.75em;
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		font-size: 1.1em;
 		line-height: 1.65em;
 	}
@@ -287,7 +288,7 @@ h3 {
 	font-size: 1.15em;
 	line-height: 1.75em;
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		font-size: 1em;
 		line-height: 1.65em;
 	}
@@ -322,25 +323,25 @@ sup {
 
 hr {
 	border: 0;
-	border-bottom: solid 2px _palette(border);
-	margin: (_size(element-margin) * 1.5) 0;
+	border-bottom: solid 2px functions.palette(border);
+	margin: (functions.size(element-margin) * 1.5) 0;
 
 	&.major {
-		margin: (_size(element-margin) * 2.25) 0;
+		margin: (functions.size(element-margin) * 2.25) 0;
 	}
 }
 
 blockquote {
-	border-left: solid 4px _palette(border);
+	border-left: solid 4px functions.palette(border);
 	font-style: italic;
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 	padding: 0.5em 0 0.5em 2em;
 }
 
 code {
-	background: _palette(border-bg);
+	background: functions.palette(border-bg);
 	border-radius: 3px;
-	font-family: _font(family-fixed);
+	font-family: functions.font(family-fixed);
 	font-size: 0.9em;
 	letter-spacing: 0;
 	margin: 0 0.25em;
@@ -349,9 +350,9 @@ code {
 
 pre {
 	-webkit-overflow-scrolling: touch;
-	font-family: _font(family-fixed);
+	font-family: functions.font(family-fixed);
 	font-size: 0.9em;
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 
 	code {
 		display: block;
@@ -376,26 +377,26 @@ pre {
 /* Row */
 
 .row {
-	@include html-grid(1.5em);
+	@include html-grid.html-grid(1.5em);
 
-	@include breakpoint('<=xlarge') {
-		@include html-grid(1.5em, 'xlarge');
+	@include breakpoints.breakpoint('<=xlarge') {
+		@include html-grid.html-grid(1.5em, 'xlarge');
 	}
 
-	@include breakpoint('<=large') {
-		@include html-grid(1.5em, 'large');
+	@include breakpoints.breakpoint('<=large') {
+		@include html-grid.html-grid(1.5em, 'large');
 	}
 
-	@include breakpoint('<=medium') {
-		@include html-grid(1.5em, 'medium');
+	@include breakpoints.breakpoint('<=medium') {
+		@include html-grid.html-grid(1.5em, 'medium');
 	}
 
-	@include breakpoint('<=small') {
-		@include html-grid(1.5em, 'small');
+	@include breakpoints.breakpoint('<=small') {
+		@include html-grid.html-grid(1.5em, 'small');
 	}
 
-	@include breakpoint('<=xsmall') {
-		@include html-grid(1.5em, 'xsmall');
+	@include breakpoints.breakpoint('<=xsmall') {
+		@include html-grid.html-grid(1.5em, 'xsmall');
 	}
 }
 
@@ -410,7 +411,7 @@ article {
 
 header {
 	p {
-		color: _palette(fg-light);
+		color: functions.palette(fg-light);
 		position: relative;
 		top: -0.25em;
 	}
@@ -426,14 +427,14 @@ header {
 	}
 
 	&.major {
-		margin: 0 0 (_size(element-margin) * 1.75) 0;
+		margin: 0 0 (functions.size(element-margin) * 1.75) 0;
 
 		h2,
 		h3,
 		h4,
 		h5,
 		h6 {
-			border-bottom: solid 2px _palette(border);
+			border-bottom: solid 2px functions.palette(border);
 			display: inline-block;
 			padding-bottom: 1em;
 			position: relative;
@@ -446,16 +447,16 @@ header {
 		}
 
 		p {
-			color: _palette(fg);
+			color: functions.palette(fg);
 			top: 0;
 		}
 
-		@include breakpoint('<=small') {
-			margin: 0 0 _size(element-margin) 0;
+		@include breakpoints.breakpoint('<=small') {
+			margin: 0 0 functions.size(element-margin) 0;
 		}
 	}
 
-	@include breakpoint('<=medium') {
+	@include breakpoints.breakpoint('<=medium') {
 		br {
 			display: none;
 		}
@@ -465,15 +466,15 @@ header {
 /* Form */
 
 form {
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 }
 
 label {
-	color: _palette(fg-bold);
+	color: functions.palette(fg-bold);
 	display: block;
 	font-size: 0.9em;
-	font-weight: _font(weight-bold);
-	margin: 0 0 (_size(element-margin) * 0.5) 0;
+	font-weight: functions.font(weight-bold);
+	margin: 0 0 (functions.size(element-margin) * 0.5) 0;
 }
 
 input.text,
@@ -482,7 +483,7 @@ input.email,
 select,
 textarea {
 	appearance: none;
-	background-color: _palette(border-bg);
+	background-color: functions.palette(border-bg);
 	border-radius: 3px;
 	border: none;
 	color: inherit;
@@ -497,7 +498,7 @@ textarea {
 	}
 
 	&:focus {
-		box-shadow: 0 0 0 2px _palette(accent1, bg);
+		box-shadow: 0 0 0 2px functions.palette(accent1, bg);
 	}
 }
 
@@ -505,8 +506,8 @@ select {
 	background-size: 1.25em;
 	background-repeat: no-repeat;
 	background-position: calc(100% - 1em) center;
-	height: _size(element-height);
-	padding-right: _size(element-height);
+	height: functions.size(element-height);
+	padding-right: functions.size(element-height);
 	text-overflow: ellipsis;
 
 	&:focus {
@@ -524,7 +525,7 @@ input.text,
 input.password,
 input.email,
 select {
-	height: _size(element-height);
+	height: functions.size(element-height);
 }
 
 textarea {
@@ -542,43 +543,43 @@ input.radio {
 	z-index: -1;
 
 	&+label {
-		@include icon(false, solid);
-		color: _palette(fg);
+		@include mixins.icon(false, solid);
+		color: functions.palette(fg);
 		cursor: pointer;
 		display: inline-block;
 		font-size: 1em;
-		font-weight: _font(weight);
-		padding-left: (_size(element-height) * 0.6) + 0.75em;
+		font-weight: functions.font(weight);
+		padding-left: (functions.size(element-height) * 0.6) + 0.75em;
 		padding-right: 0.75em;
 		position: relative;
 
 		&:before {
-			background: _palette(border-bg);
+			background: functions.palette(border-bg);
 			border-radius: 3px;
 			content: '';
 			display: inline-block;
 			font-size: 0.8em;
-			height: (_size(element-height) * 0.75);
+			height: (functions.size(element-height) * 0.75);
 			left: 0;
-			line-height: (_size(element-height) * 0.75);
+			line-height: (functions.size(element-height) * 0.75);
 			position: absolute;
 			text-align: center;
 			top: 0;
-			width: (_size(element-height) * 0.75);
+			width: (functions.size(element-height) * 0.75);
 		}
 	}
 
 	&:checked+label {
 		&:before {
-			background: _palette(bg);
-			color: _palette(fg-bold);
+			background: functions.palette(bg);
+			color: functions.palette(fg-bold);
 			content: '\f00c';
 		}
 	}
 
 	&:focus+label {
 		&:before {
-			box-shadow: 0 0 0 2px _palette(accent1, bg);
+			box-shadow: 0 0 0 2px functions.palette(accent1, bg);
 		}
 	}
 }
@@ -600,22 +601,22 @@ input.radio {
 }
 
 ::-webkit-input-placeholder {
-	color: _palette(fg-light) !important;
+	color: functions.palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 :-moz-placeholder {
-	color: _palette(fg-light) !important;
+	color: functions.palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 ::-moz-placeholder {
-	color: _palette(fg-light) !important;
+	color: functions.palette(fg-light) !important;
 	opacity: 1.0;
 }
 
 :-ms-input-placeholder {
-	color: _palette(fg-light) !important;
+	color: functions.palette(fg-light) !important;
 	opacity: 1.0;
 }
 
@@ -623,8 +624,8 @@ input.radio {
 
 .box {
 	border-radius: 3px;
-	border: solid 2px _palette(border);
-	margin-bottom: _size(element-margin);
+	border: solid 2px functions.palette(border);
+	margin-bottom: functions.size(element-margin);
 	padding: 1.5em;
 
 	> :last-child,
@@ -643,7 +644,7 @@ input.radio {
 /* Icon */
 
 .icon {
-	@include icon;
+	@include mixins.icon;
 	border-bottom: none;
 	position: relative;
 
@@ -671,7 +672,7 @@ input.radio {
 	&.major {
 		transform: rotate(-45deg);
 		border-radius: 3px;
-		border: solid 2px _palette(border);
+		border: solid 2px functions.palette(border);
 		display: inline-block;
 		font-size: 1.35em;
 		height: calc(3em + 2px);
@@ -685,21 +686,21 @@ input.radio {
 			font-size: 1.5em;
 		}
 
-		@include breakpoint('<=small') {
+		@include breakpoints.breakpoint('<=small') {
 			font-size: 1em;
 		}
 	}
 
 	&.style1 {
-		color: _palette(accent2, bg);
+		color: functions.palette(accent2, bg);
 	}
 
 	&.style2 {
-		color: _palette(accent3, bg);
+		color: functions.palette(accent3, bg);
 	}
 
 	&.style3 {
-		color: _palette(accent4, bg);
+		color: functions.palette(accent4, bg);
 	}
 }
 
@@ -739,7 +740,7 @@ input.radio {
 
 	&.fit {
 		display: block;
-		margin: 0 0 _size(element-margin) 0;
+		margin: 0 0 functions.size(element-margin) 0;
 		width: 100%;
 
 		img {
@@ -752,7 +753,7 @@ input.radio {
 
 ol {
 	list-style: decimal;
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 	padding-left: 1.25em;
 
 	li {
@@ -762,7 +763,7 @@ ol {
 
 ul {
 	list-style: disc;
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 	padding-left: 1em;
 
 	li {
@@ -774,7 +775,7 @@ ul {
 		padding-left: 0;
 
 		li {
-			border-top: solid 1px _palette(border);
+			border-top: solid 1px functions.palette(border);
 			padding: 0.5em 0;
 
 			&:first-child {
@@ -786,7 +787,7 @@ ul {
 }
 
 dl {
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 }
 
 /* Actions */
@@ -795,11 +796,11 @@ ul.actions {
 	display: flex;
 	cursor: default;
 	list-style: none;
-	margin-left: (_size(element-margin) * -0.5);
+	margin-left: (functions.size(element-margin) * -0.5);
 	padding-left: 0;
 
 	li {
-		padding: 0 0 0 (_size(element-margin) * 0.5);
+		padding: 0 0 0 (functions.size(element-margin) * 0.5);
 		vertical-align: middle;
 	}
 
@@ -820,7 +821,7 @@ ul.actions {
 		margin-left: 0;
 
 		li {
-			padding: (_size(element-margin) * 0.5) 0 0 0;
+			padding: (functions.size(element-margin) * 0.5) 0 0 0;
 
 			&:first-child {
 				padding-top: 0;
@@ -829,7 +830,7 @@ ul.actions {
 	}
 
 	&.fit {
-		width: calc(100% + #{_size(element-margin) * 0.5});
+		width: calc(100% + (functions.size(element-margin) * 0.5));
 
 		li {
 			flex-grow: 1;
@@ -846,7 +847,7 @@ ul.actions {
 		}
 	}
 
-	@include breakpoint('<=xsmall') {
+	@include breakpoints.breakpoint('<=xsmall') {
 		&:not(.fixed) {
 			flex-direction: column;
 			margin-left: 0;
@@ -855,7 +856,7 @@ ul.actions {
 			li {
 				flex-grow: 1;
 				flex-shrink: 1;
-				padding: (_size(element-margin) * 0.5) 0 0 0;
+				padding: (functions.size(element-margin) * 0.5) 0 0 0;
 				text-align: center;
 				width: 100%;
 
@@ -907,7 +908,7 @@ ul.icons {
 		li {
 			padding-right: 3.5em;
 
-			@include breakpoint('<=small') {
+			@include breakpoints.breakpoint('<=small') {
 				padding: 0 1em !important;
 			}
 		}
@@ -922,17 +923,17 @@ ul.icons {
 }
 
 table {
-	margin: 0 0 _size(element-margin) 0;
+	margin: 0 0 functions.size(element-margin) 0;
 	width: 100%;
 
 	tbody {
 		tr {
-			border: solid 1px _palette(border);
+			border: solid 1px functions.palette(border);
 			border-left: 0;
 			border-right: 0;
 
 			&:nth-child(2n + 1) {
-				background-color: _palette(border-bg);
+				background-color: functions.palette(border-bg);
 			}
 		}
 	}
@@ -942,19 +943,19 @@ table {
 	}
 
 	th {
-		color: _palette(fg-bold);
+		color: functions.palette(fg-bold);
 		font-size: 0.9em;
-		font-weight: _font(weight-bold);
+		font-weight: functions.font(weight-bold);
 		padding: 0 0.75em 0.75em 0.75em;
 		text-align: left;
 	}
 
 	thead {
-		border-bottom: solid 2px _palette(border);
+		border-bottom: solid 2px functions.palette(border);
 	}
 
 	tfoot {
-		border-top: solid 2px _palette(border);
+		border-top: solid 2px functions.palette(border);
 	}
 
 	&.alt {
@@ -963,7 +964,7 @@ table {
 		tbody {
 			tr {
 				td {
-					border: solid 1px _palette(border);
+					border: solid 1px functions.palette(border);
 					border-left-width: 0;
 					border-top-width: 0;
 
@@ -998,19 +999,19 @@ input.button,
 button,
 .button {
 	appearance: none;
-	transition: background-color #{_duration(transitions)} ease-in-out,
-	color #{_duration(transitions)} ease-in-out;
+	transition: background-color #{functions.duration(transitions)} ease-in-out,
+	color #{functions.duration(transitions)} ease-in-out;
 	background-color: transparent;
 	border-radius: 3px;
 	border: 0;
-	box-shadow: inset 0 0 0 2px _palette(border);
-	color: _palette(fg-bold);
+	box-shadow: inset 0 0 0 2px functions.palette(border);
+	color: functions.palette(fg-bold);
 	cursor: pointer;
 	display: inline-block;
 	font-size: 0.8em;
-	font-weight: _font(weight-bold);
+	font-weight: functions.font(weight-bold);
 	height: 3.125em;
-	letter-spacing: _size(letter-spacing-alt);
+	letter-spacing: functions.size(letter-spacing-alt);
 	line-height: 3.125em;
 	// MR: removed max-width to expand the submit button to the full width of the row
 	// max-width: 30em;
@@ -1023,11 +1024,11 @@ button,
 	text-overflow: ellipsis;
 
 	&:hover {
-		background-color: _palette(border-bg);
+		background-color: functions.palette(border-bg);
 	}
 
 	&:active {
-		background-color: _palette(border2-bg);
+		background-color: functions.palette(border2-bg);
 	}
 
 	&.icon {
@@ -1051,16 +1052,16 @@ button,
 	// MR: added &.submit in order to not having to add .primary to the submit button
 	&.primary,
 	&.submit {
-		background-color: _palette(accent6, bg);
+		background-color: functions.palette(accent6, bg);
 		box-shadow: none !important;
-		color: _palette(accent6, fg-bold) !important;
+		color: functions.palette(accent6, fg-bold) !important;
 
 		&:hover {
-			background-color: lighten(_palette(accent6, bg), 5) !important;
+			background-color: color.adjust(functions.palette(accent6, bg), $lightness: 5) !important;
 		}
 
 		&:active {
-			background-color: darken(_palette(accent6, bg), 5) !important;
+			background-color: color.adjust(functions.palette(accent6, bg), $lightness: -5) !important;
 		}
 	}
 
@@ -1070,7 +1071,7 @@ button,
 		opacity: 0.25;
 	}
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		height: 3.75em;
 		line-height: 3.75em;
 	}
@@ -1087,13 +1088,13 @@ button,
 	width: 100%;
 
 	li {
-		@include padding(4em, 4em, (0, 0, 0, 2em));
+		@include mixins.padding(4em, 4em, (0, 0, 0, 2em));
 		display: block;
 		position: relative;
 		text-align: left;
 		width: 50%;
 
-		@for $i from 1 through _misc(max-features) {
+		@for $i from 1 through functions.misc(max-features) {
 			$j: 0.035 * $i;
 
 			&:nth-child(#{$i}) {
@@ -1103,7 +1104,7 @@ button,
 
 		&:before {
 			display: block;
-			color: _palette(accent2, bg);
+			color: functions.palette(accent2, bg);
 			position: absolute;
 			left: 1.75em;
 			top: 2.75em;
@@ -1126,22 +1127,22 @@ button,
 			border-bottom-left-radius: 3px;
 		}
 
-		@include breakpoint('<=medium') {
-			@include padding(3em, 2em);
+		@include breakpoints.breakpoint('<=medium') {
+			@include mixins.padding(3em, 2em);
 			text-align: center;
 
 			&:before {
 				left: 0;
-				margin: 0 0 (_size(element-margin) * 0.5) 0;
+				margin: 0 0 (functions.size(element-margin) * 0.5) 0;
 				position: relative;
 				top: 0;
 			}
 		}
 
-		@include breakpoint('<=small') {
-			@include padding(3em, 0);
+		@include breakpoints.breakpoint('<=small') {
+			@include mixins.padding(3em, 0);
 			background-color: transparent !important;
-			border-top: solid 2px _palette(border);
+			border-top: solid 2px functions.palette(border);
 			width: 100%;
 
 			&:first-child {
@@ -1172,7 +1173,7 @@ button,
 	}
 
 	.content {
-		@include padding(2em, 4em);
+		@include mixins.padding(2em, 4em);
 		order: 2;
 		max-width: 48em;
 		width: 60%;
@@ -1182,7 +1183,7 @@ button,
 		flex-direction: row-reverse;
 	}
 
-	@for $i from 1 through _misc(max-spotlights) {
+	@for $i from 1 through functions.misc(max-spotlights) {
 		$j: 0.075 * $i;
 
 		&:nth-child(#{$i}) {
@@ -1190,7 +1191,7 @@ button,
 		}
 	}
 
-	@include breakpoint('<=large') {
+	@include breakpoints.breakpoint('<=large') {
 		.image {
 			width: 45%;
 		}
@@ -1200,7 +1201,7 @@ button,
 		}
 	}
 
-	@include breakpoint('<=medium') {
+	@include breakpoints.breakpoint('<=medium') {
 		display: block;
 
 		br {
@@ -1212,16 +1213,16 @@ button,
 		}
 
 		.content {
-			@include padding(4em, 3em);
+			@include mixins.padding(4em, 3em);
 			max-width: none;
 			text-align: center;
 			width: 100%;
 		}
 	}
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		.content {
-			@include padding(3em, 2em);
+			@include mixins.padding(3em, 2em);
 		}
 	}
 }
@@ -1229,14 +1230,14 @@ button,
 /* Wrapper */
 
 @mixin wrapper($p) {
-	background-color: _palette($p, bg);
-	color: _palette($p, fg);
+	background-color: functions.palette($p, bg);
+	color: functions.palette($p, fg);
 
 	// Basic
 
 	strong,
 	b {
-		color: _palette($p, fg-bold);
+		color: functions.palette($p, fg-bold);
 	}
 
 	h2,
@@ -1244,26 +1245,26 @@ button,
 	h4,
 	h5,
 	h6 {
-		color: _palette($p, fg-bold);
+		color: functions.palette($p, fg-bold);
 	}
 
 	hr {
-		border-color: _palette($p, border);
+		border-color: functions.palette($p, border);
 	}
 
 	blockquote {
-		border-color: _palette($p, border);
+		border-color: functions.palette($p, border);
 	}
 
 	code {
-		background: _palette($p, border-bg);
+		background: functions.palette($p, border-bg);
 	}
 
 	// Section/Article
 
 	header {
 		p {
-			color: _palette($p, fg-light);
+			color: functions.palette($p, fg-light);
 		}
 
 		&.major {
@@ -1273,11 +1274,11 @@ button,
 			h4,
 			h5,
 			h6 {
-				border-color: _palette($p, border);
+				border-color: functions.palette($p, border);
 			}
 
 			p {
-				color: _palette($p, fg);
+				color: functions.palette($p, fg);
 			}
 		}
 	}
@@ -1285,7 +1286,7 @@ button,
 	// Form
 
 	label {
-		color: _palette($p, fg-bold);
+		color: functions.palette($p, fg-bold);
 	}
 
 	input.text,
@@ -1293,15 +1294,15 @@ button,
 	input.email,
 	select,
 	textarea {
-		background-color: _palette($p, border-bg);
+		background-color: functions.palette($p, border-bg);
 	}
 
 	select {
-		background-image: svg-url("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'><path d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='#{_palette($p, border)}' /></svg>");
+		background-image: mixins.svg-url("<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' preserveAspectRatio='none' viewBox='0 0 40 40'><path d='M9.4,12.3l10.4,10.4l10.4-10.4c0.2-0.2,0.5-0.4,0.9-0.4c0.3,0,0.6,0.1,0.9,0.4l3.3,3.3c0.2,0.2,0.4,0.5,0.4,0.9 c0,0.4-0.1,0.6-0.4,0.9L20.7,31.9c-0.2,0.2-0.5,0.4-0.9,0.4c-0.3,0-0.6-0.1-0.9-0.4L4.3,17.3c-0.2-0.2-0.4-0.5-0.4-0.9 c0-0.4,0.1-0.6,0.4-0.9l3.3-3.3c0.2-0.2,0.5-0.4,0.9-0.4S9.1,12.1,9.4,12.3z' fill='#{functions.palette($p, border)}' /></svg>");
 
 		option {
-			color: _palette($p, fg-bold);
-			background: _palette($p, bg);
+			color: functions.palette($p, fg-bold);
+			background: functions.palette($p, bg);
 		}
 	}
 
@@ -1309,46 +1310,46 @@ button,
 	input.radio,
 	{
 	&+label {
-		color: _palette($p, fg);
+		color: functions.palette($p, fg);
 
 		&:before {
-			background: _palette($p, border-bg);
+			background: functions.palette($p, border-bg);
 		}
 	}
 
 	&:checked+label {
 		&:before {
-			background: _palette($p, fg-bold);
-			color: _palette($p, bg);
+			background: functions.palette($p, fg-bold);
+			color: functions.palette($p, bg);
 		}
 	}
 }
 
 ::-webkit-input-placeholder {
-	color: _palette($p, fg-light) !important;
+	color: functions.palette($p, fg-light) !important;
 }
 
 :-moz-placeholder {
-	color: _palette($p, fg-light) !important;
+	color: functions.palette($p, fg-light) !important;
 }
 
 ::-moz-placeholder {
-	color: _palette($p, fg-light) !important;
+	color: functions.palette($p, fg-light) !important;
 }
 
 :-ms-input-placeholder {
-	color: _palette($p, fg-light) !important;
+	color: functions.palette($p, fg-light) !important;
 }
 
 .formerize-placeholder {
-	color: _palette($p, fg-light) !important;
+	color: functions.palette($p, fg-light) !important;
 }
 
 // Icon
 
 .icon {
 	&.major {
-		border-color: _palette($p, border);
+		border-color: functions.palette($p, border);
 	}
 }
 
@@ -1357,7 +1358,7 @@ button,
 ul {
 	&.alt {
 		li {
-			border-color: _palette($p, border);
+			border-color: functions.palette($p, border);
 		}
 	}
 }
@@ -1367,31 +1368,31 @@ ul {
 table {
 	tbody {
 		tr {
-			border-color: _palette($p, border);
+			border-color: functions.palette($p, border);
 
 			&:nth-child(2n + 1) {
-				background-color: _palette($p, border-bg);
+				background-color: functions.palette($p, border-bg);
 			}
 		}
 	}
 
 	th {
-		color: _palette($p, fg-bold);
+		color: functions.palette($p, fg-bold);
 	}
 
 	thead {
-		border-color: _palette($p, border);
+		border-color: functions.palette($p, border);
 	}
 
 	tfoot {
-		border-color: _palette($p, border);
+		border-color: functions.palette($p, border);
 	}
 
 	&.alt {
 		tbody {
 			tr {
 				td {
-					border-color: _palette($p, border);
+					border-color: functions.palette($p, border);
 				}
 			}
 		}
@@ -1405,15 +1406,15 @@ input.reset,
 input.button,
 button,
 .button {
-	box-shadow: inset 0 0 0 2px _palette($p, border);
-	color: _palette($p, fg-bold);
+	box-shadow: inset 0 0 0 2px functions.palette($p, border);
+	color: functions.palette($p, fg-bold);
 
 	&:hover {
-		background-color: _palette($p, border-bg);
+		background-color: functions.palette($p, border-bg);
 	}
 
 	&:active {
-		background-color: _palette($p, border2-bg);
+		background-color: functions.palette($p, border2-bg);
 	}
 }
 
@@ -1421,8 +1422,8 @@ button,
 
 .features {
 	li {
-		@include breakpoint('<=small') {
-			border-top-color: _palette($p, border);
+		@include breakpoints.breakpoint('<=small') {
+			border-top-color: functions.palette($p, border);
 		}
 	}
 }
@@ -1430,17 +1431,17 @@ button,
 }
 
 .wrapper {
-	@include padding(6em, 0);
+	@include mixins.padding(6em, 0);
 
 	>.inner {
 		width: 60em;
 		margin: 0 auto;
 
-		@include breakpoint('<=large') {
+		@include breakpoints.breakpoint('<=large') {
 			width: 90%;
 		}
 
-		@include breakpoint('<=medium') {
+		@include breakpoints.breakpoint('<=medium') {
 			width: 100%;
 		}
 	}
@@ -1454,7 +1455,7 @@ button,
 	}
 
 	&.style2 {
-		background-color: _palette(bg);
+		background-color: functions.palette(bg);
 	}
 
 	&.style3 {
@@ -1469,19 +1470,19 @@ button,
 		@include wrapper(accent7);
 	}
 
-	@include breakpoint('<=medium') {
-		@include padding(4em, 3em);
+	@include breakpoints.breakpoint('<=medium') {
+		@include mixins.padding(4em, 3em);
 	}
 
-	@include breakpoint('<=small') {
-		@include padding(3em, 2em);
+	@include breakpoints.breakpoint('<=small') {
+		@include mixins.padding(3em, 2em);
 	}
 }
 
 /* Page Wrapper + Menu */
 
 #page-wrapper {
-	transition: opacity #{_duration(menu)} ease;
+	transition: opacity #{functions.duration(menu)} ease;
 	opacity: 1;
 	padding-top: 3em;
 
@@ -1495,16 +1496,16 @@ button,
 		position: fixed;
 		top: 0;
 		width: 100%;
-		z-index: _misc(z-index-base) + 1;
+		z-index: functions.misc(z-index-base) + 1;
 	}
 }
 
 #menu {
 	transform: translateX(20em);
-	transition: transform #{_duration(menu)} ease;
+	transition: transform #{functions.duration(menu)} ease;
 	-webkit-overflow-scrolling: touch;
-	background: _palette(accent1, bg);
-	color: _palette(accent1, fg-bold);
+	background: functions.palette(accent1, bg);
+	color: functions.palette(accent1, fg-bold);
 	height: 100%;
 	max-width: 80%;
 	overflow-y: auto;
@@ -1513,14 +1514,14 @@ button,
 	right: 0;
 	top: 0;
 	width: 20em;
-	z-index: _misc(z-index-base) + 2;
+	z-index: functions.misc(z-index-base) + 2;
 
 	ul {
 		list-style: none;
 		padding: 0;
 
 		>li {
-			border-top: solid 1px _palette(accent1, border);
+			border-top: solid 1px functions.palette(accent1, border);
 			margin: 0.5em 0 0 0;
 			padding: 0.5em 0 0 0;
 
@@ -1535,12 +1536,12 @@ button,
 				color: inherit;
 				display: block;
 				font-size: 0.8em;
-				letter-spacing: _size(letter-spacing-alt);
+				letter-spacing: functions.size(letter-spacing-alt);
 				outline: 0;
 				text-decoration: none;
 				text-transform: uppercase;
 
-				@include breakpoint('<=small') {
+				@include breakpoints.breakpoint('<=small') {
 					line-height: 3em;
 				}
 			}
@@ -1562,7 +1563,7 @@ button,
 		width: 7em;
 	}
 
-	@include breakpoint('<=small') {
+	@include breakpoints.breakpoint('<=small') {
 		padding: 3em 1.5em;
 	}
 }
@@ -1584,18 +1585,18 @@ body.is-menu-visible {
 /* Header */
 
 #header {
-	transition: background-color #{_duration(transitions)} ease;
-	background: _palette(bg);
+	transition: background-color #{functions.duration(transitions)} ease;
+	background: functions.palette(bg);
 	height: 3em;
 	left: 0;
 	line-height: 3em;
 	position: fixed;
 	top: 0;
 	width: 100%;
-	z-index: _misc(z-index-base);
+	z-index: functions.misc(z-index-base);
 
 	h1 {
-		transition: opacity #{_duration(transitions)} ease;
+		transition: opacity #{functions.duration(transitions)} ease;
 		height: inherit;
 		left: 1.25em;
 		line-height: inherit;
@@ -1608,7 +1609,7 @@ body.is-menu-visible {
 			height: inherit;
 			line-height: inherit;
 
-			@include breakpoint('<=small') {
+			@include breakpoints.breakpoint('<=small') {
 				font-size: 0.8em;
 			}
 		}
@@ -1633,10 +1634,10 @@ body.is-menu-visible {
 
 				>a {
 					border: 0;
-					color: _palette(fg-bold);
+					color: functions.palette(fg-bold);
 					display: block;
 					font-size: 0.8em;
-					letter-spacing: _size(letter-spacing-alt);
+					letter-spacing: functions.size(letter-spacing-alt);
 					padding: 0 1.5em;
 					text-transform: uppercase;
 
@@ -1655,7 +1656,7 @@ body.is-menu-visible {
 							width: 2em;
 						}
 
-						@include breakpoint('<=small') {
+						@include breakpoints.breakpoint('<=small') {
 							padding: 0 1.5em;
 
 							span {
@@ -1664,7 +1665,7 @@ body.is-menu-visible {
 						}
 					}
 
-					@include breakpoint('<=small') {
+					@include breakpoints.breakpoint('<=small') {
 						padding: 0 0 0 1.5em;
 					}
 				}
@@ -1713,7 +1714,7 @@ body.is-menu-visible {
 		&:after {
 			transition: width 0.85s ease;
 			transition-delay: 0.25s;
-			background: _palette(fg-bold);
+			background: functions.palette(fg-bold);
 			content: '';
 			display: block;
 			height: 2px;
@@ -1733,7 +1734,7 @@ body.is-menu-visible {
 	}
 
 	p {
-		letter-spacing: _size(letter-spacing-alt);
+		letter-spacing: functions.size(letter-spacing-alt);
 		text-transform: uppercase;
 
 		a {
@@ -1751,11 +1752,11 @@ body.is-menu-visible {
 		font-size: 0.8em;
 		height: 8.5em;
 		left: 50%;
-		letter-spacing: _size(letter-spacing-alt);
+		letter-spacing: functions.size(letter-spacing-alt);
 		margin-left: -8.5em;
 		opacity: 1;
 		outline: 0;
-		padding-left: _size(letter-spacing-alt);
+		padding-left: functions.size(letter-spacing-alt);
 		position: absolute;
 		text-align: center;
 		text-transform: uppercase;
@@ -1780,10 +1781,10 @@ body.is-menu-visible {
 
 	&:after {
 		pointer-events: none;
-		transition: opacity #{_duration(fadein)} ease-in-out;
+		transition: opacity #{functions.duration(fadein)} ease-in-out;
 		transition-delay: 1.25s;
 		content: '';
-		background: _palette(bg);
+		background: functions.palette(bg);
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -1793,8 +1794,8 @@ body.is-menu-visible {
 		opacity: 0;
 	}
 
-	@include breakpoint('<=small') {
-		@include padding(7em, 3em);
+	@include breakpoints.breakpoint('<=small') {
+		@include mixins.padding(7em, 3em);
 		height: auto;
 		min-height: 0;
 
@@ -1857,7 +1858,7 @@ body.is-preload {
 			width: 30%;
 		}
 
-		@include breakpoint('<=medium') {
+		@include breakpoints.breakpoint('<=medium') {
 			display: block;
 			text-align: center;
 
@@ -1874,7 +1875,7 @@ body.is-preload {
 			}
 		}
 
-		@include breakpoint('<=small') {
+		@include breakpoints.breakpoint('<=small') {
 			.actions {
 				max-width: none;
 			}
@@ -1886,7 +1887,7 @@ body.is-preload {
 
 #main {
 	>header {
-		@include padding(12em, 0);
+		@include mixins.padding(12em, 0);
 		background-image: linear-gradient(top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("img/banner.jpg");
 		background-attachment: fixed;
 		background-position: center center;
@@ -1896,12 +1897,12 @@ body.is-preload {
 
 		h2 {
 			font-size: 1.75em;
-			margin: 0 0 (_size(element-margin) * 0.25) 0;
+			margin: 0 0 (functions.size(element-margin) * 0.25) 0;
 		}
 
 		p {
 			color: inherit;
-			letter-spacing: _size(letter-spacing-alt);
+			letter-spacing: functions.size(letter-spacing-alt);
 			text-transform: uppercase;
 			top: 0;
 
@@ -1910,24 +1911,24 @@ body.is-preload {
 			}
 		}
 
-		@include breakpoint('<=xlarge') {
-			@include padding(10em, 0);
+		@include breakpoints.breakpoint('<=xlarge') {
+			@include mixins.padding(10em, 0);
 		}
 
-		@include breakpoint('<=large') {
-			@include padding(8em, 3em);
+		@include breakpoints.breakpoint('<=large') {
+			@include mixins.padding(8em, 3em);
 		}
 
-		@include breakpoint('<=medium') {
-			@include padding(10em, 3em);
+		@include breakpoints.breakpoint('<=medium') {
+			@include mixins.padding(10em, 3em);
 		}
 
-		@include breakpoint('<=small') {
-			@include padding(5em, 3em);
+		@include breakpoints.breakpoint('<=small') {
+			@include mixins.padding(5em, 3em);
 
 			h2 {
 				font-size: 1.25em;
-				margin: 0 0 (_size(element-margin) * 0.5) 0;
+				margin: 0 0 (functions.size(element-margin) * 0.5) 0;
 			}
 		}
 	}
@@ -1944,32 +1945,32 @@ body.is-mobile {
 /* Footer */
 
 #footer {
-	@include padding(6em, 0);
-	background-color: darken(_palette(bg), 8);
+	@include mixins.padding(6em, 0);
+	background-color: color.adjust(functions.palette(bg), $lightness: -8);
 	text-align: center;
 
 	.icons {
 		font-size: 1.25em;
 
 		a {
-			color: _palette(fg-light);
+			color: functions.palette(fg-light);
 
 			&:hover {
-				color: _palette(fg);
+				color: functions.palette(fg);
 			}
 		}
 	}
 
 	.copyright {
-		color: _palette(fg-light);
+		color: functions.palette(fg-light);
 		font-size: 0.8em;
-		letter-spacing: _size(letter-spacing-alt);
+		letter-spacing: functions.size(letter-spacing-alt);
 		list-style: none;
 		padding: 0;
 		text-transform: uppercase;
 
 		li {
-			border-left: solid 1px _palette(fg-light);
+			border-left: solid 1px functions.palette(fg-light);
 			display: inline-block;
 			line-height: 1em;
 			margin-left: 1em;
@@ -1985,11 +1986,11 @@ body.is-mobile {
 				color: inherit;
 
 				&:hover {
-					color: _palette(fg);
+					color: functions.palette(fg);
 				}
 			}
 
-			@include breakpoint('<=xsmall') {
+			@include breakpoints.breakpoint('<=xsmall') {
 				border: 0;
 				display: block;
 				line-height: 1.65em;
@@ -1999,12 +2000,12 @@ body.is-mobile {
 		}
 	}
 
-	@include breakpoint('<=medium') {
-		@include padding(4em, 3em);
+	@include breakpoints.breakpoint('<=medium') {
+		@include mixins.padding(4em, 3em);
 	}
 
-	@include breakpoint('<=small') {
-		@include padding(3em, 2em);
+	@include breakpoints.breakpoint('<=small') {
+		@include mixins.padding(3em, 2em);
 	}
 }
 
@@ -2021,7 +2022,7 @@ body.landing {
 	}
 
 	#footer {
-		background-color: darken(transparentize(_palette(bg), 0.1), 8);
+		background-color: color.adjust(color.adjust(functions.palette(bg), $alpha: -0.1), $lightness: -8);
 	}
 }
 
@@ -2040,7 +2041,7 @@ body.is-mobile {
 		}
 
 		#footer {
-			background-color: darken(_palette(bg), 8);
+			background-color: color.adjust(functions.palette(bg), $lightness: -8);
 		}
 	}
 }
