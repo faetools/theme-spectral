@@ -1,3 +1,11 @@
+{{- /*
+audio/files returns the audio files audio/featured returns for what it is
+given, a page, alone or as Page, or, given such a list of files, that list as
+it is.
+
+.       any
+returns []map[string]any
+*/ -}}
 {{ $page := . }}
 {{ $files := slice }}
 

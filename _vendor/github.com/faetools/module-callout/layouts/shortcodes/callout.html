@@ -1,6 +1,16 @@
+{{- /*
+callout renders Inner in a callout, as the callout partial renders it, of
+class color, after icon where given: an image where icon is a URL, else icon
+as text, such as an emoji.
+
+color  string  optional
+icon   string  optional
+inner  template.HTML
+*/ -}}
 {{- partial "callout" (dict
 	"Color" (.Get "color")
-	"Icon"  (.Get "icon")
+	"Icon" (.Get "icon")
 	"Inner" .Inner
 	"Page" .Page
- ) -}}
+)
+-}}

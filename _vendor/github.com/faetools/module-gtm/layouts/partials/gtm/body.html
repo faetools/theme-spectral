@@ -1,6 +1,12 @@
+{{- /*
+gtm/body renders the Google Tag Manager iframe for browsers without
+JavaScript, for the container the site's GTM parameter names, where it has
+one. Google wants it right after the opening body tag.
+
+. page.Page
+*/ -}}
 {{ with .Site.Params.GTM }}
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ . }}"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+	<!-- Google Tag Manager (noscript) -->
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ . }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<!-- End Google Tag Manager (noscript) -->
 {{ end }}

@@ -1,3 +1,11 @@
+{{/*
+font-awesome/style returns the style of the Font Awesome icon a class names,
+as font-awesome/name returns it: fab where it is a brand, such as fa-github,
+else fas.
+
+.       string
+returns string
+*/}}
 {{ $style := "fas" }}
 
 {{ if . | in (slice
@@ -502,7 +510,8 @@
 	"fa-korvue"
 	"fa-pix"
 	"fa-steam-symbol"
-	) }}
+)
+}}
 	{{ $style = "fab" }}
 {{ end }}
 

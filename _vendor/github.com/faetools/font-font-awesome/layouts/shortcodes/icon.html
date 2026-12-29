@@ -1,7 +1,15 @@
-{{- $name := .Get 0 -}}
+{{- /*
+icon renders the Font Awesome icon a name gives, with the classes
+font-awesome/classes finds for it, followed by Inner, where given, in a
+span. It fails without name.
+
+0 name  string
+inner   template.HTML  optional
+*/ -}}
+{{- $name := .Get 0 | default (.Get "name") -}}
 
 {{- if not $name -}}
-	{{- errorf "icon shortcode requires a parameter" -}}
+	{{- errorf "icon shortcode requires a name: %s" .Position -}}
 {{- end -}}
 
 <i aria-hidden=true class="{{ partial "font-awesome/classes" $name }}"></i>

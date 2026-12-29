@@ -1,3 +1,17 @@
+{{- /*
+paypal/button-subscription renders a PayPal button that subscribes to the
+plan id, loading PayPal's SDK once per page with the client ID in
+params.paypal.clientID, else in sandbox mode, with a warning. shape, color,
+layout and label style the button, as PayPal names its options: rect, blue,
+horizontal and paypal by default. It fails without id, or where PayPal does
+not serve its SDK for the client ID.
+
+0 id    string
+shape   string  optional
+color   string  optional
+layout  string  optional
+label   string  optional
+*/ -}}
 {{ $id := .Get 0 | default (.Get "id") }}
 {{ $clientID := .Site.Params.PayPal.ClientID | default "sb" }}
 
@@ -19,9 +33,14 @@
 		Download PayPal SDK to check if the client ID is valid.
 		NOTE: We ran into problems using a local copy of the the SDK.
 	*/}}
-	{{ with (resources.GetRemote $sdkSrc).Err }}{{ if ne .Data.StatusCode 200 }}
-		{{ errorf "Couldn't fetch PayPal SDK from %s, got %s with body:\n%s" $sdkSrc .Data.Status .Data.Body }}
-	{{ end }}{{ end }}
+	{{ with try (resources.GetRemote $sdkSrc) }}
+		{{/* Hugo can't name the SDK's media type, application/javascript, but only an answer of 200 gets it that far. */}}
+		{{ with .Err }}
+			{{- if not (strings.Contains . "failed to resolve media type") }}
+				{{ errorf "Couldn't fetch the PayPal SDK from %s, is params.paypal.clientID right? %s" $sdkSrc . }}
+			{{ end }}
+		{{- end }}
+	{{ end }}
 
 	<script
 		src="{{ $sdkSrc }}"

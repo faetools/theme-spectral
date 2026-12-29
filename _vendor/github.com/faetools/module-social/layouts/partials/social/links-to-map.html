@@ -1,10 +1,18 @@
 {{/*
-	This partial transforms a list of social media links into a map so we can easily get the ID, link and weight.
+social/links-to-map returns a map of the social media links it is given:
+links, the list as given; byWeight, a map for each link, in the list's
+order; and each of those maps again under its service's name, as named and
+in lower case. Each map holds link; id, the last part of the link's path
+without a leading @; name, the service's, from the link's host; icon_class,
+its Font Awesome classes; weight, its place in the list from 1; and
+followURL, the link, or for YouTube, Twitter and Odysee one that asks to
+subscribe or follow.
 
-	TODO
-	- enable email: <li><a href="mailto:{{ . }}" class="icon fa-envelope-o"><span class="label">Email</span></a></li>
-	- enable phone: <li><a href="tel:{{ . }}" class="icon fa-phone"><span class="label">Phone</span></a></li>
-	- enable smart implementation of WhatsApp
+TODO: email (mailto:) and phone (tel:) links, and a smart implementation of
+WhatsApp, which warns for now.
+
+.       []any
+returns map[string]any
 */}}
 
 {{ $social := newScratch }}
@@ -16,16 +24,10 @@
 	{{ $url := urls.Parse $link }}
 
 	{{/* Extract the ID out of the link */}}
-	{{ $id := $url.Path |
-		strings.TrimSuffix "/" |
-		replaceRE `^.*\/` "" |
-		strings.TrimPrefix "@" }}
+	{{ $id := $url.Path | strings.TrimSuffix "/" | replaceRE `^.*\/` "" | strings.TrimPrefix "@" }}
 
 	{{/* Get the name of the service */}}
-	{{ $name := $url.Host |
-		replaceRE `^(www\.|api\.|)` "" |
-		replaceRE `\..*$` "" |
-		title }}
+	{{ $name := $url.Host | replaceRE `^(www\.|api\.|)` "" | replaceRE `\..*$` "" | title }}
 	{{ if eq $url.Host "t.me" }}{{ $name = "Telegram" }}{{ end }}
 
 	{{ $icon := partial "font-awesome/classes" $name }}

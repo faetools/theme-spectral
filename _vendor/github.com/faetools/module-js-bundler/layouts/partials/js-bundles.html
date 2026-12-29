@@ -1,12 +1,27 @@
+{{- /*
+js-bundles returns the site's script bundles by key, each a map of location,
+sc and bundle: location is footer; sc is the shortcode the bundle is for, if
+any, as in the key footer-sc; and bundle is the minified, fingerprinted
+JavaScript. It reads nothing of what it is given; footer/js caches it per
+language.
+
+It bundles every JavaScript file among the site's assets whose name does not
+start with an underscore: at the top, under js/, in a folder named footer or
+after a shortcode, or under shortcodes/. Files with a further .tpl extension
+it runs as templates with the site. It leaves out the scripts of a shortcode
+no page uses, and bundles those of a shortcode one page uses apart.
+
+returns map[string]any
+*/ -}}
 <!--
-	This partial will bundle all JavaScript files into minified files.
+This partial will bundle all JavaScript files into minified files.
 
-	It will collect all JavaScript files with an additional .tpl suffix and execute them as templates with the site as input.
+It will collect all JavaScript files with an additional .tpl suffix and execute them as templates with the site as input.
 
-	It checks if you have JavaScript files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
+It checks if you have JavaScript files in any folders corresponding to your shortcodes. If so, it will either add it to the bundle (if used in more than one of the pages) or in the one page it is used.
 
-	Note:
-	- If you care about order: We will go alphabetically. So you can name your files accordingly so they are in the order you desire.
+Note:
+- If you care about order: We will go alphabetically. So you can name your files accordingly so they are in the order you desire.
 -->
 
 <!-- Initialize scratches, location, flag. -->
@@ -29,9 +44,11 @@
 {{ $singleUseShortcodes := slice }}
 {{ range $sc := uniq $dirs }}
 	{{ $numUses := 0 }}
-	{{ range site.Pages }}{{ if .HasShortcode $sc }}
-		{{ $numUses = $numUses | add 1 }}
-	{{ end }}{{ end }}
+	{{ range site.Pages }}
+		{{- if .HasShortcode $sc }}
+			{{ $numUses = $numUses | add 1 }}
+		{{ end }}
+	{{- end }}
 
 	{{ if eq $numUses 1 }}
 		{{ $singleUseShortcodes = $singleUseShortcodes | append $sc }}
@@ -51,8 +68,7 @@
 
 {{ $filename := "[!_]*.js{,.tpl}" }}
 
-{{ with resources.Match (print $top $filename) |
-	append (resources.Match (print $top2 $filename)) }}
+{{ with resources.Match (print $top $filename) | append (resources.Match (print $top2 $filename)) }}
 	{{ $collections.Set "footer" . }}
 {{ end }}
 
@@ -67,8 +83,7 @@
 
 <!-- Append all files in assets or respective folders for the location. -->
 {{ range $location := $locations }}
-	{{ with resources.Match (printf "%s%s/%s" $top $location $filename) |
-		append (resources.Match (printf "%s%s/%s" $top2 $location $filename)) }}
+	{{ with resources.Match (printf "%s%s/%s" $top $location $filename) | append (resources.Match (printf "%s%s/%s" $top2 $location $filename)) }}
 		{{ $collections.Add $location . }}
 	{{ end }}
 
@@ -112,8 +127,8 @@
 		*/}}
 		{{ if $isTemplate }}
 			<!--
-				Transform foo.js.tpl into foo-en.js.
-				This ensures the template is executed once per website.
+			Transform foo.js.tpl into foo-en.js.
+			This ensures the template is executed once per website.
 			-->
 			{{ $path = $path | strings.TrimSuffix ".tpl" }}
 			{{ $ext := path.Ext $path }}
@@ -127,7 +142,7 @@
 		{{ end }}
 
 		<!--
-			Save the result.
+		Save the result.
 		-->
 		{{ $scripts.Add $key $style }}
 	{{ end }}

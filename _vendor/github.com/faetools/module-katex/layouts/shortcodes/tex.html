@@ -1,1 +1,8 @@
+{{- /*
+tex writes Inner for KaTeX to typeset: inline, between \( and \), where
+inline is true, else as a block, between \[ and \].
+
+inline  bool  optional
+inner   template.HTML
+*/ -}}
 {{ if .Get "inline" }}\({{ else }}\[{{ end }}{{ .Inner }}{{ if .Get "inline" }}\){{ else }}\]{{ end }}

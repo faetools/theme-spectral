@@ -1,3 +1,9 @@
+{{- /*
+prev-next renders a navigation with links to the previous and the next page
+in a page's section, by their titles, where there are such pages.
+
+. page.Page
+*/ -}}
 <nav class="prev-next">
 	{{ with .PrevInSection }}
 		<a href="{{ .RelPermalink }}" class="prev">&laquo;&nbsp;{{ .Title }}</a>

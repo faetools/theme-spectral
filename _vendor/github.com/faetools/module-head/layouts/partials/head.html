@@ -1,5 +1,15 @@
 {{- /*
-	The HTML <head> element contains machine-readable information (metadata) about the document, like its title, scripts, and style sheets.
+head renders the head element of a page, which holds machine-readable
+information (metadata) about the document, like its title, scripts and
+style sheets: its character set, viewport and robots tags; its SEO title and
+description, else the site's description; its author; Google Tag Manager;
+its related links; its style sheets; its Open Graph, Facebook and Twitter
+tags; head/csp, where the site has one; its schema.org tags and graph; DNS
+prefetch hints; the site's icons; Google's site verification, where the
+site's googleSiteVerification parameter holds it; the referrer policy; TeX;
+and, last, hooks/head-end, where a site adds its own.
+
+. page.Page
 */ -}}
 <head>
 
@@ -48,22 +58,22 @@
 	<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
 	<!--
-		Define the title that appears in the browser tab and search results.
-		This is the only tag that is actually mandatory.
+	Define the title that appears in the browser tab and search results.
+	This is the only tag that is actually mandatory.
 	-->
 	<title>{{ partialCached "seo/title" . . }}</title>
 
 	<!--
-		Provide a short description of the page. In some situations, this description is used in the snippet shown in search results.
+	Provide a short description of the page. In some situations, this description is used in the snippet shown in search results.
 	-->
 	{{- with partialCached "seo/description" . . | default .Site.Params.description }}
-	<meta name="description" content="{{ . | plainify }}" />
+		<meta name="description" content="{{ . | plainify }}" />
 	{{- end }}
 
 	<!--
-		NOTE: We don't use meta keywords anymore, e.g. something like this:
-		<meta name="keywords" content="seo, search engine optimization"/>
-		See: https://ahrefs.com/blog/meta-keywords/
+	NOTE: We don't use meta keywords anymore, e.g. something like this:
+	<meta name="keywords" content="seo, search engine optimization"/>
+	See: https://ahrefs.com/blog/meta-keywords/
 	-->
 
 	{{/* author, esp. on blog posts */}}
@@ -72,19 +82,19 @@
 	{{ end }}
 
 	<!--
-		Google wants us to place this snippet "preferably as close to the opening <head> tag as possible, but below any dataLayer declarations."
+	Google wants us to place this snippet "preferably as close to the opening <head> tag as possible, but below any dataLayer declarations."
 		https://support.google.com/tagmanager/answer/6103696
 
 		(By "dataLayer declarations", they mean a GTM specific JS object which we can make part of the partial.)
-	-->
-	{{ partialCached "gtm/head" . }}
+		-->
+		{{ partialCached "gtm/head" . }}
 
-	<!--
+		<!--
 		Reference related links.
-	-->
-	{{ partial "head/links" . }}
+		-->
+		{{ partial "head/links" . }}
 
-	{{/*
+		{{/*
 		TODO these were on some pages on AGL:
 		<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400%2C400italic%2C700%2C900%7CRoboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700&#038;display=swap" data-rocket-async="style" as="style" onload="this.onload=null;this.rel='stylesheet'" />
 		<link rel="preload" href="https://fonts.googleapis.com/css?family=Roboto%3A300%2C400italic%2C600italic%2C700italic%2C400%2C600%2C700%7CRoboto%3A300%2C400%2C400italic%2C700%2C900&#038;display=swap" data-rocket-async="style" as="style" onload="this.onload=null;this.rel='stylesheet'" />
@@ -98,42 +108,42 @@
 		- check how to load them if not
 	 */}}
 
-	<!--
+		<!--
 		Add stylesheets which are links to bundled css.
-	-->
-	{{ partial "head/css" . }}
+		-->
+		{{ partial "head/css" . }}
 
-	{{- /*
+		{{- /*
 		Open Graph protocol
 		We are providing open graph tags.
 		Documentation: https://ogp.me/
 		better than template "_internal/opengraph.html" .
 	*/ -}}
-	{{ partial "head/open-graph" . }}
+		{{ partial "head/open-graph" . }}
 
-	<!--
+		<!--
 		Facebook uses the open graph protocal.
 		Additional tags are included in this partial.
-	-->
-	{{ partial "head/facebook" . }}
+		-->
+		{{ partial "head/facebook" . }}
 
-	{{- /*
+		{{- /*
 		Twitter Card data
 		(better than template "_internal/twitter_cards.html" .)
 	*/ -}}
-	{{ partial "head/twitter" . }}
+		{{ partial "head/twitter" . }}
 
-	<!--
+		<!--
 		Content Security Policy TODO
-	-->
-	{{ if templates.Exists "head/csp" }}
-	{{ partialCached "head/csp" . }}
-	{{ end }}
+		-->
+		{{ if templates.Exists "_partials/head/csp.html" }}
+			{{ partialCached "head/csp" . }}
+		{{ end }}
 
-	<!--
+		<!--
 		Progressive Web App TODO
-	-->
-	{{/*  {{ with .Site.GetPage "/manifest.json" }}
+		-->
+		{{/*  {{ with .Site.GetPage "/manifest.json" }}
 	 <!--
 		Allow users to add the page to their home screen and use it as an app.
 
@@ -147,53 +157,53 @@
 	<meta name="theme-color" content="#fff">
 	{{ end }}  */}}
 
-	<!--
+		<!--
 		Site Icons TODO
 		Note: rel="shortcut icon" considered harmful - https://mathiasbynens.be/notes/rel-shortcut-icon
-	-->
-	{{/*  <link rel="icon" href="">  */}}
-	{{/*  {{ partialCached "head/icons" . }}  */}}
+		-->
+		{{/*  <link rel="icon" href="">  */}}
+		{{/*  {{ partialCached "head/icons" . }}  */}}
 
-	{{- /*
+		{{- /*
 		Schema.org
 		Documentation: https://schema.org/docs/documents.html
 		(better than template "_internal/schema.html" .)
 	*/ -}}
-	{{ partial "head/schema-tags" . }}
+		{{ partial "head/schema-tags" . }}
 
-	<!--
+		<!--
 		Generate the schema graph.
 		In Wordpress, this would be generated by the yoast plug-in.
 		Documentation: https://schema.org/docs/documents.html
-	-->
-	{{ partial "head/schema-graph" . }}
+		-->
+		{{ partial "head/schema-graph" . }}
 
-	<!--
+		<!--
 		DNS prefetch
-	-->
-	{{ partial "head/dns-prefetch" . }}
+		-->
+		{{ partial "head/dns-prefetch" . }}
 
-	{{- /*
+		{{- /*
 		Site icons (favicons)
 	*/ -}}
-	{{ partial "head/icons" . }}
+		{{ partial "head/icons" . }}
 
-	<!--
+		<!--
 		Allow for google to verify your site by setting the respective parameter.
 		TODO: test
-	-->
-	{{- with .Site.Params.googleSiteVerification -}}
-   	 	<meta name="google-site-verification" content="{{ . }}">
-	{{ end }}
+		-->
+		{{- with .Site.Params.googleSiteVerification -}}
+			<meta name="google-site-verification" content="{{ . }}">
+		{{ end }}
 
-	<!--
+		<!--
 		The origin, path, and querystring of the URL are sent as a referrer when the protocol security level stays the same (HTTP→HTTP, HTTPS→HTTPS) or improves (HTTP→HTTPS), but isn't sent to less secure destinations (HTTPS→HTTP).
-	-->
-	<meta name="referrer" content="no-referrer-when-downgrade">
+		-->
+		<meta name="referrer" content="no-referrer-when-downgrade">
 
-	<!-- TODO phase out in favor of JS bundler -->
-	{{ partial "inject/tex" . }}
+		<!-- TODO phase out in favor of JS bundler -->
+		{{ partial "inject/tex" . }}
 
-	{{- /* Custom additions to the head */ -}}
-	{{- partial "hooks/head-end" . -}}
-</head>
+		{{- /* Custom additions to the head */ -}}
+		{{- partial "hooks/head-end" . -}}
+	</head>

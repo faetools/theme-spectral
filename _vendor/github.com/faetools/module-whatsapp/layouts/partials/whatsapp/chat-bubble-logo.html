@@ -1,7 +1,13 @@
+{{- /*
+whatsapp/chat-bubble-logo renders the WhatsApp logo, WhatsApp.svg among the
+site's assets, at 32 by 32 pixels, titled to invite a chat.
+*/ -}}
 {{- partial "img/render" (dict
 	"Page" site.Home
 	"Title" "Click to chat with me on WhatsApp"
 	"Text" "WhatsApp Logo"
 	"ImageName" "WhatsApp.svg"
 	"Width" 32
-	"Height" 32) -}}
+	"Height" 32
+)
+-}}

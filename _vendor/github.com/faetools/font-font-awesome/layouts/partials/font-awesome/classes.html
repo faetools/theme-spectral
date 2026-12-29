@@ -1,3 +1,11 @@
+{{/*
+font-awesome/classes returns the classes of the Font Awesome icon a name
+gives, as an i element takes them: its style, as font-awesome/style finds
+it, and its class, as font-awesome/name finds it, as "fab fa-github".
+
+.       string
+returns string
+*/}}
 {{ $name := partial "font-awesome/name" . }}
 {{ $style := partial "font-awesome/style" $name }}
 

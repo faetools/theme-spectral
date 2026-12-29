@@ -1,10 +1,18 @@
+{{- /*
+footer/js adds, deferred, the script bundles js-bundles builds that a page
+needs: the footer bundle, then those of the shortcodes the page uses.
+
+. page.Page
+*/ -}}
 {{ $bundles := partialCached "js-bundles" . .Lang }}
 
 {{/* Collect shortcodes we have stylesheets for */}}
 {{ $shortcodes := slice }}
-{{ range $bundles }}{{ with index . "sc" }}
-	{{ $shortcodes = $shortcodes | append . }}
-{{ end }}{{ end }}
+{{ range $bundles }}
+	{{- with index . "sc" }}
+		{{ $shortcodes = $shortcodes | append . }}
+	{{ end }}
+{{- end }}
 
 {{/* Collect bundles for this page */}}
 {{ $pageBundles := newScratch }}
@@ -14,11 +22,13 @@
 		{{ $pageBundles.Add $medium (slice .) }}
 	{{ end }}
 
-	{{ range $shortcodes }}{{ if $.HasShortcode . }}
-		{{ with index $bundles (printf "%s-%s" $medium .) }}
-			{{ $pageBundles.Add $medium (slice .) }}
+	{{ range $shortcodes }}
+		{{- if $.HasShortcode . }}
+			{{ with index $bundles (printf "%s-%s" $medium .) }}
+				{{ $pageBundles.Add $medium (slice .) }}
+			{{ end }}
 		{{ end }}
-	{{ end }}{{ end }}
+	{{- end }}
 {{ end }}
 
 {{/*
@@ -26,8 +36,10 @@
 	We must load them in order: main, table, desktop, shortcode, print.
 */}}
 
-{{ range $pageBundles.Get "footer" }}{{ with index . "bundle" }}
+{{ range $pageBundles.Get "footer" }}
+	{{- with index . "bundle" }}
 	<script src="{{ .RelPermalink }}"
-		{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}
-		defer></script>
-{{ end }}{{ end }}
+			{{ with .Data.Integrity }}integrity="{{ . }}"{{ end }}
+			defer></script>
+	{{ end }}
+{{- end }}

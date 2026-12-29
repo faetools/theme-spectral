@@ -1,3 +1,16 @@
+{{- /*
+money writes amount in currency, as money/string writes it, followed by the
+amount converted to the site's target currency, params.money.target, USD by
+default, in parentheses, or, where replace is true, the converted amount
+alone, in a span for the module's script to convert again in the reader's
+browser. It converts with params.money.rates, else the latest rates from
+Open Exchange Rates, and fails without either, or without a rate for either
+currency.
+
+0 amount    float64
+1 currency  string
+replace     bool     optional
+*/ -}}
 {{- $base_amount := .Get "amount" | default (.Get 0) | float -}}
 {{- $base := .Get "currency" | default (.Get 1) -}}
 {{- $replace := .Get "replace" -}}
@@ -13,7 +26,7 @@
 
 <!-- only write now if it should not be replaced by conversion -->
 {{- if not $replace -}}
-    {{- $base_str -}}
+	{{- $base_str -}}
 {{- end -}}
 
 {{- /* define span for eventual use by the script  */ -}}
@@ -24,42 +37,50 @@
 	{{ if $replace }}replace="true"{{ end }}
 >
 
-{{- /* now add converted amount */ -}}
-{{- if eq $base $target -}}
-	{{- /* if it needs to be replaced, write it in the span */ -}}
-	{{- if $replace -}}
-		{{- $base_str -}}
-	{{- end -}}
-{{- else -}}
-	{{ $appID := getenv "OPENEXCHANGERATES_APP_ID"}}
-	{{ if not $appID }}
-		{{ errorf "OPENEXCHANGERATES_APP_ID not set" }}
-	{{ end }}
+	{{- /* now add converted amount */ -}}
+	{{- if eq $base $target -}}
+		{{- /* if it needs to be replaced, write it in the span */ -}}
+		{{- if $replace -}}
+			{{- $base_str -}}
+		{{- end -}}
+	{{- else -}}
+		{{/* units of each currency per US dollar: the site's own, else the latest from Open Exchange Rates */}}
+		{{ $rates := site.Params.money.rates }}
+		{{ if not $rates }}
+			{{ $appID := getenv "OPENEXCHANGERATES_APP_ID" }}
+			{{ if not $appID }}
+				{{ errorf "money: set params.money.rates or OPENEXCHANGERATES_APP_ID to convert %s to %s" $base $target }}
+			{{ end }}
 
-	{{/* fetch the latest exchane rates */}}
-	{{- $latestJSON := printf "https://openexchangerates.org/api/latest.json?app_id=%s&base=USD&symbols=%s,%s" $appID $base $target | resources.GetRemote  -}}
-	{{ with $latestJSON.Err }}
-		{{ errorf "fetching exchange rates: %s" . }}
-	{{ end }}
+			{{ $url := printf "https://openexchangerates.org/api/latest.json?app_id=%s&base=USD&symbols=%s,%s" $appID $base $target }}
+			{{ with try (resources.GetRemote $url) }}
+				{{ with .Err }}
+					{{/* The error names the URL: keep the app ID out of the log. */}}
+					{{ errorf "money: fetching exchange rates: %s" (replace (string .) $appID "…") }}
+				{{ else }}
+					{{ $rates = (transform.Unmarshal .Value).rates }}
+				{{ end }}
+			{{ end }}
+		{{ end }}
 
-	{{/* get the rates */}}
-	{{ $rates := (transform.Unmarshal $latestJSON).rates }}
-
-	{{/*
+		{{/*
 		convert to USD and then to target currency
 		if target is USD, then $target_rate will be 1
 	*/}}
-	{{ $base_rate := index $rates $base | float }}
-	{{ $target_rate := index $rates $target | float }}
-	{{ $target_amount := div $base_amount $base_rate | mul $target_rate }}
+		{{ $base_rate := index $rates $base | float }}
+		{{ $target_rate := index $rates $target | float }}
+		{{ if not (and $base_rate $target_rate) }}
+			{{ errorf "money: no exchange rate for %s or %s" $base $target }}
+		{{ end }}
+		{{ $target_amount := div $base_amount $base_rate | mul $target_rate }}
 
-	{{- $target_str := partial "money/string" (dict "Amount" $target_amount "Currency" $target) -}}
+		{{- $target_str := partial "money/string" (dict "Amount" $target_amount "Currency" $target) -}}
 
-	{{- if $replace -}}
-		~{{ $target_str }}
-	{{- else -}}
-		(~ {{ $target_str }})
+		{{- if $replace -}}
+			~{{ $target_str }}
+		{{- else -}}
+			(~ {{ $target_str }})
+		{{- end -}}
+
 	{{- end -}}
-
-{{- end -}}
 </span>{{ "" -}}

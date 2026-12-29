@@ -1,17 +1,18 @@
 {{/*
-  Purpose: Performs a step in the compression of an image.
+img/compress-step fills Image to Dimensions at Quality, in Format, and, calling
+itself with each new bound, narrows MinQuality and MaxQuality down to the best
+quality that keeps the image within MaxFileSize bytes. Compressed is the best
+image so far, which it passes itself.
 
-  Input Parameters:
-    - Image (required): The original image object.
-	- Dimensions (required): The desired image dimensions.
-	- Quality (required): The desired image quality.
-	- Format (required): The desired image format.
-	- MaxFileSize (required): The maximum file size in bytes.
-	- MinQuality (required): The minimum quality to use.
-	- MaxQuality (required): The maximum quality to use.
-
-  Output:
-    Returns the compressed image.
+Image       images.ImageResource
+Dimensions  map[string]any
+Quality     int
+Format      string
+MaxFileSize int
+MinQuality  int
+MaxQuality  int
+Compressed  images.ImageResource  optional
+returns     images.ImageResource
 */}}
 
 {{/* Required Parameters Checks */}}
@@ -32,7 +33,8 @@
 {{/* Generate a new image with selected quality and convert to a different format. */}}
 {{ $options := printf "%s q%d Smart %s" .Dimensions.String .Quality .Format }}
 {{ if or (ne .Quality 100) (ne .Image.MediaType.SubType .Format)
-	(ne .Image.Width .Dimensions.Width) (ne .Image.Height .Dimensions.Height) }}
+	(ne .Image.Width .Dimensions.Width) (ne .Image.Height .Dimensions.Height)
+}}
 	{{ $img = .Image.Fill $options }}
 {{ end }}
 
@@ -45,7 +47,7 @@
 
 {{/* Debugging. */}}
 {{ if le $size 1 }}
-    {{ errorf "For some reason, resized image %s with options %s has file size %d." .Image $options $size }}
+	{{ errorf "For some reason, resized image %s with options %s has file size %d." .Image $options $size }}
 {{ end }}
 
 {{/* Define new upper and lower bounds, save the image if the file size is not too large. */}}
@@ -57,9 +59,11 @@
 	{{/*
 		Image is too big, use another compressed image we got earlier if it is smaller.
 	*/}}
-	{{ with .Compressed }}{{ if lt (len .Content) $size }}
-		{{ $img = . }}
-	{{ end }}{{ end }}
+	{{ with .Compressed }}
+		{{- if lt (len .Content) $size }}
+			{{ $img = . }}
+		{{ end }}
+	{{- end }}
 
 	{{/* Reduce the maximum quality to at least one lower as the quality we tried. */}}
 	{{ $params = dict "MaxQuality" (sub .Quality 1) "Compressed" $img | merge $params }}
@@ -68,8 +72,7 @@
 {{/* If the quality bounds are not equal, do another step. */}}
 {{ if lt $params.MinQuality $params.MaxQuality }}
 	{{/* Try the average between the quality bounds as new quality but don't reduce quality by more than 10. */}}
-	{{ $quality := div (add $params.MinQuality $params.MaxQuality) 2 |
-		math.Max (sub .Quality 10) | int }}
+	{{ $quality := div (add $params.MinQuality $params.MaxQuality) 2 | math.Max (sub .Quality 10) | int }}
 
 	{{ $params = dict "Quality" $quality | merge $params }}
 	{{ $img = partial "img/compress-step" $params }}

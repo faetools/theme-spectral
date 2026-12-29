@@ -1,3 +1,12 @@
+{{- /*
+stripe/pricing-table renders the Stripe pricing table ID with the publishable
+Key, loading Stripe's pricing table script, copied to the site, once per
+Page. It fails without ID or Key.
+
+Page page.Page
+ID   string
+Key  string
+*/ -}}
 {{- $flag := "stripe-pricing-table-script-injected" -}}
 {{- if not ($.Page.Scratch.Get $flag) -}}
 	{{- $.Page.Scratch.Set $flag true -}}
@@ -12,9 +21,7 @@
 	{{- else -}}
 		{{ errorf "stripe/pricing-table id not defined on %s" .Page.Path }}
 	{{- end -}}
-
 	{{- with .Key }} publishable-key="{{ . }}"
 	{{- else -}}
 		{{- errorf "stripe/pricing-table publishable-key not defined on %s" .Page.Path -}}
-	{{- end -}}
-></stripe-pricing-table>
+	{{- end -}}></stripe-pricing-table>

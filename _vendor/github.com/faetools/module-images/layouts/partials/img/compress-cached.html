@@ -1,17 +1,15 @@
 {{/*
-  Purpose: Compresses an image so it's always of a low enough size and dimensions as is recommended for web.
+img/compress-cached returns what img/compress returns for the same image, given
+alone or as Image, cached by image, format and dimensions.
 
-  Input Parameters:
-    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
-	- ImageName (optional): The name of the image to find.
-	- Page (optional): The current page context.
-	- Format (optional): The desired image format. If not set, defaults to "webp".
-	- MaxFileSize (optional): The maximum file size in bytes. If not set, defaults to 200000 (200kb).
-	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
-	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
-
-  Output:
-    Returns the compressed image.
+Image       resource.Resource  optional
+ImageName   string             optional
+Page        page.Page          optional
+Format      string             optional
+MaxFileSize int                optional
+Width       any                optional
+Height      any                optional
+returns     resource.Resource
 */}}
 {{/*
   Section: Calculate the final parameters out of the given parameters.
@@ -40,7 +38,7 @@
 {{ end }}
 
 {{/* Calculate width and height */}}
-{{ $dim := partial "img/dim" . }}
+{{ $dim := partial "img/dim" $in }}
 
 {{ $cacheKey := print $in.Image.Key "_" $in.Format "_" $dim.String }}
 {{ return (partialCached "img/compress" . $cacheKey) }}

@@ -1,8 +1,18 @@
+{{- /*
+get/author returns the author of a page: of the site's authors, as
+get/site-authors maps them, the one its author parameter names by name, ID
+or email, or an empty map where it names none.
+
+.       page.Page
+returns map[string]any
+*/ -}}
 {{ $author := dict }}
 {{ $authors := partialCached "get/site-authors" site site }}
 
-{{ with .Params.author }}{{ with index $authors . }}
-	{{ $author = . }}
-{{ end }}{{ end }}
+{{ with .Params.author }}
+	{{- with index $authors . }}
+		{{ $author = . }}
+	{{ end }}
+{{- end }}
 
 {{ return $author }}

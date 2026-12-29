@@ -1,10 +1,10 @@
 {{/*
-  Purpose: Get the logo in all available icon formats.
+img/icons returns the icons of a site, given alone or as Site: its logo, as it
+is where it is an SVG, else in each size browsers and devices ask for, and
+favicon.ico where the site has one.
 
-  Input Parameters:
-
-  Output:
-    Returns all icons as images.
+Site    page.Site  optional
+returns []resource.Resource
 */}}
 
 {{/*
@@ -47,14 +47,17 @@
 
 		{{ range $dim := slice "16x16" "32x32" "36x36" "48x48" "57x57" "60x60"
 			"72x72" "76x76" "96x96" "114x114" "120x120" "144x144" "152x152"
-			"167x167" "180x180" "192x192" "270x270" "512x512" }}
+			"167x167" "180x180" "192x192" "270x270" "512x512"
+		}}
 			{{ $dimSplit := split $dim "x" }}
 
 			{{/* Get the icon of the specified dimensions and rename it. */}}
 			{{ $icon := partial "img/compress-cached" (merge $params (dict
 				"Width" (index $dimSplit 0 | int)
 				"Height" (index $dimSplit 1 | int)
-			)) }}
+			)
+			)
+			}}
 			{{ $icon = $icon | resources.Copy (printf "%s-%dx%d%s" $base $icon.Height $icon.Width $ext) }}
 
 			{{ $icons = $icons | append $icon }}
@@ -66,7 +69,9 @@
 {{- with partial "img/find" (dict
 	"ImageName" "favicon.ico"
 	"Page" site.Home
-	"IgnoreErrors" true) -}}
+	"IgnoreErrors" true
+)
+-}}
 	{{ $icons = $icons | append . }}
 {{- end -}}
 

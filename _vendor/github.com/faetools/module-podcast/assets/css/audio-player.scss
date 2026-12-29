@@ -4,7 +4,7 @@ $button-color: black; // $bg-color;
 $button-bg-color: white;
 $button-bg-color-hover: rgba(0, 0, 0, .2);
 $button-height-width: 2rem;
-$font-size: $button-height-width/2;
+$font-size: $button-height-width*0.5;
 $gap: 1rem;
 
 .audio-wrapper {
@@ -47,7 +47,7 @@ $gap: 1rem;
 
 		// gap for the controls
 		.audio-controls {
-			gap: $button-height-width / 10; // or $gap / 5
+			gap: $button-height-width * 0.1; // or $gap / 5
 		}
 
 		// h/t: https://blog.shahednasser.com/how-to-style-an-audio-element/
@@ -121,7 +121,7 @@ $gap: 1rem;
 		}
 
 		.progress-bar {
-			height: $button-height-width/5;
+			height: $button-height-width*0.2;
 			align-self: baseline;
 			background: $button-bg-color-hover; // #599a3e;
 		}

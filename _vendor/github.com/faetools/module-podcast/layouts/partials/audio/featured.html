@@ -1,8 +1,41 @@
+{{- /*
+audio/featured returns the featured audio of a page, given alone or as Page,
+in a list of at most one map: of the media its featuredMedia and featured
+parameters name, the first whose extension is in MediaTypes or, where the
+page is given alone, among those audio/exts returns. A medium given as a URL
+whose extension is one of audio/exts also matches where MediaTypes holds the
+MIME type of that extension.
+
+For a medium given as a URL, the map holds Name, the file's name, URL, the
+parsed URL, and Type, its MIME type where the extension is one of
+audio/exts: audio/mpeg for .mp3, audio/mp4 for .m4a, audio/aac for .aac,
+audio/ogg for .ogg, .oga and .opus, audio/wav for .wav, audio/flac for .flac
+and none for any other. For one given as a map of URL, name, type, size and
+duration, it holds Name, its name, else the file's name, URL, its URL, else
+the link to the page's resource it names, and Type, Size and Duration. It
+fails where the page has no such resource.
+
+Page       page.Page
+MediaTypes []string   optional
+returns    []map[string]any
+*/ -}}
 <!---
-	This partial returns the featured audio of a page.
+This partial returns the featured audio of a page.
 --->
 
 {{ $exts := partial "audio/exts" }}
+
+{{/* The MIME type of each audio extension. */}}
+{{ $types := dict
+	".mp3" "audio/mpeg"
+	".m4a" "audio/mp4"
+	".aac" "audio/aac"
+	".ogg" "audio/ogg"
+	".oga" "audio/ogg"
+	".opus" "audio/ogg"
+	".wav" "audio/wav"
+	".flac" "audio/flac"
+}}
 
 {{ $p := . }}
 {{ $mediaTypes := $exts }}
@@ -13,7 +46,7 @@
 {{ end }}
 
 <!--
-	Collect all featured media.
+Collect all featured media.
 -->
 {{ $media := slice }}
 {{ with $p.Params.featuredMedia }}
@@ -25,63 +58,66 @@
 
 {{ $audio := dict }}
 
-{{ range $media }}{{ if not $audio.Values }}
-	{{/* Check if it's just the URL or has metadata. */}}
-	{{ $isString := eq (printf "%T" .) "string" }}
+{{ range $media }}
+	{{- if not $audio }}
+		{{/* Check if it's just the URL or has metadata. */}}
+		{{ $isString := eq (printf "%T" .) "string" }}
 
-	{{/* Parse the URL. */}}
-	{{ $url := "" }}
-	{{ if $isString }}
-		{{ $url = urls.Parse . }}
-	{{ else }}
-		{{ $url = urls.Parse .URL }}
-	{{ end }}
-
-	{{/* Get the name and extension. */}}
-	{{ $name := path.Base $url.Path }}
-	{{ if not $isString }}{{ with .name }}
-		{{ $name = . }}
-	{{ end }}{{ end }}
-
-	{{ $ext := path.Ext $name }}
-
-	{{/* Get the type. */}}
-	{{ $type := "" }}
-	{{ if $isString }}
-		{{ if in $exts $ext }}
-			{{ $type = "audio/mpeg" }}
-		{{ end }}
-	{{ end }}
-
-	{{ if or (in $mediaTypes $ext) (in $mediaTypes $type) }}
+		{{/* Parse the URL. */}}
+		{{ $url := "" }}
 		{{ if $isString }}
-			{{ $audio = dict
-				"Name" $name
-				"URL" $url
-				"Type" $type
-			}}
+			{{ $url = urls.Parse . }}
 		{{ else }}
-			{{ $url := .URL }}
-			{{ if not $url }}
-				{{ $nameEscaped := $name | replaceRE `(\[|\])` `\$1` }}
-				{{ with $.Resources.GetMatch $nameEscaped }}
-					{{ $url = .RelPermalink }}
-				{{ else }}
-					{{ errorf "could not find resource %q in %s" $name $.Page }}
-				{{ end }}
-			{{ end }}
+			{{ $url = urls.Parse .URL }}
+		{{ end }}
 
-			{{ $audio = dict
-				"URL" $url
-				"Name" $name
-				"Type" .type
-				"Size" .size
-				"Duration" .duration
-			}}
+		{{/* Get the name and extension. */}}
+		{{ $name := path.Base $url.Path }}
+		{{ if not $isString }}
+			{{- with .name }}
+				{{ $name = . }}
+			{{ end }}
+		{{- end }}
+
+		{{ $ext := path.Ext $name }}
+
+		{{/* Get the type. */}}
+		{{ $type := "" }}
+		{{ if $isString }}
+			{{ if in $exts $ext }}
+				{{ $type = index $types $ext | default "" }}
+			{{ end }}
+		{{ end }}
+
+		{{ if or (in $mediaTypes $ext) (in $mediaTypes $type) }}
+			{{ if $isString }}
+				{{ $audio = dict
+					"Name" $name
+					"URL" $url
+					"Type" $type
+				}}
+			{{ else }}
+				{{ $url := .URL }}
+				{{ if not $url }}
+					{{ $nameEscaped := $name | replaceRE `(\[|\])` `\$1` }}
+					{{ with $p.Resources.GetMatch $nameEscaped }}
+						{{ $url = .RelPermalink }}
+					{{ else }}
+						{{ errorf "could not find resource %q in %s" $name $p }}
+					{{ end }}
+				{{ end }}
+
+				{{ $audio = dict
+					"URL" $url
+					"Name" $name
+					"Type" .type
+					"Size" .size
+					"Duration" .duration
+				}}
+			{{ end }}
 		{{ end }}
 	{{ end }}
-
-{{ end }}{{ end }}
+{{- end }}
 
 {{ $audios := slice }}
 {{ with $audio }}

@@ -1,17 +1,19 @@
 {{/*
-  Purpose: Compresses an image so it's always of a low enough size and dimensions as is recommended for web.
+img/compress returns an image, given alone or as Image, or found by ImageName
+on Page, compressed for the web: at the dimensions img/dim works out from
+Width and Height, in Format, webp by default, and at the best quality that
+keeps it within MaxFileSize bytes, 200000 by default. An animated image or an
+SVG it returns as it is. Name is no longer read, and passing it warns.
 
-  Input Parameters:
-    - Image (optional): The image object. If not set, defaults to the image found by ImageName in the page context.
-	- ImageName (optional): The name of the image to find.
-	- Page (optional): The current page context.
-	- Format (optional): The desired image format. If not set, defaults to "webp".
-	- MaxFileSize (optional): The maximum file size in bytes. If not set, defaults to 200000 (200kb).
-	- Width (optional): The desired image width. If not set, defaults to maximum possible width.
-	- Height (optional): The desired image height. If not set, defaults to maximum possible height.
-
-  Output:
-    Returns the compressed image.
+Image       resource.Resource  optional
+ImageName   string             optional
+Page        page.Page          optional
+Format      string             optional
+MaxFileSize int                optional
+Width       any                optional
+Height      any                optional
+Name        string             optional
+returns     resource.Resource
 */}}
 
 {{/*
@@ -57,7 +59,7 @@
 {{ if not (or $isGif $isSVG) }}
 	{{/* Choose a suitable quality to start with. */}}
 	{{ $quality := 84 }}
-	{{ $dim := partial "img/dim" . }}
+	{{ $dim := partial "img/dim" $in }}
 	{{ if or (lt $dim.Height 600) (lt $dim.Width 600) }}
 		{{ $quality = 100 }}
 	{{ else if eq $in.Format "webp" }}
@@ -72,7 +74,8 @@
 		"MinQuality" 1
 		"MaxQuality" 100
 		"MaxFileSize" $in.MaxFileSize
-	) }}
+	)
+	}}
 {{ end }}
 
 {{ return $img }}

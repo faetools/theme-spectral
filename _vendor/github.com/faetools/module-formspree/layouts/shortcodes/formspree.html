@@ -1,3 +1,21 @@
+{{- /*
+formspree renders a form that sends its fields to the Formspree form id,
+with the page's permalink, the page's language where the site is
+multilingual, and a hidden field that catches spam bots. Inner, without a
+code fence around it, is the form's fields, as HTML; without Inner, they
+are a name, an email address and a message, with name-label and
+email-label as labels, and name-placeholder, email-placeholder and
+message-placeholder as placeholders. It fails without id and warns where
+Inner does not start with a tag.
+
+0 id                 string
+name-label           string         optional
+name-placeholder     string         optional
+email-label          string         optional
+email-placeholder    string         optional
+message-placeholder  string         optional
+inner                template.HTML  optional
+*/ -}}
 {{- $id := .Get 0 | default (.Get "id") -}}
 {{- if not $id -}}
 	{{- errorf "id is required for shortcode %s on %s" .Name .Page.Page -}}
@@ -6,14 +24,14 @@
 <form
 	action="https://formspree.io/f/{{ $id }}"
 	method="POST"
-	>
+>
 
 	{{/* Always sent the URL of the page. */}}
 	<input type="hidden" name="page" value="{{ .Page.Permalink }}">
 
 	{{/* Send the language if the site is multilingual. */}}
 	{{ if hugo.IsMultilingual }}
-	<input type="hidden" name="language" value="{{ .Page.Language }}">
+		<input type="hidden" name="language" value="{{ .Page.Language }}">
 	{{ end }}
 
 	{{/*
@@ -37,49 +55,48 @@
 		{{/* Print the inner HTML. */}}
 		{{ $inner }}
 	{{ else }}
-	{{/* Construct the default form. */}}
+		{{/* Construct the default form. */}}
 
-	<div>
-		{{ with .Get "name-label" }}
-		<label for="name">{{ . }}</label>
-		{{ end }}
+		<div>
+			{{ with .Get "name-label" }}
+				<label for="name">{{ . }}</label>
+			{{ end }}
+			<input
+				class="text" type="text"
+				name="name" id="name"
+				placeholder="{{ .Get "name-placeholder" | default "Your Name" }}"
+				autocomplete="given-name"
+				title="How should we address you?"
+			/>
+		</div>
+
+		<div>
+			{{ with .Get "email-label" }}
+				<label for="email">{{ . }}</label>
+			{{ end }}
+			<input
+				class="email" type="email"
+				name="email" id="email"
+				placeholder="{{ .Get "email-placeholder" | default "Your Email" }}"
+				autocomplete="email"
+				title="Please let us know how we can get back to you."
+				required
+			/>
+		</div>
+
+		<div>
+			<textarea
+				name="message" id="message"
+				cols="100" rows="5"
+				placeholder="{{ .Get "message-placeholder" | default "Let us know what you think" }}"
+				title="What would you like to tell us?"
+				required
+			></textarea>
+		</div>
+
 		<input
-			class="text" type="text"
-			name="name" id="name"
-			placeholder="{{ .Get "name-placeholder" | default "Your Name" }}"
-			autocomplete="given-name"
-			title="How should we address you?"
+			class="button" type="submit"
+			value="Send"
 		/>
-	</div>
-
-	<div>
-		{{ with .Get "email-label" }}
-		<label for="email">{{ . }}</label>
-		{{ end }}
-		<input
-			class="email" type="email"
-			name="email" id="email"
-			placeholder="{{ .Get "email-placeholder" | default "Your Email" }}"
-			autocomplete="email"
-			title="Please let us know how we can get back to you."
-			required
-		/>
-	</div>
-
-	<div>
-		<textarea
-			name="message" id="message"
-			cols="100" rows="5"
-			placeholder="{{ .Get "message-placeholder" | default "Let us know what you think" }}"
-			title="What would you like to tell us?"
-			required
-		></textarea>
-	</div>
-
-	<input
-		class="button" type="submit"
-		value="Send"
-	/>
-
 	{{ end }}
 </form>

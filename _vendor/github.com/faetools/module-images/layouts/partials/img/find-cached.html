@@ -1,13 +1,10 @@
 {{/*
-  Purpose: Find an image by image name and return the image object.
+img/find-cached returns what img/find returns, cached by page and name.
 
-  Input Parameters:
-    - Page (required): The current page context.
-    - ImageName (required): The name of the image to find.
-	- IgnoreErrors (optional): If not set to true, will give a warning if the image was not found.
-
-  Output:
-    Returns an image object representing the found image.
+Page         page.Page
+ImageName    string
+IgnoreErrors bool       optional
+returns      resource.Resource
 */}}
 
 {{ $cacheKey := print .Page.RelPermalink .ImageName }}

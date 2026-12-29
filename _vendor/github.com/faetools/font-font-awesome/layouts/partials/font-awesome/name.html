@@ -1,11 +1,14 @@
-{{ $name := trim . " " |
-	lower |
-	strings.TrimPrefix "fas " |
-	strings.TrimPrefix "fab " |
-	strings.TrimPrefix "fa-solid " |
-	strings.TrimPrefix "fa-brands " |
-	strings.TrimPrefix "fa-" |
-	replaceRE " " "-" }}
+{{/*
+font-awesome/name returns the Font Awesome class of the icon a name gives,
+as fa-github for "fab fa-github" or "GitHub": the name trimmed and lowered,
+without a leading style, as fa, fas, far, fab or fa-solid, and without fa-,
+with a hyphen for each space, and without a trailing -o, which Font Awesome 4
+gave an outlined icon. visa is cc-visa and send is paper-plane.
+
+.       string
+returns string
+*/}}
+{{ $name := trim . " " | lower | replaceRE `^(fa|fas|far|fab|fa-solid|fa-regular|fa-brands) +` "" | strings.TrimPrefix "fa-" | replaceRE " " "-" }}
 
 {{ if ne $name "o" }}
 	{{ $name = $name | strings.TrimSuffix "-o" }}
@@ -16,7 +19,5 @@
 {{ end }}
 
 {{ $name = printf "fa-%s" $name }}
-
-
 
 {{ return $name }}

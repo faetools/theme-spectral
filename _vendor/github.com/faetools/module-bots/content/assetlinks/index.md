@@ -6,4 +6,6 @@ outputs:
   - JSON
 sitemap:
   filename: ""
+build:
+  list: never
 ---

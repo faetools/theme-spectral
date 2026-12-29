@@ -1,3 +1,12 @@
+{{- /*
+type returns the kind of the value it is given: dict for a map made by
+dict, the resource type, such as image, of a resource Hugo can transform,
+site for a site, page for a page, and for any other value its Go type as
+%T prints it, such as string.
+
+.       any
+returns string
+*/ -}}
 {{ $tp := printf "%T" . }}
 {{ $str := print . }}
 
@@ -7,7 +16,7 @@
 	{{ $tp = .ResourceType }}
 {{ else if or (findRE `^Site\(.*\)$` $str) (eq $tp "*page.siteWrapper") }}
 	{{ $tp = "site" }}
-	{{ else if or (findRE `^Page\(.*\)$` $str) (eq $tp "*hugolib.pageState") }}
+{{ else if or (findRE `^Page\(.*\)$` $str) (in (slice "*hugolib.pageState" "*hugolib.pageForShortcode" "*hugolib.pageForRenderHooks") $tp) }}
 	{{ $tp = "page" }}
 {{ end }}
 
