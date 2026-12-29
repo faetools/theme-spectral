@@ -1,3 +1,11 @@
+{{- /*
+spectral/feature renders Inner, as nested-inner renders it on the page, as an
+item of the spectral/features list around it, with the icon of the class
+icon, such as fa-code, where given.
+
+0 icon  string         optional
+inner   template.HTML
+*/ -}}
 {{- $icon := .Get "icon" | default (.Get 0) -}}
 
 <li

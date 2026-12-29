@@ -1,3 +1,10 @@
+{{- /*
+pagination renders the page's paginator: the number of its pager, after
+links to the first and previous pager where there is one before, and before
+links to the next and last where there is one after.
+
+. page.Page
+*/ -}}
 <div class="wrapper style5">
   <div class="inner align-center">
 {{ if .Paginator.HasPrev }}

@@ -1,3 +1,13 @@
+{{- /*
+spectral/section renders Inner, as nested-inner renders it on the page, in a
+section of class wrapper and class, with the id id where given, and inside a
+div of class inner where wrap-inner is true.
+
+id          string         optional
+class       string         optional
+wrap-inner  bool           optional
+inner       template.HTML
+*/ -}}
 <section
 	{{- with .Get "id"}} id="{{ . }}"{{ end }}
 	class="wrapper{{ with .Get "class"}} {{ . }}{{ end }}">

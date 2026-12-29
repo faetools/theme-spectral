@@ -1,3 +1,9 @@
+{{- /*
+spectral/features renders Inner, as nested-inner renders it on the page, as a
+list of features: the spectral/feature calls in it.
+
+inner template.HTML
+*/ -}}
 <ul class="features">
     {{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
 </ul>

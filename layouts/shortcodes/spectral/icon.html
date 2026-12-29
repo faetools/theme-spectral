@@ -1,3 +1,12 @@
+{{- /*
+spectral/icon renders an item of the spectral/icons list around it: a major
+icon of class, such as fa-code style3, labeled, for screen readers, label,
+else the first word of the class's fa- class, such as code. It fails where
+class is empty.
+
+0 class  string
+1 label  string  optional
+*/ -}}
 {{- $class := .Get "class" | default (.Get 0) -}}
 {{- $class = trim $class " " -}}
 
