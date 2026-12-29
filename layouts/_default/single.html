@@ -14,7 +14,7 @@
 	</header>
 	<section class="wrapper style5">
 		<div class="inner">
-			{{ partial "audio/player" . }}
+			{{ partial "audio/player" (dict "Page" .) }}
 
 			{{ partialCached "content" . . }}
 		</div>

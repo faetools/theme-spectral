@@ -16,7 +16,7 @@
 		<div class="inner">
 			{{ partial "prev-next" . }}
 
-			{{ partial "audio/player" . }}
+			{{ partial "audio/player" (dict "Page" .) }}
 
 			{{ partialCached "content" . . }}
 
