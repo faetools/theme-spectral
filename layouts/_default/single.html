@@ -1,16 +1,15 @@
 {{ define "main" }}
-
 {{ partial "header" . }}
 <article id="main">
-  <header
-  	{{ with (partialCached "img/featured" . .) -}}
-		style="background-image: url('{{ .default.RelPermalink }}')"
-	{{- end }}>
-    <h2>{{ .Title }}</h2>
+	<header
+		{{ with (partialCached "img/featured" . .) -}}
+			style="background-image: url('{{ .default.RelPermalink }}')"
+		{{- end }}>
+		<h2>{{ .Title }}</h2>
 
-    {{ with .Params.subtitle }}
-    	<p>{{ . }}</p>
-    {{ end }}
+		{{ with .Params.subtitle }}
+			<p>{{ . }}</p>
+		{{ end }}
 
 	</header>
 	<section class="wrapper style5">
@@ -26,5 +25,4 @@
 
 {{/*  TODO replace with JS bundler */}}
 {{ partial "scripts" . }}
-
 {{ end }}

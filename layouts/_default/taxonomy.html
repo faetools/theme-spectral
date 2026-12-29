@@ -1,25 +1,24 @@
 {{ define "main" }}
-
 {{ partial "header" . }}
 
 <article id="main">
-  <header
-  	{{ with (partialCached "img/featured" . .) -}}
-		style="background-image: url('{{ .default.RelPermalink }}')"
-	{{- end }}>
-    <h2>Content by {{ .Data.Singular }}</h2>
-    {{ with .Params.subtitle }}
-    <p>{{ . }}</p>
-    {{ end }}
+	<header
+		{{ with (partialCached "img/featured" . .) -}}
+			style="background-image: url('{{ .default.RelPermalink }}')"
+		{{- end }}>
+		<h2>Content by {{ .Data.Singular }}</h2>
+		{{ with .Params.subtitle }}
+			<p>{{ . }}</p>
+		{{ end }}
 	</header>
 
 	{{ $content := partialCached "content" . . }}
 	{{ with $content }}
-	<section class="content wrapper style5">
-		<div class="inner">
-			{{ . }}
-		</div>
-	</section>
+		<section class="content wrapper style5">
+			<div class="inner">
+				{{ . }}
+			</div>
+		</section>
 	{{ end }}
 
 	{{ with .Paginator.Pages }}
@@ -28,20 +27,19 @@
 		{{ end }}
 	{{ else }}
 		{{ if not $content }}
-		<section class="content wrapper style5">
-			<div class="inner">
-				<p>No {{ .Data.Plural }} have been defined yet. Please check back later.</p>
-			</div>
-		</section>
+			<section class="content wrapper style5">
+				<div class="inner">
+					<p>No {{ .Data.Plural }} have been defined yet. Please check back later.</p>
+				</div>
+			</section>
 		{{ end }}
 	{{ end }}
 
-    {{ partial "pagination" . }}
+	{{ partial "pagination" . }}
 </article>
 
 {{ partial "footer" . }}
 
 {{/*  TODO replace with JS bundler */}}
 {{ partial "scripts" . }}
-
 {{ end }}

@@ -17,7 +17,7 @@ cannot find fails the build.
 	"js/breakpoints.min.js"
 	"js/util.js"
 	"js/main.js"
- }}
+}}
 	{{ $js := resources.Get . }}
 	{{ if not $js }}
 		{{ errorf "Could not find resource %q" . }}
@@ -25,7 +25,6 @@ cannot find fails the build.
 
 	{{ $jsSlice = $jsSlice | append $js }}
 {{ end }}
-
 
 {{ $js := $jsSlice | resources.Concat "js/bundle.js" | minify | fingerprint "sha256" }}
 

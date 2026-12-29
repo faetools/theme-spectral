@@ -14,52 +14,52 @@ link to read more.
 		</h2>
 
 		{{ if ne .Kind "term" }}
-		<time class="icon fa-clock-o">{{ .Date.Format "02.01.2006" }}</time>
+			<time class="icon fa-clock-o">{{ .Date.Format "02.01.2006" }}</time>
 		{{ end }}
 		{{/*
 		<time class="icon fa-clock-o">{{ .Date.Format "02.01.2006 15:04" }}</time>
 		*/}}
 		{{ with .Params.Summary | default .Summary }}
-		<p>{{ . }}</p>
+			<p>{{ . }}</p>
 		{{ end }}
 
 		{{ $isYears := and (eq .Kind "term") (eq .Section "years") }}
 
 		{{ with .Pages }}
-		{{ if $isYears }}
-			{{ $month := "" }}
-			{{ range . }}
-				{{ with .Date.Format "January" }}
-					{{ if ne $month . }}
-						{{/* close the previous list   */}}
-						{{ if ne $month "" }}
+			{{ if $isYears }}
+				{{ $month := "" }}
+				{{ range . }}
+					{{ with .Date.Format "January" }}
+						{{ if ne $month . }}
+							{{/* close the previous list   */}}
+							{{ if ne $month "" }}
 							</ul>
-						{{ end }}
+							{{ end }}
 
-						{{ $month = . }}
-						<h3>{{ . }}</h3>
-						{{/* open a list */}}
-						<ul>
+							{{ $month = . }}
+							<h3>{{ . }}</h3>
+							{{/* open a list */}}
+							<ul>
+						{{ end }}
 					{{ end }}
+
+					<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
 				{{ end }}
 
-				<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-			{{ end }}
-
-			{{/* close the last list */}}
-			{{ if ne $month "" }}
+				{{/* close the last list */}}
+				{{ if ne $month "" }}
+				</ul>
+				{{ end }}
+			{{ else }}
+				<ul>
+					{{ range . }}
+						<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+					{{ end }}
 				</ul>
 			{{ end }}
 		{{ else }}
-		<ul>
-			{{ range . }}
-				<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-			{{ end }}
-		</ul>
-		{{ end }}
-		{{ else }}
 			{{ if .Truncated }}
-			<a href="{{ .RelPermalink }}">{{ i18n "readmore" }}</a>
+				<a href="{{ .RelPermalink }}">{{ i18n "readmore" }}</a>
 			{{ end }}
 		{{ end }}
 	</div>

@@ -1,36 +1,34 @@
 {{ define "main" }}
-
 {{ partial "header" . }}
 
 <article id="main">
-  <header
-  	{{ with (partialCached "img/featured" . .) -}}
-		style="background-image: url('{{ .default.RelPermalink }}')"
-	{{- end }}>
-    <h2>{{ .Title | default (i18n "allarticles") }}</h2>
-    {{ with .Params.subtitle }}
-    <p>{{ . }}</p>
-    {{ end }}
+	<header
+		{{ with (partialCached "img/featured" . .) -}}
+			style="background-image: url('{{ .default.RelPermalink }}')"
+		{{- end }}>
+		<h2>{{ .Title | default (i18n "allarticles") }}</h2>
+		{{ with .Params.subtitle }}
+			<p>{{ . }}</p>
+		{{ end }}
 	</header>
 
 	{{ with partialCached "content" . . }}
-	<section class="content wrapper style5">
-		<div class="inner">
-			{{ . }}
-		</div>
-	</section>
+		<section class="content wrapper style5">
+			<div class="inner">
+				{{ . }}
+			</div>
+		</section>
 	{{ end }}
 
 	{{ range .Paginator.Pages }}
 		{{ partial "summary" . }}
 	{{ end }}
 
-    {{ partial "pagination" . }}
+	{{ partial "pagination" . }}
 </article>
 
 {{ partial "footer" . }}
 
 {{/*  TODO replace with JS bundler */}}
 {{ partial "scripts" . }}
-
 {{ end }}

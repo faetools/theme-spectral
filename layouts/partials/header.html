@@ -13,17 +13,17 @@ the site's main menu. On the home page, the header has the class alt.
 			<li class="center">
 				<a href="#menu" class="menuToggle"><span>{{ i18n "menu" }}</span></a>
 				{{ with .Site.Menus.main }}
-				<div id="menu">
-					<ul>
-						{{ range . }}
-						<li>
-							<a href="{{ .URL }}">
-								{{- .Title -}}
-							</a>
-						</li>
-						{{ end }}
-					</ul>
-				</div>
+					<div id="menu">
+						<ul>
+							{{ range . }}
+								<li>
+									<a href="{{ .URL }}">
+										{{- .Title -}}
+									</a>
+								</li>
+							{{ end }}
+						</ul>
+					</div>
 				{{ end }}
 			</li>
 		</ul>

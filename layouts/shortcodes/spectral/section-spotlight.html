@@ -13,13 +13,11 @@ inner template.HTML
 {{ if findRE $pattern1 $inner }}
 	{{ $inner = $inner | replaceRE $pattern1
 		`<div class="image">$2</div>
-		<div class="content">$4</div>`
-	}}
+		<div class="content">$4</div>` }}
 {{ else if findRE $pattern2 $inner }}
 	{{ $inner = $inner | replaceRE $pattern2
 		`<div class="image">$3</div>
-		<div class="content">$1</div>`
-	}}
+		<div class="content">$1</div>` }}
 {{ else }}
 	{{ errorf "No match for Inner in shortcode %s on %s: %q (%s)" .Name .Page.Page $inner $inner }}
 {{ end }}

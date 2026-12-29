@@ -9,12 +9,12 @@ wrap-inner  bool           optional
 inner       template.HTML
 */ -}}
 <section
-	{{- with .Get "id"}} id="{{ . }}"{{ end }}
-	class="wrapper{{ with .Get "class"}} {{ . }}{{ end }}">
+	{{- with .Get "id" }} id="{{ . }}"{{ end }}
+	class="wrapper{{ with .Get "class" }} {{ . }}{{ end }}">
 	{{ if .Get "wrap-inner" }}
-	<div class="inner">
+		<div class="inner">
 	{{ end }}
-		{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
+	{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
 	{{ if .Get "wrap-inner" }}
 	</div>
 	{{ end }}

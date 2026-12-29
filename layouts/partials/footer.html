@@ -8,21 +8,23 @@ credit to HTML5 UP that the design's license requires.
 */ -}}
 <!-- Footer -->
 <footer id="footer">
-	{{ with partialCached "get/social" . }}{{ with .byWeight }}
-		<ul class="icons">
-			{{ range . }}
-				<li>
-					<a href="{{ .followURL }}" class="icon {{ .icon_class }}">
-						<span class="label">{{ .name }}</span>
-					</a>
-				</li>
-			{{ end }}
-		</ul>
-	{{ end }}{{ end }}
+	{{ with partialCached "get/social" . }}
+		{{- with .byWeight }}
+			<ul class="icons">
+				{{ range . }}
+					<li>
+						<a href="{{ .followURL }}" class="icon {{ .icon_class }}">
+							<span class="label">{{ .name }}</span>
+						</a>
+					</li>
+				{{ end }}
+			</ul>
+		{{ end }}
+	{{- end }}
 
 	<ul class="copyright">
 		{{ with .Site.Params.copyright }}
-        <li>&copy; {{ now.Year }} {{ . | safeHTML }}</li>
+			<li>&copy; {{ now.Year }} {{ . | safeHTML }}</li>
 		{{ end }}
 
 		{{/* NOTE: This must be in here per the licence agreement (attribution). */}}

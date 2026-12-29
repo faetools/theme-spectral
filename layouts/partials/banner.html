@@ -14,11 +14,11 @@ menu; and a link down to the content.
 		{{ with .Site.Menus.start }}
 			<ul class="actions center">
 				{{ range . }}
-				<li>
-					<a href="{{ .URL }}" class="button primary">
-						{{- .Title -}}
-					</a>
-				</li>
+					<li>
+						<a href="{{ .URL }}" class="button primary">
+							{{- .Title -}}
+						</a>
+					</li>
 				{{ end }}
 			</ul>
 		{{ end }}
