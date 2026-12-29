@@ -1,3 +1,11 @@
+{{- /*
+banner renders the home page's banner: the site's fancytitle parameter, else
+its title, else the page's, and the site's description parameter, else the
+page's, both as HTML; a primary button for each entry of the site's start
+menu; and a link down to the content.
+
+. page.Page
+*/ -}}
 <section id="banner">
 	<div class="inner">
 		<h2>{{ .Site.Params.fancytitle | default .Site.Title | default .Title | safeHTML }}</h2>

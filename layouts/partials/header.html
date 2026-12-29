@@ -1,3 +1,10 @@
+{{- /*
+header renders the page's header: the site's title, with spaces for its line
+breaks, linking to the home page, and a menu toggle that opens the entries of
+the site's main menu. On the home page, the header has the class alt.
+
+. page.Page
+*/ -}}
 <!-- Header -->
 <header id="header" {{ if .Page.IsHome }} class="alt" {{ end }}>
 	<h1><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title | replaceRE "<br>" " " }}</a></h1>

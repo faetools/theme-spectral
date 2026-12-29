@@ -1,3 +1,11 @@
+{{/*
+body/class returns the classes of the body tag of a page: landing and
+is-preload, then post for a page in the posts section other than the section
+itself, else the page's kind.
+
+.       page.Page
+returns []string
+*/}}
 {{ $classes := slice "landing" "is-preload" }}
 
 {{ if and (eq .Section "posts") (ne .Kind "section") }}

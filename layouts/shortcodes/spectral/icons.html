@@ -1,3 +1,9 @@
+{{- /*
+spectral/icons renders Inner, as nested-inner renders it on the page, as a
+list of major icons: the spectral/icon calls in it.
+
+inner template.HTML
+*/ -}}
 <ul class="icons major">
 	{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
 </ul>

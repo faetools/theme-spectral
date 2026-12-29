@@ -1,3 +1,11 @@
+{{- /*
+footer renders the page's footer: an icon linking to each of the site's
+social links, by weight, as get/social returns them; then the current year
+and the site's copyright parameter, as HTML, where it has one, and the
+credit to HTML5 UP that the design's license requires.
+
+. page.Page
+*/ -}}
 <!-- Footer -->
 <footer id="footer">
 	{{ with partialCached "get/social" . }}{{ with .byWeight }}

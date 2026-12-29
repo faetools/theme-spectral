@@ -1,3 +1,11 @@
+{{- /*
+scripts renders a script element loading the theme's JavaScript: jQuery, its
+scrollex and scrolly plugins, browser, breakpoints, util and main,
+concatenated, minified and fingerprinted, with its integrity. A script it
+cannot find fails the build.
+
+. page.Page
+*/ -}}
 {{ $jsSlice := slice }}
 
 {{/*  TODO replace with  resources.Match "js/**.js" and see if it still works, maybe put in some hard coded weights (e.g. for jquery) */}}

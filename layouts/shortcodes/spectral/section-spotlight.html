@@ -1,3 +1,11 @@
+{{- /*
+spectral/section-spotlight renders Inner, as nested-inner renders it on the
+page, as a spotlight: the picture at its start or end in a div of class
+image, and the rest in a div of class content. It fails where Inner has no
+picture at its start or end.
+
+inner template.HTML
+*/ -}}
 {{ $pattern1 := `^\s*(<p>|)\s*(<picture[^>]*>.*<\/picture>)\s*(<\/p>|)(.*)\s*$` }}
 {{ $pattern2 := `(?U)^\s*(.*)(<p>|)\s*(<picture[^>]*>.*<\/picture>)\s*(<\/p>|)\s*$` }}
 {{- $inner := partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}

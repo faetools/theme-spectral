@@ -1,3 +1,9 @@
+{{- /*
+spectral/header renders Inner, as nested-inner renders it on the page, as the
+major header of the section around it.
+
+inner template.HTML
+*/ -}}
 <header class="major">
 	{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}
 </header>
