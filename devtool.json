@@ -1,8 +1,7 @@
 {
 	"coverage": 90.5,
-	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
+	"devtoolVersion": "v0.0.0-20261231113559-a23c580c06ed",
 	"kind": "hugo",
-	"private": true,
 	"tools": {
 		"gotmplfmt": "v0.5.0",
 		"hugo": "v0.173.2",
