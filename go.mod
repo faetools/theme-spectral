@@ -4,8 +4,8 @@ go 1.27
 
 require (
 	github.com/faetools/font-font-awesome v0.0.0-20261231110510-dd8d9eb6fe79 // indirect
-	github.com/faetools/font-google-open-sans v0.0.0-20261229013240-d39b30cefe7f // indirect
-	github.com/faetools/module-base v0.0.0-20261230231258-f40af242c246 // indirect
+	github.com/faetools/font-google-open-sans v0.0.0-20261231162107-9ca650a7706a // indirect
+	github.com/faetools/module-base v0.0.0-20261231163330-f8af58b3d351 // indirect
 	github.com/faetools/module-bots v0.0.0-20261230230140-1edc022be0f6 // indirect
 	github.com/faetools/module-calendly v0.0.0-20261230230140-8dc7a595ad1e // indirect
 	github.com/faetools/module-callout v0.0.0-20261231110758-c60913497467 // indirect

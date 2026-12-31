@@ -1,9 +1,9 @@
 github.com/faetools/font-font-awesome v0.0.0-20261231110510-dd8d9eb6fe79 h1:U1GhgViabGqP81FBRqJI1SEPL8Zbs0U1PAa+wyFWBMM=
 github.com/faetools/font-font-awesome v0.0.0-20261231110510-dd8d9eb6fe79/go.mod h1:nKO/HDQEeeAJWJUUh95gIBnJCisJAaMBOvTw8eyAeWM=
-github.com/faetools/font-google-open-sans v0.0.0-20261229013240-d39b30cefe7f h1:1gtG8fFO+bV0HE5TcIn6zk8NCynWnf3WLP7vnpbo4uI=
-github.com/faetools/font-google-open-sans v0.0.0-20261229013240-d39b30cefe7f/go.mod h1:QPJMynS5y7GpLqIqWYGgHj2SLYDFUgAmWa6TT+wgdoY=
-github.com/faetools/module-base v0.0.0-20261230231258-f40af242c246 h1:IWhAiBm6Hi6/tCoKZF8ofyKPjawF34jx/GvntM5aWP8=
-github.com/faetools/module-base v0.0.0-20261230231258-f40af242c246/go.mod h1:GEJkqMm9kmkmtOlWnAzN17DVBpIf1kJ6AvTgadpusas=
+github.com/faetools/font-google-open-sans v0.0.0-20261231162107-9ca650a7706a h1:9QZzxYKxf+vPB5uGzyvLuheP/t8UTNG3POdGZpLfgKc=
+github.com/faetools/font-google-open-sans v0.0.0-20261231162107-9ca650a7706a/go.mod h1:QPJMynS5y7GpLqIqWYGgHj2SLYDFUgAmWa6TT+wgdoY=
+github.com/faetools/module-base v0.0.0-20261231163330-f8af58b3d351 h1:SvheeU8uJYnPIgG40mOxI35kM9XeDdXoYsJX0kzS4bg=
+github.com/faetools/module-base v0.0.0-20261231163330-f8af58b3d351/go.mod h1:tvNKB8SkdB5NDJLTKm86xkqbvLAjPfYxNf9tBejzaOs=
 github.com/faetools/module-bots v0.0.0-20261230230140-1edc022be0f6 h1:k6vupCXEye0SYznpwW5FlpWgjePmRgb73WG2k73jHuU=
 github.com/faetools/module-bots v0.0.0-20261230230140-1edc022be0f6/go.mod h1:TJ/iHjkwHWv7rvxTZyh6w6BdhgPtPZ1eZ+jXnIQXLXg=
 github.com/faetools/module-calendly v0.0.0-20261230230140-8dc7a595ad1e h1:qfmqvzMFMsKK0a+LW2vJSYvuporhF9+fqGYUyHAHoLE=
