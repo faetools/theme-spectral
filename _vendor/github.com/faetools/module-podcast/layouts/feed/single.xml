@@ -118,7 +118,6 @@
 		{{/* Episode Frequency */}}
 		{{/*  <rawvoice:frequency>Twice a week</rawvoice:frequency>  */}}
 
-		{{/* TODO update version */}}
 		<generator>FaeTools.com/1.0.0</generator>
 
 		<copyright>{{ .Site.Params.copyright | default .Site.Title }}</copyright>
@@ -151,7 +150,6 @@
 		{{ $author := .Params.author | default .Site.Params.author | default .Site.Title }}
 		<itunes:author>{{ $author }}</itunes:author>
 
-		{{/* TODO research the best representation of author in config */}}
 		{{ if and (not .Params.author) .Site.Params.author }}
 			{{ warnf "No author name provided for %s, using %q as backup" . .Site.Params.author }}
 		{{ end }}

@@ -57,7 +57,7 @@ Note:
 	{{ end }}
 {{ end }}
 
-<!-- Add empty string for styles not related to a shortcode. -->
+<!-- Add empty string for scripts not related to a shortcode. -->
 {{ $shortcodes = $shortcodes | append "" }}
 
 <!-- Construct pattern of how the top folder(s) will look like. -->
@@ -116,14 +116,14 @@ Note:
 
 	{{ range $s.GetSortedMapValues "files" }}
 		{{ $path := .Key }}
-		{{ $style := . }}
+		{{ $script := . }}
 
 		{{ $isTemplate := eq ".tpl" (path.Ext $path) }}
 		{{ $hasTemplates = $hasTemplates | or $isTemplate }}
 
 		{{/*
 			Add the language to the path if this is a template
-			so we can have different styles for different languages.
+			so we can have different scripts for different languages.
 		*/}}
 		{{ if $isTemplate }}
 			<!--
@@ -134,17 +134,17 @@ Note:
 			{{ $ext := path.Ext $path }}
 			{{ $path = printf "%s-%s%s" (strings.TrimSuffix $ext $path) site.Language $ext }}
 
-			<!-- Execute as template so we can load style options. -->
-			{{ $style = $style | resources.ExecuteAsTemplate $path site }}
+			<!-- Execute as template so it can use the site's parameters. -->
+			{{ $script = $script | resources.ExecuteAsTemplate $path site }}
 
 			{{/* Prevent the error "Concat must be of the same Media Type" */}}
-			{{ $style = print $style.Content | resources.FromString $path }}
+			{{ $script = print $script.Content | resources.FromString $path }}
 		{{ end }}
 
 		<!--
 		Save the result.
 		-->
-		{{ $scripts.Add $key $style }}
+		{{ $scripts.Add $key $script }}
 	{{ end }}
 {{ end }}
 

@@ -1,10 +1,10 @@
 {{/*
 nested-inner returns Inner, the inner content of a shortcode on Page,
-rendered: it splits Inner at blank lines, leaves as it is each block that
-starts with an HTML tag, assuming a shortcode rendered it, and renders each
-other block as markdown, putting back the HTML in it that markdown omits.
-It renders markdown as a block, wrapping paragraphs in paragraph tags,
-unless Display is inline.
+rendered: it splits Inner at blank lines, other than those in fenced code
+and pre elements, leaves as it is each block that starts with an HTML tag,
+assuming a shortcode rendered it, and renders each other block as markdown,
+putting back the HTML in it that markdown omits. It renders markdown as a block,
+wrapping paragraphs in paragraph tags, unless Display is inline.
 
 Where Goldmark's unsafe is off, markdown leaves a placeholder for each
 piece of raw HTML in a block: each tag, processing instruction, declaration
@@ -31,8 +31,15 @@ returns template.HTML
 {{/* An open tag, a closing tag, a comment, a processing instruction, a declaration or a CDATA section; it matches comments only so that the tags inside them are not taken for tags */}}
 {{ $rawHTMLPattern := `<[A-Za-z][A-Za-z0-9-]*(?:[\s/][^>]*)?>|</[A-Za-z][A-Za-z0-9-]*\s*>|<!--(?s:.*?)-->|<\?(?s:.*?)\?>|<![A-Za-z][^>]*>|<!\[CDATA\[(?s:.*?)\]\]>` }}
 
-{{/* Minify any HTML so that we don't incorrectly split it up */}}
+{{/* Take code out, fenced or already rendered, so that nothing below splits or changes it */}}
 {{ $inner := .Inner }}
+{{ $code := findRE "(?m)<pre[\\s>](?s:.*?)</pre>|^[ \\t]*````[^`\\n]*\\n(?s:.*?)^[ \\t]*````[ \\t]*$|^[ \\t]*```[^`\\n]*\\n(?s:.*?)^[ \\t]*```[ \\t]*$|^[ \\t]*~~~[^\\n]*\\n(?s:.*?)^[ \\t]*~~~[ \\t]*$" $inner }}
+{{ $codePlaceholder := "\uE000%d\uE000" }}
+{{ range $i, $c := $code }}
+	{{ $inner = replace $inner $c (printf $codePlaceholder $i) }}
+{{ end }}
+
+{{/* Minify any HTML so that we don't incorrectly split it up */}}
 {{ range findRE `<[^>]+>` $inner }}
 	{{ $inner = replace $inner . (replaceRE `\s+` " " .) }}
 {{ end }}
@@ -40,10 +47,20 @@ returns template.HTML
 {{ range split $inner "\n\n" }}
 	{{ $line := trim . "\n\t" }}
 
+	{{/* Put the code back in, but look for raw HTML without the fenced code */}}
+	{{ $unfenced := . }}
+	{{ range $i, $c := $code }}
+		{{ $placeholder := printf $codePlaceholder $i }}
+		{{ $line = replace $line $placeholder $c }}
+		{{ if strings.HasPrefix $c "<pre" }}
+			{{ $unfenced = replace $unfenced $placeholder $c }}
+		{{ end }}
+	{{ end }}
+
 	{{ if not (strings.HasPrefix $line "<") }}
 		{{/* Collect the raw HTML that markdown leaves a placeholder for: not autolinks, escaped shortcode calls or comments */}}
 		{{ $rawHTML := slice }}
-		{{ range findRE $rawHTMLPattern . }}
+		{{ range findRE $rawHTMLPattern $unfenced }}
 			{{ if not (strings.HasPrefix . "<!--") }}
 				{{ $rawHTML = $rawHTML | append . }}
 			{{ end }}
