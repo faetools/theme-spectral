@@ -6,7 +6,7 @@ needs: the footer bundle, then those of the shortcodes the page uses.
 */ -}}
 {{ $bundles := partialCached "js-bundles" . .Lang }}
 
-{{/* Collect shortcodes we have stylesheets for */}}
+{{/* Collect shortcodes we have scripts for */}}
 {{ $shortcodes := slice }}
 {{ range $bundles }}
 	{{- with index . "sc" }}
@@ -31,10 +31,7 @@ needs: the footer bundle, then those of the shortcodes the page uses.
 	{{- end }}
 {{ end }}
 
-{{/*
-	Connect the stylesheet, separate links for main, tablet, and desktop.
-	We must load them in order: main, table, desktop, shortcode, print.
-*/}}
+{{/* Load the scripts: the footer's first, then the shortcodes'. */}}
 
 {{ range $pageBundles.Get "footer" }}
 	{{- with index . "bundle" }}

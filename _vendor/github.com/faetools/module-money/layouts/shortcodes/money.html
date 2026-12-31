@@ -2,8 +2,8 @@
 money writes amount in currency, as money/string writes it, followed by the
 amount converted to the site's target currency, params.money.target, USD by
 default, in parentheses, or, where replace is true, the converted amount
-alone, in a span for the module's script to convert again in the reader's
-browser. It converts with params.money.rates, else the latest rates from
+alone, in a span of class money with the amount and currency it was given.
+It converts with params.money.rates, else the latest rates from
 Open Exchange Rates, and fails without either, or without a rate for either
 currency.
 
@@ -14,9 +14,6 @@ replace     bool     optional
 {{- $base_amount := .Get "amount" | default (.Get 0) | float -}}
 {{- $base := .Get "currency" | default (.Get 1) -}}
 {{- $replace := .Get "replace" -}}
-
-<!-- define the symbols -->
-{{- $currency_symbols := dict "EUR" "€" "BGN" "Лв" "NZD" "NZ$" "ILS" "₪" "RUB" "₽" "CAD" "C$" "USD" "$" "PHP" "₱" "CHF" "Fr" "ZAR" "R" "AUD" "A$" "JPY" "¥" "TRY" "₺" "HKD" "HK$" "MYR" "RM" "THB" "฿" "HRK" "kn" "NOK" "kr" "IDR" "Rp" "DKK" "kr" "CZK" "Kč" "HUF" "Ft" "GBP" "£" "MXN" "mex$" "KRW" "₩" "ISK" "kr" "SGD" "S$" "BRL" "R$" "PLN" "zł" "INR" "₹" "RON" "L" "CNY" "元" "SEK" "kr" "CRC" "₡" "NGN" "₦" "PYG" "₲" "UAH" "₴" "VND" "₫" -}}
 
 <!-- target USD for US market or according to config -->
 {{- $target := site.Params.money.target | default "USD" -}}
@@ -29,7 +26,6 @@ replace     bool     optional
 	{{- $base_str -}}
 {{- end -}}
 
-{{- /* define span for eventual use by the script  */ -}}
 <span
 	class="money"
 	amount="{{ $base_amount }}"

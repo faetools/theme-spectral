@@ -50,10 +50,7 @@ returns   []resource.Resource
 {{ if eq "svg" $tp }}
 	{{ $imgs = slice $in.Image }}
 {{ else }}
-	{{/*
-		Compress the image and return original type and webp type.
-		TODO: Add "avif" once supported as ouput type by Hugo.
-	*/}}
+	{{/* Compress the image and return original type and webp type. */}}
 	{{ $types := slice $tp "webp" | uniq }}
 
 	{{/* Don't provide other media types for gifs. */}}

@@ -1,22 +1,22 @@
 let d = document;
 d.addEventListener("DOMContentLoaded", function () {
 	d.querySelectorAll(".audio-wrapper").forEach(audioWrapper => {
-		audioPlayer = audioWrapper.firstElementChild;
-		audio = audioWrapper.lastElementChild;
+		const audioPlayer = audioWrapper.firstElementChild;
+		const audio = audioWrapper.lastElementChild;
 
 		// show our audio player and hide the fallback
 		audioPlayer.style = '';
 		audio.style = 'display: none';
 
-		progressBar = audioWrapper.querySelector(".progress-bar");
+		const progressBar = audioWrapper.querySelector(".progress-bar");
 
 		// update the progress bar
 		audio.addEventListener("timeupdate", () => {
 			progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
 		});
 
-		playPause = audioWrapper.querySelector(".play-pause");
-		playPauseIcon = playPause.firstElementChild;
+		const playPause = audioWrapper.querySelector(".play-pause");
+		const playPauseIcon = playPause.firstElementChild;
 
 		// enable pause/play on click
 		playPause.addEventListener("click", () => {
@@ -41,8 +41,8 @@ d.addEventListener("DOMContentLoaded", function () {
 			audio.playbackRate = parseFloat(ev.target.value);
 		});
 
-		ticker = audioWrapper.querySelector(".ticker");
-		title = ticker.firstElementChild;
+		const ticker = audioWrapper.querySelector(".ticker");
+		const title = ticker.firstElementChild;
 
 		let animation;
 
@@ -52,14 +52,14 @@ d.addEventListener("DOMContentLoaded", function () {
 				animation.cancel();
 			}
 
-			offset = ticker.offsetWidth - title.offsetWidth;
+			const offset = ticker.offsetWidth - title.offsetWidth;
 			if (offset < 0) {
-				duration = -20 * offset; // 250
+				let duration = -20 * offset; // 250
 				if (duration < 2000) {
 					duration = 2000;
 				}
 
-				pause = 3000;
+				const pause = 3000;
 
 				animation = title.animate([
 					// Initial state
