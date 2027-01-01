@@ -6,7 +6,7 @@ replace github.com/faetools/theme-spectral => ../
 
 require (
 	github.com/faetools/font-font-awesome v0.0.0-20270101051124-f067cddea336 // indirect
-	github.com/faetools/font-google-open-sans v0.0.0-20261231230130-6ff8bd8e2efa // indirect
+	github.com/faetools/font-google-open-sans v0.0.0-20270101142408-737d8c453179 // indirect
 	github.com/faetools/module-base v0.0.0-20270101115041-125618fdbb13 // indirect
 	github.com/faetools/module-bots v0.0.0-20261231230133-065c14269402 // indirect
 	github.com/faetools/module-calendly v0.0.0-20261231230133-5c521ad6c7dd // indirect

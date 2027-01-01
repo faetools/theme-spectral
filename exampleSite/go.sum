@@ -1,7 +1,7 @@
 github.com/faetools/font-font-awesome v0.0.0-20270101051124-f067cddea336 h1:JSiRv5TpEJ0q3ZlAqmhZfoIiNbOc3TFBYDFEQi40z6s=
 github.com/faetools/font-font-awesome v0.0.0-20270101051124-f067cddea336/go.mod h1:Gn5yRMa6pPe9RopJ7nuVy+0B9nzDo9OmhrPqGZ5DFlk=
-github.com/faetools/font-google-open-sans v0.0.0-20261231230130-6ff8bd8e2efa h1:eY+K1UzRXzFBsfktaqhAUaUOOh2S2+wCmVZdpd3okJc=
-github.com/faetools/font-google-open-sans v0.0.0-20261231230130-6ff8bd8e2efa/go.mod h1:QPJMynS5y7GpLqIqWYGgHj2SLYDFUgAmWa6TT+wgdoY=
+github.com/faetools/font-google-open-sans v0.0.0-20270101142408-737d8c453179 h1:3+vEY6iMdXTbwxbhUAuGFAyT8eT6rpx1As/Ftq7Ee5s=
+github.com/faetools/font-google-open-sans v0.0.0-20270101142408-737d8c453179/go.mod h1:QPJMynS5y7GpLqIqWYGgHj2SLYDFUgAmWa6TT+wgdoY=
 github.com/faetools/module-base v0.0.0-20270101115041-125618fdbb13 h1:ZE/z4XHV25i+kMGaT67CW4wL2bXy6XhAUt3ZMwwCj/w=
 github.com/faetools/module-base v0.0.0-20270101115041-125618fdbb13/go.mod h1:1FPfOx6XjeEXJT+w1Mdts7zNrylHhXQ8Gdy0wBB9/Yc=
 github.com/faetools/module-bots v0.0.0-20261231230133-065c14269402 h1:5SuipD/490l5BA92j8yMp/iwGpTVNJ5OxJZEYE4esA4=
