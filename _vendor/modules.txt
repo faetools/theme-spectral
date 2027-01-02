@@ -29,4 +29,4 @@
 # github.com/faetools/module-index v0.0.0-20270101155436-05476cccfb61
 # github.com/faetools/module-i18n v0.0.0-20270101155831-f40e9c8ceb56
 # github.com/faetools/module-bots v0.0.0-20270101155438-05a98f2a9a28
-# github.com/faetools/font-google-open-sans v0.0.0-20270102001820-1b83619adc1e
+# github.com/faetools/font-google-open-sans v0.0.0-20270102025820-6487c8216f55
