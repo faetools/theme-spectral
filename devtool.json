@@ -1,7 +1,9 @@
 {
+	"description": "Hugo theme with a large picture at the top and a menu that slides in from the side: the design Spectral by HTML5 UP.",
 	"coverage": 90.5,
 	"devtoolVersion": "v0.0.0-20261231171411-6e3309401186",
 	"kind": "hugo",
+	"reviewed": "2027-01-02T02:56:51Z",
 	"tools": {
 		"gotmplfmt": "v0.5.0",
 		"hugo": "v0.174.0",
