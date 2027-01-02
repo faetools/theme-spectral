@@ -3,9 +3,51 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-90%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
+<h3 align="center">A bold look for a Hugo site</h3>
+
+A Hugo theme with a large picture at the top, the content below it, and a menu that slides in from the side. It is the design [Spectral](https://html5up.net/spectral) by HTML5 UP, rebuilt on the faetools modules, with posts, categories, tags and a feed.
+
+## Usage
+
+Import the theme in the site's configuration:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/theme-spectral
+```
+
+What the home page shows at the top comes from the configuration too:
+
+```yaml
+title: My Site
+params:
+  fancyTitle: My<br>Site # in place of the title, where you want it to look different
+  description: What the site is about.
+  copyright: Jane Doe
+  social:
+    - https://www.youtube.com/@example
+menus:
+  main: # slides in from the side
+    - name: About
+      title: About
+      pageRef: /about
+  start: # buttons in the picture
+    - name: Learn more
+      title: Learn more
+      pageRef: /about
+```
+
+The `exampleSite` folder holds a whole site.
+
+## The license of the design
+
+The design is under the [Creative Commons Attribution 3.0](LICENSE.md) license of HTML5 UP. It asks for credit, which the theme's footer gives: keep it there.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 
 ## Contributing
 
